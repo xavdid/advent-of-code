@@ -32,16 +32,17 @@ Let's zoom in on that `else` block. The first thing to do is parse out the value
 
 ```py
 import re
-s = 'mem[42] = 100'
+
+s = "mem[42] = 100"
 
 # without named groups
-noname = re.match(r'mem\[(\d+)\] = (\d+)', s)
-address, value = noname.groups() # => ('42', '100')
+noname = re.match(r"mem\[(\d+)\] = (\d+)", s)
+address, value = noname.groups()  # => ('42', '100')
 
 # with names
 named = re.match(r"mem\[(?P<address>\d+)\] = (?P<value>\d+)", s)
-named.group('address') # '42'
-named.group('value') # '100'
+named.group("address")  # '42'
+named.group("value")  # '100'
 ```
 
 It's not much on a regex this small, but it confers a lot of readability. Either way, we can extract out the `address` and `value` (as strings). Next, we've got to do some conversion.
@@ -67,7 +68,7 @@ With that in hand, we've got both our padded binary and our mask, so we're ready
 It's exceedingly convenient that both strings are the same length; this allows us to take full advantage of Python's `zip` function. It takes two iterables and gives us pairs:
 
 ```py
-list(zip('ABCD', '1234'))
+list(zip("ABCD", "1234"))
 
 # [('A', '1'), ('B', '2'), ('C', '3'), ('D', '4')]
 ```
@@ -78,11 +79,11 @@ We need to go through each matching character from the mask and value and someti
 def apply_mask_to_int(mask: str, i: int) -> str:
     res = []
     for mask_val, target_val in zip(mask, int_to_padded_binary(i)):
-        if mask_val != 'X':
+        if mask_val != "X":
             res.append(mask_val)
         else:
             res.append(target_val)
-    return ''.join(res)
+    return "".join(res)
 ```
 
 Not so bad! We can make it a list comprehension without losing much clarity:
@@ -102,10 +103,7 @@ Now we call that from our `else` block above:
 ```py
 data = re.match(r"mem\[(?P<address>\d+)\] = (?P<value>\d+)", line)
 
-mem[data.group("address")] = int(
-    apply_mask_to_int(mask, int(data.group("value"))),
-    2
-)
+mem[data.group("address")] = int(apply_mask_to_int(mask, int(data.group("value"))), 2)
 ```
 
 We call `int` twice:
@@ -153,9 +151,7 @@ def apply_mask_to_int_v2(mask: str, i: int) -> str:
 And we'll call it from that `else`:
 
 ```py
-floating_mask = apply_mask_to_int_v2(
-    mask, int(data.group("raw_address"))
-)
+floating_mask = apply_mask_to_int_v2(mask, int(data.group("raw_address")))
 ```
 
 Now the tricky part. We have to use this same mask repeatedly and replace the `X`s differently each time. If we look at their examples, we see a pattern:
@@ -180,7 +176,7 @@ Very similar to before, but the length of the padding is now configurable (and d
 ```py
 def resolve_floaters(mask: str) -> int:
     num_x = mask.count("X")
-    num_combos = 2 ** num_x
+    num_combos = 2**num_x
 
     for i in range(num_combos):
         res = mask

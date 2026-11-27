@@ -16,23 +16,22 @@ In the meantime, I'll give you an abstract version of `Brick` and we'll fill it 
 ```py
 from dataclasses import dataclass
 
+
 @dataclass
 class Brick:
     @staticmethod
-    def parse(id_: int, s: str) -> "Brick":
-        ...
+    def parse(id_: int, s: str) -> "Brick": ...
 
-    def intersects(self, other: "Brick | set") -> bool:
-        ...
+    def intersects(self, other: "Brick | set") -> bool: ...
 
-    def fall(self) -> "Brick":
-        ...
+    def fall(self) -> "Brick": ...
 ```
 
 Now for the actual problem. First, input parsing:
 
 ```py
 ...
+
 
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
@@ -60,8 +59,8 @@ class Brick:
     ...
 
     # all we need to be sortable
-    def __lt__(self, other: "Brick") -> bool:
-        ...
+    def __lt__(self, other: "Brick") -> bool: ...
+
 
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
@@ -76,16 +75,16 @@ For each brick, if it's not already on the floor and if its fallen version doesn
 ```py
 type Cube = tuple[int, int, int]
 
+
 class Brick:
     ...
 
     @property
-    def on_ground(self) -> int:
-        ...
+    def on_ground(self) -> int: ...
 
     @property
-    def cubes(self) -> set[Cubes]:
-        ...
+    def cubes(self) -> set[Cubes]: ...
+
 
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
@@ -111,6 +110,7 @@ With that taken care of, now we have to find our load bearing bricks. There may 
 ```py
 ...
 
+
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
         ...
@@ -132,12 +132,12 @@ For the sample input (using numbers instead of letters), we get:
 
 ```py
 {
-   1: {0},
-   2: {0},
-   3: {1, 2},
-   4: {1, 2},
-   5: {3, 4},
-   6: {5},
+    1: {0},
+    2: {0},
+    3: {1, 2},
+    4: {1, 2},
+    5: {3, 4},
+    6: {5},
 }
 ```
 
@@ -145,6 +145,7 @@ Lastly, we want to count all the bricks which are load bearing. Those are the id
 
 ```py
 ...
+
 
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
@@ -170,6 +171,7 @@ With a count of unique load-bearing bricks computed, we can subtract it from the
 ```py
 ...
 
+
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
         ...
@@ -194,28 +196,23 @@ With those goals in mind, let's look at both versions of my `Brick` class- one t
 ```py
 ...
 
+
 @dataclass
 class Brick:
     @staticmethod
-    def parse(id_: int, s: str) -> "Brick":
-        ...
+    def parse(id_: int, s: str) -> "Brick": ...
 
     @property
-    def cubes(self) -> set[Cubes]:
-        ...
+    def cubes(self) -> set[Cubes]: ...
 
-    def intersects(self, other: "Brick | set") -> bool:
-        ...
+    def intersects(self, other: "Brick | set") -> bool: ...
 
-    def fall(self) -> "Brick":
-        ...
+    def fall(self) -> "Brick": ...
 
     @property
-    def on_ground(self) -> int:
-        ...
+    def on_ground(self) -> int: ...
 
-    def __lt__(self, other: "Brick") -> bool:
-        ...
+    def __lt__(self, other: "Brick") -> bool: ...
 ```
 
 > Note: Despite designing for immutable data structures, I ended up using unfrozen `@dataclass`es (and not mutating them). Frozen ones (and `NamedTuple`s) each incur [a small time penalty](https://docs.python.org/3.12/library/dataclasses.html#frozen-instances) and I didn't need hashability. Plus, using them reaised my final runtime from `0.76s` to `0.80s`. Every (milli)second counts!
@@ -224,6 +221,7 @@ First is parsing via a builder function (pattern 1). Each brick comes to us as a
 
 ```py
 ...
+
 
 @dataclass
 class Brick:
@@ -242,7 +240,9 @@ class Brick:
                 dims[dim] = int(l)
             else:
                 assert int(l) < int(r)
-                dims[dim] = range(int(l), int(r) + 1) # +1 because input range is inclusive
+                dims[dim] = range(
+                    int(l), int(r) + 1
+                )  # +1 because input range is inclusive
 
         return Brick(id_, **dims)
 ```
@@ -251,7 +251,9 @@ Our `.cubes` method produces the set of cubes that comprise our brick. It can ha
 
 ```py
 from functools import cached_property
+
 ...
+
 
 @dataclass
 class Brick:
@@ -281,6 +283,7 @@ Last up is falling down. Following pattern 2, we'll return new objects based on 
 
 ```py
 ...
+
 
 @dataclass
 class Brick:
@@ -349,6 +352,7 @@ Next, parsing. Our `match` statement from `.cubes` moved here, as did our `lowes
 ```py ins={18-20,22-34,37} rem={10-17,36}
 ...
 
+
 @dataclass
 class Brick:
     ...
@@ -363,7 +367,9 @@ class Brick:
                 dims[dim] = int(l)
             else:
                 assert int(l) < int(r)
-                dims[dim] = range(int(l), int(r) + 1) # +1 because input range is inclusive
+                dims[dim] = range(
+                    int(l), int(r) + 1
+                )  # +1 because input range is inclusive
         dims = [
             int(l) if l == r else range(int(l), int(r) + 1) for l, r in zip(start, end)
         ]
@@ -393,6 +399,7 @@ Like I said it would, `parse` has more going on. But look how it's simplified ou
 ```py ins={31-35} rem={7-11,13-15,22-30}
 ...
 
+
 @dataclass
 class Brick:
     ...
@@ -404,8 +411,7 @@ class Brick:
         return self.z
 
     @cached_property
-    def cubes(self) -> set[Cube]:
-        ...
+    def cubes(self) -> set[Cube]: ...
 
     def fall(self) -> "Brick":
         # refuse to fall if on ground already
@@ -444,10 +450,10 @@ Though my approach worked swimmingly for the example input, I drew the wrong con
 
 ```py
 {
-   1: {0},
-   2: {0},
-   3: {1, 2},
-   4: {0, 1, 2},
+    1: {0},
+    2: {0},
+    3: {1, 2},
+    4: {0, 1, 2},
 }
 ```
 

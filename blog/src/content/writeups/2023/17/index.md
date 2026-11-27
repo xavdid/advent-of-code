@@ -54,6 +54,7 @@ Let's get the high level parts of our solution down:
 
 ```py
 from heapq import heappop, heappush
+
 ...
 
 State = tuple[int, Position, int]
@@ -95,6 +96,7 @@ To queue steps, we check if that move is valid. It's valid if it's in-grid and (
 
 ```py ins={11-12,14-15,17-18}
 ...
+
 
 class Solution(StrSplitSolution):
     def part_1(self) -> int:

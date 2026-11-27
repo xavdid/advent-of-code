@@ -13,6 +13,7 @@ We're going to tackle today back to front - we'll start with a function to calcu
 ```py
 from string import ascii_letters
 
+
 def priority(letter: str) -> int:
     return ascii_letters.index(letter) + 1
 ```
@@ -22,8 +23,8 @@ Next, given a string, we have to split it in two equal halves. We can assume tha
 ```py
 def overlap_value(rucksack: str) -> int:
     mid_point = len(rucksack) // 2
-    first_half = rucksack[:mid_point] # string from 0 to middle
-    second_half = rucksack[mid_point:] # string from middle to end
+    first_half = rucksack[:mid_point]  # string from 0 to middle
+    second_half = rucksack[mid_point:]  # string from middle to end
 
     ...
 ```
@@ -44,7 +45,7 @@ Finally, we run that through our `priority` function to get the answer for a giv
 def overlap_value(rucksack: str) -> int:
     mid_point = len(rucksack) // 2
     shared = set(rucksack[:mid_point]) & set(rucksack[mid_point:])
-    return priority(shared.pop()) # .pop() because you can't subscript a set
+    return priority(shared.pop())  # .pop() because you can't subscript a set
 ```
 
 If we wanted to be defensive in our code, this would be a great place to `assert` our assumptions, such as `len(rucksack) % 2 == 0` and `len(shared) == 1`. If either of these is false, our code will produce the wrong answer but wouldn't throw an error, a notoriously tricky bug to find.

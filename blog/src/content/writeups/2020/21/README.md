@@ -32,8 +32,8 @@ for line in self.input:
     raw_ingredients, raw_allergens = line.rstrip(")").split(" (contains ")
     ingredient_set = set(raw_ingredients.split(" "))
 
-    ingredients_lists.append(ingredient_set) # need this soon
-    safe_ingredients.update(ingredient_set) # need this soon
+    ingredients_lists.append(ingredient_set)  # need this soon
+    safe_ingredients.update(ingredient_set)  # need this soon
 
     for allergen in raw_allergens.split(", "):
         if allergen in translation:
@@ -45,11 +45,7 @@ for line in self.input:
 We might have used a `defaultdict` here for `translation`, but `set() & {1,2}` is always `set()`, so we need to only do the intersection with non-empty data. If we run the above on the example, we get:
 
 ```py
-{
-    'dairy': {'mxmxvkd'},
-    'fish': {'sqjhc', 'mxmxvkd'},
-    'soy': {'sqjhc', 'fvjkl'}
-}
+{"dairy": {"mxmxvkd"}, "fish": {"sqjhc", "mxmxvkd"}, "soy": {"sqjhc", "fvjkl"}}
 ```
 
 The prompt asks about the number of occurrences of the ingredients that _aren't_ in those sets. While we walk the list, we'll create a set (`safe_ingredients`) that has _all_ the ingredients and pull from it after that first pass:
@@ -65,9 +61,7 @@ for unknown_allergen in possible_translations.values():
 All that's left is to walk each ingredient set and count how many times safe ingredients appear.
 
 ```py
-return sum(
-    [len(ingredients & safe_ingredients) for ingredients in ingredients_lists]
-)
+return sum([len(ingredients & safe_ingredients) for ingredients in ingredients_lists])
 ```
 
 ## Part 2

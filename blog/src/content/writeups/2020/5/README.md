@@ -15,7 +15,7 @@ Off the bat, we know we'll be doing a loop a fixed number of times (7 characters
 ```py
 def find_row(instructions: int) -> int:
     for c in instructions:
-        pass # TBD
+        pass  # TBD
 ```
 
 Normally when searching a list it's expected that you have the whole list to search through. One way to start this is by creating such a list using Python's `range` function: `list(range(127))` (which gives `[0, 1, 2, ... 127]`). But, because we know exactly what the contents of the range are, we can skip initializing the list entirely! We just do the same math we'd do in a normal binary search, but on the numbers themselves instead of list elements.
@@ -24,6 +24,7 @@ Given that, we can do a pretty standard binary search:
 
 ```py
 from math import floor
+
 
 def find_row(instructions: int) -> int:
     low = 0
@@ -68,6 +69,7 @@ Now that that's easy to call, we get the value for each ticket and return the ma
 ```py
 def calulate_score(assignment: str) -> int:
     return (binary_search(assignment[:7], 127) * 8) + binary_search(assignment[7:], 7)
+
 
 return max([calulate_score(assignment) for assignment in self.input])
 ```

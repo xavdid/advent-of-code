@@ -42,8 +42,8 @@ b = a
 a += 1
 
 # b doesn't change
-print(a) # 2
-print(b) # 1
+print(a)  # 2
+print(b)  # 1
 
 # ---
 
@@ -55,8 +55,8 @@ d = c
 c.append(4)
 
 # both c and d are updated, since they point to the same variable in memory
-print(c) # [1, 2, 3, 4]
-print(d) # [1, 2, 3, 4]
+print(c)  # [1, 2, 3, 4]
+print(d)  # [1, 2, 3, 4]
 ```
 
 All that is to say, we can make modifications to `current_dir` and they'll get picked up wherever that `dict` lives in `filesystem`.
@@ -109,9 +109,7 @@ This code was originally more defensive (making sure we didn't re-visit any dire
 {
     "/": {
         "a": {
-            "e": {
-                "i": 584
-            },
+            "e": {"i": 584},
             "f": 29116,
             "g": 2557,
             "h.lst": 62596,

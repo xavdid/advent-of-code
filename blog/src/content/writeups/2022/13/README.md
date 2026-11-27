@@ -21,6 +21,7 @@ Knowing that each of the two arguments to this function lets us add our first lo
 ```py
 ...
 
+
 # note - this bool | None syntax requires Python 3.10+
 def is_ordered(left: Packet, right: Packet) -> bool | None:
     if isinstance(left, int) and isinstance(right, int):

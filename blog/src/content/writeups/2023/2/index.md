@@ -24,7 +24,7 @@ class Solution(StrSplitSolution):
         for idx, game_info in enumerate(self.input):
             _, marbles = game_info.split(": ")
 
-            if False: # TBD
+            if False:  # TBD
                 total += idx + 1
 
         return total
@@ -79,6 +79,7 @@ For each of those pairs, we have to enure the number is less than the max value 
 ```py ins={1, 9-12}
 import re
 
+
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
         total = 0
@@ -108,6 +109,7 @@ For each line, we'll store the larger of the previous value or the new one. We c
 from collections import defaultdict
 from functools import reduce
 from operator import mul
+
 
 class Solution(StrSplitSolution):
     ...

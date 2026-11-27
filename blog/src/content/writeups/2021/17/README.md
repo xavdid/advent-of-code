@@ -19,8 +19,7 @@ from typing import Tuple
 Range = Tuple[int, int]
 
 ranges = [
-    cast(Range, tuple(map(int, x)))
-    for x in findall(r"(-?\d+)\.\.(-?\d+)", self.input)
+    cast(Range, tuple(map(int, x))) for x in findall(r"(-?\d+)\.\.(-?\d+)", self.input)
 ]
 # => [(20, 30), (-10, -5)]
 ```
@@ -42,6 +41,7 @@ For part 2, I got to repurpose a class I had _originally_ written when I thought
 
 ```py
 from dataclasses import dataclass
+
 
 @dataclass
 class Probe:

@@ -48,6 +48,7 @@ Luckily, we can shortcut our repeated addition with a bit of multiplication! We 
 ```py ins={7,12,13,15}
 ...
 
+
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
         ...
@@ -72,12 +73,13 @@ To count each quadrant, we nee every combination of `<` and `>` for both rows an
 ```py
 from itertools import product
 from operator import gt, lt
+
 ...
+
 
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
         ...
-
 
         row_boundary = num_rows // 2
         col_boundary = num_cols // 2
@@ -105,7 +107,9 @@ Because each robot is self-contained, it's a good candidate for [encapsulation](
 
 ```py
 from dataclasses import dataclass
+
 ...
+
 
 @dataclass
 class Robot:
@@ -144,7 +148,9 @@ Back in our part 1 code, we can vastly simplify our approach:
 ```py ins={1,2,14-20}
 from collections import defaultdict
 from math import prod
+
 ...
+
 
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
@@ -172,7 +178,9 @@ Now it's time to look for patterns in the noise! I wasn't sure where to start, s
 
 ```py
 from collections import Counter
+
 ...
+
 
 @dataclass
 class Robot:
@@ -182,9 +190,10 @@ class Robot:
     def position(self) -> tuple[int, int]:
         return self.row, self.col
 
+
 class Solution(StrSplitSolution):
     def part_2(self) -> int:
-        ... # declare boundaries
+        ...  # declare boundaries
         robots = [Robot.from_line(line, num_cols, num_rows) for line in self.input]
 
         for i in range(100):
@@ -194,7 +203,7 @@ class Solution(StrSplitSolution):
             locations = [r.position for r in robots]
             grid = Counter(locations)
 
-            print(f"\nafter {i+1} seconds:")
+            print(f"\nafter {i + 1} seconds:")
             for r in range(num_rows):
                 print("".join(str(grid.get((r, c), ".")) for c in range(num_cols)))
 ```
@@ -203,7 +212,9 @@ This worked great for printing the grid! `collections.Counter` makes counting th
 
 ```py rem={15,17-18,24} ins={8,16,19-22,25}
 from pathlib import Path
+
 ...
+
 
 class Solution(StrSplitSolution):
     def part_2(self) -> int:
@@ -216,8 +227,8 @@ class Solution(StrSplitSolution):
 
             grid = Counter(locations)
 
-            print(f"\nafter {i+1} seconds:")
-            images.append(f"\nafter {i+1} seconds:")
+            print(f"\nafter {i + 1} seconds:")
+            images.append(f"\nafter {i + 1} seconds:")
             for r in range(num_rows):
                 print("".join(str(grid.get((r, c), ".")) for c in range(num_cols)))
             images.extend(
@@ -288,6 +299,7 @@ Now that we know what we're looking for, we can write a program to extract it. L
 ```py ins={7,10,11}
 ...
 
+
 class Solution(StrSplitSolution):
     def part_2(self) -> int:
         ...
@@ -306,6 +318,7 @@ Now the only manual part is telling part 2 where to `START`. Figuring we did par
 ```py rem={19,26,30} ins={7-17,20,27,31}
 ...
 
+
 class Solution(StrSplitSolution):
     def part_2(self) -> int:
         ...
@@ -313,7 +326,7 @@ class Solution(StrSplitSolution):
         # find the "safest" page
         robots = [Robot.from_line(line, num_cols, num_rows) for line in self.input]
         pages: list[tuple[int, int]] = []
-        for page_num in range(1, 100): # our first saved page is page 1
+        for page_num in range(1, 100):  # our first saved page is page 1
             quadrants = defaultdict(int)
             for r in robots:
                 r.step()
@@ -322,10 +335,10 @@ class Solution(StrSplitSolution):
             score = prod(quadrants[q] for q in range(4))
             pages.append((score, page_num))
 
-        START = 63 # for my input; yours is probably slightly different
+        START = 63  # for my input; yours is probably slightly different
         _, START = sorted(pages)[0]
 
-        ... # re-initialize robots here
+        ...  # re-initialize robots here
 
         for i in range(1, 100):
             for r in robots:

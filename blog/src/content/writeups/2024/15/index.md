@@ -14,6 +14,7 @@ Another day, another grid. I'm still using my grid parsing helper (discussed mos
 ```py
 from ...utils.graphs import parse_grid
 
+
 class Solution(StrSplitSolution):
     separator = "\n\n"
 
@@ -36,6 +37,7 @@ OFFSETS = {
     "v": (1, 0),
 }
 
+
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
         ...
@@ -54,6 +56,7 @@ This works, but we're blowing through our `O` boxes. We can still move onto thos
 
 ```py ins={12-17}
 ...
+
 
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
@@ -121,6 +124,7 @@ Once we've gone through all our moves, we can iterate over the boxes to return t
 ```py
 ...
 
+
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
         ...
@@ -163,6 +167,7 @@ Being able to easily see the state of the world while working was an especially 
 ```py
 ...
 
+
 class Solution(StrSplitSolution):
     ...
 
@@ -171,6 +176,7 @@ class Solution(StrSplitSolution):
 
         num_rows = len(raw_wide_grid)
         num_cols = len(raw_wide_grid[0])
+
         def print_grid():
             print("\n   ", end="")
             for cc in range(num_cols):
@@ -333,6 +339,7 @@ OFFSETS = {
     "]": (0, -1),
 }
 
+
 class Solution(StrSplitSolution):
     ...
 
@@ -344,16 +351,17 @@ class Solution(StrSplitSolution):
                 if move in "v^":
                     points_to_move = [
                         next_loc,
-                        add_points(next_loc, OFFSETS[grid[next_loc]])
+                        add_points(next_loc, OFFSETS[grid[next_loc]]),
                     ]
                 else:
-                    ... # above
+                    ...  # above
 ```
 
 Once we know those points, we can check each of the spaces we'd try to move into and bail if they're not all available:
 
 ```py
 ...
+
 
 class Solution(StrSplitSolution):
     ...
@@ -463,6 +471,7 @@ Lastly, we tweak our result calculation slightly:
 
 ```py rem={9} ins={10}
 ...
+
 
 class Solution(StrSplitSolution):
     ...

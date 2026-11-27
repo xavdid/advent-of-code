@@ -29,25 +29,26 @@ So, let's code that up. Since we'll be starting from a bunch of trailheads, lets
 type GridPoint = tuple[int, int]
 type IntGrid = dict[GridPoint, int]
 
+
 def score_trailhead(grid: IntGrid, trailhead: GridPoint) -> int:
     score = 0
     visited: set[GridPoint] = set()
 
-    queue: list[GridPoint] = [trailhead] # 1
+    queue: list[GridPoint] = [trailhead]  # 1
 
-    while queue: # 2
-        cur = queue.pop() # 2
+    while queue:  # 2
+        cur = queue.pop()  # 2
 
-        if cur in visited: # 3
+        if cur in visited:  # 3
             continue
 
-        visited.add(cur) # 4
+        visited.add(cur)  # 4
 
-        if (val := grid[cur]) == 9: # 5
+        if (val := grid[cur]) == 9:  # 5
             score += 1
             continue
 
-        queue.extend( # 6
+        queue.extend(  # 6
             n for n in neighbors(cur, num_directions=4) if grid.get(n) == val + 1
         )
         # 7 - now we loop
@@ -64,14 +65,13 @@ Next, we actually have to parse the grid. Luckily, I've got another helper for t
 ```py
 ...
 
+
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
         grid = parse_grid(self.input, int_vals=True)
 
         return sum(
-            score_trailhead(grid, trailhead)
-            for trailhead, v in grid.items()
-            if v == 0
+            score_trailhead(grid, trailhead) for trailhead, v in grid.items() if v == 0
         )
 ```
 

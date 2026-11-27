@@ -25,6 +25,7 @@ Before we can enqueue them, we'll need a way to store list items. We'll use a `n
 ```py
 from typing import NamedTuple
 
+
 class Item(NamedTuple):
     id: int
     value: int
@@ -36,13 +37,13 @@ Anyway, now we can parse our input:
 
 ```py
 from collections import deque
+
 ...
+
 
 class Solution(IntSplitSolution):
     def part_1(self) -> int:
-        items: list[Item] = [
-            Item(idx, value) for idx, value in enumerate(self.input)
-        ]
+        items: list[Item] = [Item(idx, value) for idx, value in enumerate(self.input)]
         d = deque(items)
 ```
 
@@ -60,17 +61,18 @@ Here's how that looks:
 ```py
 ...
 
+
 class Solution(IntSplitSolution):
     def part_1(self) -> int:
         ...
 
         for item in items:
-            d.rotate(-d.index(item)) # 1
+            d.rotate(-d.index(item))  # 1
             assert d[0] == item
 
-            d.popleft() # 2
-            d.rotate(-item.value) # 3
-            d.appendleft(i) # 4
+            d.popleft()  # 2
+            d.rotate(-item.value)  # 3
+            d.appendleft(i)  # 4
 ```
 
 Note that we rotate by `-item.value`, because positive arguments to `.rotate` move towards the right and we want our positive rotations to move the rest of the list left (towards the front).
@@ -81,6 +83,7 @@ Finally, we need to find the item with value `0`, put it at the front of the lis
 from typing import Optional
 
 ...
+
 
 class Solution(IntSplitSolution):
     def part_1(self) -> int:
@@ -110,6 +113,7 @@ There are two main changes to make. First, we have to account for the multiplier
 ```py
 ...
 
+
 class Solution(IntSplitSolution):
     def _solve(self, multiplier: int, num_mixes: int):
         items = [Item(idx, value * multiplier) for idx, value in enumerate(self.input)]
@@ -120,11 +124,11 @@ class Solution(IntSplitSolution):
             for item in items:
                 ...
 
-                d.popleft() # step 2 from before
+                d.popleft()  # step 2 from before
 
                 rotation = item.value % (num_items - 1)
 
-                d.rotate(-rotation) # step 3 before
+                d.rotate(-rotation)  # step 3 before
 
                 ...
 ```

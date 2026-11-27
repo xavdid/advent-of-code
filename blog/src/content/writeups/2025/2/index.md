@@ -65,7 +65,9 @@ And that works! But we can fix it up a bit. We're only adding numbers into `tota
 
 ```py
 from itertools import chain
+
 ...
+
 
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
@@ -78,9 +80,7 @@ Or as a 1-liner:
 
 ```py
 return sum(
-    i
-    for i in chain.from_iterable(map(parse_range, self.input))
-    if not is_valid(i)
+    i for i in chain.from_iterable(map(parse_range, self.input)) if not is_valid(i)
 )
 ```
 
@@ -142,6 +142,7 @@ def is_valid_repeated(i: int) -> bool:
 
     return True
 
+
 class Solution(StrSplitSolution):
     ...
 
@@ -157,6 +158,7 @@ Whenever you're matching text in a specific shape, regular expressions are your 
 
 ```py
 import re
+
 
 def is_valid_repeated_regex(i: int) -> bool:
     return not re.match(r"^(\d+)\1+$", str(i))

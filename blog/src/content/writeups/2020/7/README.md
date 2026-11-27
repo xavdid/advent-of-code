@@ -26,22 +26,22 @@ for line in self.input:
     # light red bags contain 1 bright white bag, 2 muted yellow bags.
 
     # this_bag holds these_bags
-    this_bag, held_bags = s.split(' bags contain ')
+    this_bag, held_bags = s.split(" bags contain ")
 
-    if 'no other bags' in held_bags:
+    if "no other bags" in held_bags:
         pass
 
     # ['light red', '1 bright white bag, 2 muted yellow bags']
 
-    held_bags = held_bags.split(', ')
+    held_bags = held_bags.split(", ")
 
     # ['1 bright white bag', '2 muted yellow bags']
 
     these_bags = []
     # just grab the adjective and color
     for bag in held_bags:
-        bag_parts = bag.split(' ')
-        these_bags.append(' '.join(bag_parts[1:3]))
+        bag_parts = bag.split(" ")
+        these_bags.append(" ".join(bag_parts[1:3]))
 
     # ['bright white', 'muted yellow']
 
@@ -61,9 +61,9 @@ In this function, we want to stop recursing if we definitively know whether or n
 ```py
 def can_hold_gold(self, bag) -> bool:
     if self.mapping[bag] == []:
-        return False # definitely no
-    if 'shiny gold' in self.mapping[bag]:
-        return True # definitely yes
+        return False  # definitely no
+    if "shiny gold" in self.mapping[bag]:
+        return True  # definitely yes
 ```
 
 Assuming there's not a loop in the bags (red holds blue, which holds red), we'll eventually reach one of these two paths and our function will stop recursing. Awesome.
@@ -132,6 +132,7 @@ Now that we have to start paying attention to the _number_ of bags, we need a li
 ```py
 from dataclasses import dataclass, field
 
+
 @dataclass
 class HoldInfo:
     color: str
@@ -151,14 +152,14 @@ class BagInfo:
 We can tweak our code from part 1 to use this new class without much effort:
 
 ```py
-bag_info = BagInfo('dark blue')
+bag_info = BagInfo("dark blue")
 
 # empty bag
 bag_info.can_hold_gold = False
 bag_info.num_bags_held = 0
 
 # full bag
-bag_info.held_bags = [HoldInfo('dark blue', 3), ...]
+bag_info.held_bags = [HoldInfo("dark blue", 3), ...]
 ```
 
 Just like before, if `bag_info.can_hold_gold` is `None`, we need to calculate and store the result. Then, either way, we can return that value. We'll take a similar approach with `num_bags_held`.

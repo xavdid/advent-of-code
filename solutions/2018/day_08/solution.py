@@ -39,11 +39,7 @@ class Solution(BaseSolution):
                 return (totals, sum(data[:metas]), data[metas:])
             return (
                 totals,
-                sum(
-                    scores[k - 1]
-                    for k in data[:metas]
-                    if k > 0 and k <= len(scores)
-                ),
+                sum(scores[k - 1] for k in data[:metas] if k > 0 and k <= len(scores)),
                 data[metas:],
             )
 

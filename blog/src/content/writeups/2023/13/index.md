@@ -41,7 +41,7 @@ Now for the trick. We _could_ write a `reflection_col` that's a sideways version
 There's a trick with `zip` that allows us to do exactly what we need:
 
 ```py
-l = ['qwer', 'asdf', 'zxcv']
+l = ["qwer", "asdf", "zxcv"]
 # [
 #   'qwer',
 #   'asdf',
@@ -73,6 +73,7 @@ Sum our input up and we're off to part 2:
 ```py
 ...
 
+
 class Solution(TextSolution):
     def part_1(self) -> int:
         return sum(score_block(block) for block in self.input.split("\n\n"))
@@ -98,6 +99,7 @@ Now we can plug it back into our `reflection` function:
 ```py ins=", distance_to_match: int" ins=", distance_to_match" ins={8-11}
 ...
 
+
 def reflection_row(block: list[str], distance_to_match: int) -> int:
     for idx in range(len(block)):
         if idx == 0:
@@ -110,6 +112,7 @@ def reflection_row(block: list[str], distance_to_match: int) -> int:
             return idx
 
     return 0
+
 
 def score_block(block: str, distance_to_match: int) -> int:
     rows = block.split("\n")

@@ -17,7 +17,7 @@ class Solution(StrSplitSolution):
     def parse_stacks(self):
         # !! REPLACE WITH YOUR INPUT
         return [
-            [], # to make the stacks 1-indexed
+            [],  # to make the stacks 1-indexed
             # <-- bottom of the stack is on left
             list("FTCLRPGQ"),
             list("NQHWRFSJ"),
@@ -39,7 +39,7 @@ Stack input parsing aside, day 5's bark is worse than its bite. Parsing the inst
 
 ```py
 class Solution(StrSplitSolution):
-    separator = "\n\n" # so the stacks and instructions are separate
+    separator = "\n\n"  # so the stacks and instructions are separate
 
     ...
 
@@ -80,10 +80,10 @@ The full syntax is `[start : stop : step]`. If any argument is missing, it falls
 If we _just_ wanted the last 3 of a stack, we could use `[:-3]`. And if we wanted to reverse the whole thing, we could use `[::-1]` (to step through in reverse order). But, combining them, we swap our start to the stop position, because we're going in reverse. All together:
 
 ```py
-[1,2,3,4,5,6,7,8,9][-3:] # [7, 8, 9]
-[1,2,3,4,5,6,7,8,9][::-1] # [9, 8, 7, 6, 5, 4, 3, 2, 1]
-[1,2,3,4,5,6,7,8,9][-3::-1] # [7, 6, 5, 4, 3, 2, 1]; wrong!
-[1,2,3,4,5,6,7,8,9][:-4:-1] # [9, 8, 7]; bingo!
+[1, 2, 3, 4, 5, 6, 7, 8, 9][-3:]  # [7, 8, 9]
+[1, 2, 3, 4, 5, 6, 7, 8, 9][::-1]  # [9, 8, 7, 6, 5, 4, 3, 2, 1]
+[1, 2, 3, 4, 5, 6, 7, 8, 9][-3::-1]  # [7, 6, 5, 4, 3, 2, 1]; wrong!
+[1, 2, 3, 4, 5, 6, 7, 8, 9][:-4:-1]  # [9, 8, 7]; bingo!
 ```
 
 Because we're using the stop position, we have to increase the value by 1, because slices work like `range`s do (the `stop` isn't included). But, we're stepping backwards, so we decrement it by 1- that's why `[:-4:-1]` gives us the last 3 elements.
@@ -105,16 +105,17 @@ Or, we take advantage of a little-used global function: `slice`. It turns out, t
 
 ```py
 # same answers results as above
-[1,2,3,4,5,6,7,8,9][slice(-3, None)]
-[1,2,3,4,5,6,7,8,9][slice(None, None, -1)]
-[1,2,3,4,5,6,7,8,9][slice(-3,None,-1)]
-[1,2,3,4,5,6,7,8,9][slice(None, -4, -1)]
+[1, 2, 3, 4, 5, 6, 7, 8, 9][slice(-3, None)]
+[1, 2, 3, 4, 5, 6, 7, 8, 9][slice(None, None, -1)]
+[1, 2, 3, 4, 5, 6, 7, 8, 9][slice(-3, None, -1)]
+[1, 2, 3, 4, 5, 6, 7, 8, 9][slice(None, -4, -1)]
 ```
 
 Used in conjunction with our lambda-injection pattern from [yesterday](/writeups/2022/day/4/#and-another-one), we can write some pretty clean code. Check this out:
 
 ```py
 from typing import Callable
+
 
 class Solution(StrSplitSolution):
     ...
@@ -157,14 +158,14 @@ I had two ideas. The first idea was to get the index of each number in the botto
 Python has a global function, `zip`, which takes any number of iterables and returns the first of each, second of each, etc:
 
 ```py
-list(zip('ABC', '123'))
+list(zip("ABC", "123"))
 # [('A', '1'), ('B', '2'), ('C', '3')]
 ```
 
 If we use that in conjunction with the spread operator discussed [yesterday](/writeups/2022/day/4/), we can `zip` the lines in our stacks so each character in the top line becomes the beginning of a new string, each character in the second line is the second character, etc. Here's how that looks with the sample input:
 
 ```py
-list(zip(*lines.split('\n')))
+list(zip(*lines.split("\n")))
 
 #     [D]
 # [N] [C]
@@ -174,13 +175,13 @@ list(zip(*lines.split('\n')))
 # becomes
 
 [
-    (' ', '[', '[', ' '),
-    (' ', 'N', 'Z', '1'),
-    (' ', ']', ']', ' '),
-    (' ', ' ', ' ', ' '),
-    ('[', '[', '[', ' '),
-    ('D', 'C', 'M', '2'),
-    (']', ']', ']', ' ')
+    (" ", "[", "[", " "),
+    (" ", "N", "Z", "1"),
+    (" ", "]", "]", " "),
+    (" ", " ", " ", " "),
+    ("[", "[", "[", " "),
+    ("D", "C", "M", "2"),
+    ("]", "]", "]", " "),
 ]
 ```
 
@@ -191,29 +192,29 @@ Which is _mostly_ usable, though there are a couple of issues. Firstly, our line
 That's because `zip` stops as soon as _any_ of the iterables end:
 
 ```py
-list(zip('ABC', '12'))
+list(zip("ABC", "12"))
 # [('A', '1'), ('B', '2')]
 ```
 
 Luckily, there's a `zip_longest` in `itertools` which will fix this for us. It adds `None` where there are holes. Combine that with the `reverse` we discussed above and we have a pretty usable data structure:
 
 ```py
-list(zip_longest(*reversed(s.split('\n'))))
+list(zip_longest(*reversed(s.split("\n"))))
 
 # becomes
 
 [
-    (' ', '[', '[', ' '),
-    ('1', 'Z', 'N', ' '),
-    (' ', ']', ']', ' '),
-    (' ', ' ', ' ', ' '),
-    (' ', '[', '[', '['),
-    ('2', 'M', 'C', 'D'),
-    (' ', ']', ']', ']'),
-    (' ', ' ', None, None),
-    (' ', '[', None, None),
-    ('3', 'P', None, None),
-    (None, ']', None, None)
+    (" ", "[", "[", " "),
+    ("1", "Z", "N", " "),
+    (" ", "]", "]", " "),
+    (" ", " ", " ", " "),
+    (" ", "[", "[", "["),
+    ("2", "M", "C", "D"),
+    (" ", "]", "]", "]"),
+    (" ", " ", None, None),
+    (" ", "[", None, None),
+    ("3", "P", None, None),
+    (None, "]", None, None),
 ]
 ```
 

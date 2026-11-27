@@ -21,7 +21,9 @@ def all_in_range(points: Points) -> bool:
 def print_grid(points: Points, max_y: int, min_y: int = -1):
     result = []
     for y in range(max_y + 2, min_y, -1):
-        result.append(f'|{"".join("#" if (x,y) in points else "." for x in range(7))}|')  # noqa: PERF401
+        result.append(
+            f"|{''.join('#' if (x, y) in points else '.' for x in range(7))}|"
+        )  # noqa: PERF401
     if min_y == -1:
         result.append("+-------+")
     print("\n".join(result))
@@ -121,7 +123,7 @@ class Solution(TextSolution):
             while True:
                 # L/R
                 wind_index, wind_direction = next(wind)
-                new_points = block.moved_points(cast('Direction', wind_direction))
+                new_points = block.moved_points(cast("Direction", wind_direction))
                 if new_points.isdisjoint(settled_points) and all_in_range(new_points):
                     block.points = new_points
 

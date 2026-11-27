@@ -67,6 +67,7 @@ Now we get to the matching. First, we throw out the invalid tickets (tickets whe
 def is_valid_ticket(self, ticket: str) -> bool:
     return all([self.is_valid_value(int(v)) for v in ticket.split(",")])
 
+
 # ---
 
 tickets = self.input.split("\n\n")[2].split("\n")[1:]
@@ -195,9 +196,7 @@ All that's left is to calculate the final answer. We need each `departure X` fie
 ```py
 from math import prod
 
-my_ticket = list(
-    map(int, self.input.split("\n\n")[1].split("\n")[1].split(","))
-)
+my_ticket = list(map(int, self.input.split("\n\n")[1].split("\n")[1].split(",")))
 
 return prod(
     [

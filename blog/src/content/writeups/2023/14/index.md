@@ -15,6 +15,7 @@ Next, we need to roll the rocks up. There might be a clever way to do this, but 
 ```py
 # import my parse_grid func
 
+
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
         rocks = set(parse_grid(self.input, ignore_chars=".#"))
@@ -68,7 +69,8 @@ Let's knock those out one at a time.
 First, the rolling. Like I said, making this pretty may be tricky. But it doesn't need to be pretty at first! To that end, I wrote 4 functions, one for each direction. `roll_up` is the middle section of our part 1 code. The other directions have small tweaks (highlighted), where they replace the other half of the tuple, sort the `rocks` differently, or tweak the `range` to go a different direction:
 
 ```py ins={1,3,4,7,11,14,15,22,25,28}
-Points = set[tuple[int,int]]
+Points = set[tuple[int, int]]
+
 
 def roll_down(rocks: Points, walls: Points, grid_size: int) -> None:
     for row, col in sorted(rocks, reverse=True):
@@ -76,6 +78,7 @@ def roll_down(rocks: Points, walls: Points, grid_size: int) -> None:
 
         for potential_new_row in range(row + 1, grid_size):
             ...
+
 
 def roll_left(rocks: Points, walls: Points) -> None:
     for row, col in sorted(rocks, key=lambda loc: loc[1]):
@@ -90,6 +93,7 @@ def roll_left(rocks: Points, walls: Points) -> None:
         if new_col is not None:
             rocks.remove((row, col))
             rocks.add((row, new_col))
+
 
 def roll_right(rocks: Points, walls: Points, grid_size: int) -> None:
     for row, col in sorted(rocks, key=lambda loc: loc[1], reverse=True):
@@ -111,6 +115,7 @@ def print_grid(rocks: Points, walls: Points, size: int) -> None:
             print("O" if loc in rocks else ("#" if loc in walls else "."), end="")
         print()
 
+
 rocks = set(parse_grid(self.input, ignore_chars=".#"))
 walls = set(parse_grid(self.input, ignore_chars=".O"))
 grid_size = len(self.input)
@@ -128,6 +133,7 @@ Now that we can correctly tumble rocks, it's time to loop:
 
 ```py ins={9,11-15}
 ...
+
 
 class Solution(StrSplitSolution):
     def part_2(self) -> int:
@@ -153,11 +159,12 @@ We know we're in a loop if we, at the end of a cycle, have the exact same set of
 ```py ins={7,9,13-50}
 ...
 
+
 class Solution(StrSplitSolution):
     def part_2(self) -> int:
         ...
 
-        states: dict[frozenset[tuple[int,int]], int] = {}
+        states: dict[frozenset[tuple[int, int]], int] = {}
 
         for i in range(NUM_CYCLES):
             roll_up(rocks, walls)
@@ -192,6 +199,7 @@ Math wise, this isn't bad. When we find the loop, we need to add a multiple of `
 
 ```py ins={7,8,14-17,20}
 ...
+
 
 class Solution(StrSplitSolution):
     def part_2(self) -> int:
@@ -248,6 +256,7 @@ Of the 3 differences, only #3 is really going to give us any trouble. Let's writ
 ```py ins="range_builder(row)" ins="reverse=reverse_sort" ins={1,4,20-25,29-34}
 RangeGen = Callable[[int], range]
 
+
 def _roll_vertically(
     rocks: Points, walls: Points, reverse_sort: bool, range_builder: RangeGen
 ) -> None:
@@ -263,6 +272,7 @@ def _roll_vertically(
         if new_row is not None:
             rocks.remove((row, col))
             rocks.add((new_row, col))
+
 
 def roll_up(rocks: Points, walls: Points) -> None:
     _roll_vertically(
@@ -333,6 +343,7 @@ def _roll(
             rocks.remove(rock)
             rocks.add(new_rock)
 
+
 def roll_up(rocks: Points, walls: Points) -> None:
     _roll(
         rocks,
@@ -342,7 +353,8 @@ def roll_up(rocks: Points, walls: Points) -> None:
         index_to_replace=0,
     )
 
-... # same for other directions
+
+...  # same for other directions
 ```
 
 Also not too bad! We aren't able to destructure anything, but I'm not sure that makes it less readable. Also, after forgetting to add the dynamic sorting method, I realized it's apparently not necessary. The `reverse` is still important, but sorting the rocks horizontally doesn't require them to be sorted right to left. The more you know!

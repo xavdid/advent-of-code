@@ -23,6 +23,7 @@ Since we're picking variable-length numbers out of the grid, we'll turn once aga
 ```py
 import re
 
+
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
         total = 0
@@ -59,6 +60,7 @@ We _could_ carefully check our location before checking surrounding lines, but t
 
 ```py ins={4-13} ins="grid"
 ...
+
 
 class Solution(StrSplitSolution):
     def padded_input(self) -> list[str]:
@@ -109,6 +111,7 @@ Ultimately we'll need the gears surrounded by exactly 2 numbers, so we have to s
 from collections import defaultdict
 
 ...
+
 
 class Solution(StrSplitSolution):
     ...
@@ -164,6 +167,7 @@ The last thing is the result. For each gear with exactly 2 numbers, multiply the
 from operator import mul
 
 ...
+
 
 class Solution(StrSplitSolution):
     ...

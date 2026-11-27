@@ -19,6 +19,7 @@ from dataclasses import InitVar, dataclass
 
 GridPoint = tuple[int, int]
 
+
 @dataclass
 class Sensor:
     x: int
@@ -41,7 +42,9 @@ Next, we parse input. We could do a regex for the whole line, but we know there 
 
 ```py
 from re import findall
+
 ...
+
 
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
@@ -74,7 +77,7 @@ target_row = 10 if self.use_test_data else 2000000
 return sum(
     any(s.can_reach((x, target_row)) for s in sensors)
     for x in range(x_min, x_max + 1)
-    if (x, target_row) not in beacons # remove duplicates
+    if (x, target_row) not in beacons  # remove duplicates
 )
 ```
 
@@ -117,6 +120,7 @@ from operator import itemgetter
 
 ...
 
+
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
         ...
@@ -139,6 +143,7 @@ Finally, we create one large range that encompasses the whole thing. We know the
 
 ```py
 ...
+
 
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
@@ -173,7 +178,9 @@ class Sensor:
             return range(max(res.start, 0), min(res.stop, TUNING_MULTIPLIER))
         return res
 
+
 ...
+
 
 class Solution(StrSplitSolution):
     ...

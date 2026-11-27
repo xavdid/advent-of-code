@@ -25,7 +25,7 @@ If there's `N` elements to check, there's space for `N-1` operators. We need to 
 ```py
 from itertools import product
 
-list(product('AB', repeat=3))
+list(product("AB", repeat=3))
 # => [
 #     ('A', 'A', 'A'),
 #     ('A', 'A', 'B'),
@@ -49,6 +49,7 @@ from typing import Callable, Sequence
 
 type Operation = Callable[[int, int], int]
 
+
 def process_ops(nums: list[int], ops: Sequence[Operation]) -> int:
     if len(nums) == 1:
         return nums[0]
@@ -64,7 +65,9 @@ Now we can jump back to `process_line`. We've got our numbers an operators, so n
 ```py
 from itertools import product
 from operator import add, mul
+
 ...
+
 
 def process_line(line: str) -> int:
     target, *inputs = parse_int_list(line.replace(":", "").split())
@@ -84,6 +87,7 @@ So our actual solution is only:
 
 ```py
 ...
+
 
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
@@ -124,6 +128,7 @@ So our part 2 answer is:
 ```py
 ...
 
+
 class Solution(StrSplitSolution):
     ...
 
@@ -144,11 +149,13 @@ Why, it's `functools.partial` to the rescue ([docs](https://docs.python.org/3/li
 ```py
 from functools import partial
 
+
 def add(a, b):
     return a + b
 
+
 add_two = partial(add, b=2)
-add_two(3) # => 5
+add_two(3)  # => 5
 ```
 
 We can do the same thing to pre-bind `include_concat` to our `process_line` function. And like that, we're in business:
@@ -157,6 +164,7 @@ We can do the same thing to pre-bind `include_concat` to our `process_line` func
 from multiprocessing import Pool
 
 ...
+
 
 class Solution(StrSplitSolution):
     ...

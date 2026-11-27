@@ -15,6 +15,7 @@ While there may be a clever way to do this, the most maintainable [^1] way will 
 ```py
 from enum import Enum
 
+
 class Shape(Enum):
     ROCK = 1
     PAPER = 2
@@ -41,9 +42,9 @@ from typing import List, Tuple
 
 ...
 
+
 # my base class
 class Solution(StrSplitSolution):
-
     def parse_games(self) -> List[Tuple[Shape, Shape]]:
         return [tuple(map(Shape.from_letter, game.split(" "))) for game in self.input]
 ```
@@ -54,6 +55,7 @@ Next we have to actually play the game. Given a game, we should return a number 
 
 ```py
 ...
+
 
 def value_for_game(moves: Tuple[Shape, Shape]) -> int:
     opp, you = moves
@@ -95,6 +97,7 @@ First we need another enum, to describe the desired result of the game:
 ```py
 ...
 
+
 class Result(Enum):
     LOSE = "X"
     TIE = "Y"
@@ -106,9 +109,11 @@ Notice how we can use both letters and numbers for enum values! This is a conven
 ```py
 ...
 
+
 def parse_shape_and_result(game: str) -> Tuple[Shape, Result]:
     shape, result = game.split(" ")
     return Shape.from_letter(shape), Result(result)
+
 
 class Solution(StrSplitSolution):
     ...
@@ -142,6 +147,7 @@ We've built ourselves a little decision tree! We didn't even have to include the
 
 ```py
 ...
+
 
 def value_for_desired_result(game_state: Tuple[Shape, Result]) -> int:
     opp, res = game_state

@@ -41,6 +41,7 @@ def find_packet_start(s: str, packet_size: int) -> int:
             return i
     raise ValueError("not found")
 
+
 class Solution(TextSolution):
     def part_1(self) -> int:
         return find_packet_start(self.input, 4)

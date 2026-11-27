@@ -31,7 +31,7 @@ Part 1 is helpful for tokenizing the input - each character is a token! We don't
 
 ```py
 for line in self.input:
-    tokens = line.replace(' ', '')
+    tokens = line.replace(" ", "")
 ```
 
 Pretty harmless so far! We could also send the replaced string through a `list` call, but for our purposes (stepping through the tokens via an index, one at a time) a `list` and `string` are identical.
@@ -44,6 +44,7 @@ We can store representations of the `+` and `*` as their underlying Python funct
 from operator import __add__, __mul__
 
 OPERATORS = {"+": __add__, "*": __mul__}
+
 
 def solve(equation: str) -> int:
     number = None
@@ -202,18 +203,14 @@ Note that the parser correctly groups `2 * 3`, something we want to take advanta
 ```py
 import ast
 
-print(ast.dump(ast.format('1 + 2 * 3', mode='eval')))
+print(ast.dump(ast.format("1 + 2 * 3", mode="eval")))
 
 # I formatted this manually to make it clearer
 Expression(
     body=BinOp(
         left=Constant(value=1),
         op=Add(),
-        right=BinOp(
-            left=Constant(value=2),
-            op=Mult(),
-            right=Constant(value=3)
-        )
+        right=BinOp(left=Constant(value=2), op=Mult(), right=Constant(value=3)),
     )
 )
 ```
@@ -223,12 +220,9 @@ If we replace the `+` with `/` and `*` with `-` in the input string so that Pyth
 ```py
 Expression(
     body=BinOp(
-        left=BinOp(
-            left=Constant(value=1),
-            op=Div(),
-            right=Constant(value=2)),
+        left=BinOp(left=Constant(value=1), op=Div(), right=Constant(value=2)),
         op=Sub(),
-        right=Constant(value=3)
+        right=Constant(value=3),
     )
 )
 ```
@@ -237,6 +231,7 @@ All that remains is to edit the AST so that `Div()` becomes `Add()` and `Sub()` 
 
 ```py
 import ast
+
 
 class SwapPrecedence(ast.NodeTransformer):
     def visit_Sub(self, node):

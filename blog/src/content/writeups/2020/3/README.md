@@ -12,7 +12,7 @@ This is simpler than it looked at first glance. We only look at each row once an
 
 ```py
 trees = 0
-width = len(self.input[0]) # only need to calculate once
+width = len(self.input[0])  # only need to calculate once
 for index, line in enumerate(self.input):
     if line[(index * 3) % width] == "#":
         trees += 1

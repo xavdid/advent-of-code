@@ -88,9 +88,9 @@ class Grid:
             if pos == end_point:
                 return next_t
 
-            assert (
-                pos not in self.states[t]
-            ), f"Invalid! Occupied tile {pos} at time {t} at the same time a storm did"
+            assert pos not in self.states[t], (
+                f"Invalid! Occupied tile {pos} at time {t} at the same time a storm did"
+            )
 
             next_state = self.state_at(next_t)
 

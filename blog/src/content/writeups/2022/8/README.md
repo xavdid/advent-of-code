@@ -26,11 +26,7 @@ V  .....
 Here's the parsed sample:
 
 ```py
-[[3, 0, 3, 7, 3],
- [2, 5, 5, 1, 2],
- [6, 5, 3, 3, 2],
- [3, 3, 5, 4, 9],
- [3, 5, 3, 9, 0]]
+[[3, 0, 3, 7, 3], [2, 5, 5, 1, 2], [6, 5, 3, 3, 2], [3, 3, 5, 4, 9], [3, 5, 3, 9, 0]]
 ```
 
 The first row of interior trees we'll be considering (`5`, `5`, and `1`) are at coordinates `(1,1)`, `(1,2)`, and `(1,3)`.
@@ -168,7 +164,7 @@ class Solution(StrSplitSolution):
         ):
             visible, dist = func(row, col)
             is_visible = is_visible or visible
-            result *= dist + 1 # because it's a distance, minimum 1
+            result *= dist + 1  # because it's a distance, minimum 1
 
         return is_visible, result
 

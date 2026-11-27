@@ -70,7 +70,9 @@ class Solution(StrSplitSolution):
                 for a, b in itertools.pairwise(rope):
                     tail_offset = a.offset(b)
                     if should_move(tail_offset):
-                        b.move(cast("GridPoint", tuple(map(squish_offset, tail_offset))))
+                        b.move(
+                            cast("GridPoint", tuple(map(squish_offset, tail_offset)))
+                        )
 
         return len(rope[-1].locations)
 

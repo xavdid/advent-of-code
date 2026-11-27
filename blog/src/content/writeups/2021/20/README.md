@@ -54,11 +54,13 @@ DIRECTIONS = sorted(product((-1, 0, 1), repeat=2), key=itemgetter(1))
 def itemgetter(N: int):
     def inner(obj):
         return obj[N]
+
     return inner
 
-l = ['a', 'b', 'c']
+
+l = ["a", "b", "c"]
 get_1 = itemgetter(1)
-print(get_1(l)) # => 'b'
+print(get_1(l))  # => 'b'
 ```
 
 This lets us sort our list of tuples by their second element (instead of by their first, the default). We could have also used `lambda x: x[1]` as the `key`, but `itemgetter` is more of a standard and handles more complex cases, so it's good to be familiar with it.
@@ -102,7 +104,6 @@ def neighbors(
             continue
 
         yield (rx, ry)
-
 ```
 
 Finally, we can do our actual enhancement like I described above:

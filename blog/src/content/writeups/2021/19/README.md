@@ -15,6 +15,7 @@ First, input parsing! Not too bad today, just a little verbose. For each block (
 ```py
 Point3D = Tuple[int, int, int]
 
+
 class Solution:
     ...
 
@@ -126,30 +127,24 @@ Of course, the points aren't sorted in our puzzle input. So, we have to compare 
 If we run the `difference` column through a `Counter`, we get:
 
 ```py
-Counter({
-    # difference : # occurrences
-    4: 4,
-    3: 3,
-    5: 3,
-    2: 2,
-    6: 2,
-    1: 1,
-    7: 1
-})
+Counter(
+    {
+        # difference : # occurrences
+        4: 4,
+        3: 3,
+        5: 3,
+        2: 2,
+        6: 2,
+        1: 1,
+        7: 1,
+    }
+)
 ```
 
 This tells us that for `x` values, there are 4 overlapping beacons. In the actual puzzle, we need 12, but this validates that our initial plan works! We see similar results with the `y` offsets counter:
 
 ```py
-Counter({
-    -1: 4,
-     0: 3,
-    -2: 3,
-     1: 2,
-    -3: 2,
-     2: 1,
-    -4: 1
-})
+Counter({-1: 4, 0: 3, -2: 3, 1: 2, -3: 2, 2: 1, -4: 1})
 ```
 
 It's worth noting that this approach depends on the fact that each beacon is unique in each dimension (an assumption we can verify in the example output). I suspect this approach wouldn't be viable with a random dataset; luckily, we don't have one of those!
@@ -261,7 +256,7 @@ def align_scanner_reports(
         difference = target_dim = None
 
         source_dim_values = [b[source_dim] for b in source_scanner]
-        for (signed_int, target_dim) in product((1, -1), range(3)):
+        for signed_int, target_dim in product((1, -1), range(3)):
             # bail early if we have already seen a successful match in this dimension
             if target_dim in found_dims:
                 continue
@@ -361,7 +356,7 @@ while aligned_scanner_reports:
         aligned_target, scanner_location = align_scanner_reports(source, target)
 
         if not (aligned_target and scanner_location):
-           # 3.
+            # 3.
             needs_recheck.append(target)
             continue
 
@@ -390,8 +385,8 @@ That's the total distance to get from each of those points to another. To find t
 
 ```py
 farthest_scanner = max(
-   sum(abs(a_dim - b_dim) for a_dim, b_dim in zip(A, B))
-   for A, B in product(scanner_locations, repeat=2)
+    sum(abs(a_dim - b_dim) for a_dim, b_dim in zip(A, B))
+    for A, B in product(scanner_locations, repeat=2)
 )
 ```
 

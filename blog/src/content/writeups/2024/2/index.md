@@ -16,7 +16,7 @@ The stdlib function `iterools.pairwise` lets us iterate over every adjacent pair
 ```py
 from itertools import pairwise
 
-list(pairwise([2,4,6,8,10]))
+list(pairwise([2, 4, 6, 8, 10]))
 # => [(2, 4), (4, 6), (6, 8), (8, 10)]
 ```
 
@@ -32,6 +32,7 @@ Past that, encoding the rules is simple:
 ```py
 from itertools import pairwise
 
+
 def is_strictly_increasing(vals: list[int]) -> bool:
     return all(l < r and 1 <= r - l <= 3 for l, r in pairwise(vals))
 ```
@@ -43,6 +44,7 @@ Because a valid decreasing list is just a valid increasing list in reverse, we c
 ```py
 ...
 
+
 def is_safe(vals: list[int]) -> bool:
     return is_strictly_increasing(vals) or is_strictly_increasing(vals[::-1])
 ```
@@ -53,6 +55,7 @@ To actually solve the puzzle, we have to run every line in the input through `is
 
 ```py
 ...
+
 
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
@@ -76,7 +79,9 @@ The only extra code we need here is an easy way to get all of the "dampened" ver
 
 ```py
 from typing import Iterable
+
 ...
+
 
 def omit_one(vals: list[int]) -> Iterable[list[int]]:
     for idx in range(len(vals)):
@@ -89,6 +94,7 @@ Combine that with a small tweak to part 1 and we're off ot the races:
 
 ```py
 ...
+
 
 class Solution(StrSplitSolution):
     def part_2(self) -> int:

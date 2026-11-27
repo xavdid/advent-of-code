@@ -120,7 +120,7 @@ for i in range(999):
                 continue
             new_point = self.new_point(row, col, c)
 
-            can_move = ... # TODO
+            can_move = ...  # TODO
 
             if can_move:
                 next_grid[new_point] = c
@@ -137,7 +137,7 @@ for i in range(999):
 Unfortunately, our `can_move` conditions are a little more involved. We need to calculate them for each point in the `step` function. We could do something like:
 
 ```py
-if mode == '>':
+if mode == ">":
     can_move = new_point not in grid
 else:
     can_move = new_point not in next_grid and grid.get(new_point) != "v"
@@ -148,6 +148,7 @@ But, that makes our `step` function more context-aware. It would be nice if it w
 ```py
 ...
 
+
 def step(mode: str, can_move: Callable[[GridPoint], bool]):
     ...
 
@@ -156,11 +157,11 @@ def step(mode: str, can_move: Callable[[GridPoint], bool]):
     else:
         next_grid[row, col] = c
 
+
 step(">", lambda new_point: new_point not in grid)
 step(
     "v",
-    lambda new_point: new_point not in next_grid
-    and grid.get(new_point) != "v",
+    lambda new_point: new_point not in next_grid and grid.get(new_point) != "v",
 )
 ```
 

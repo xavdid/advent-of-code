@@ -41,10 +41,11 @@ Using that last one, our part 2 code looks remarkably similar to part 1:
 def range_sum(i: int) -> int:
     return i * (i + 1) // 2
 
+
 min_result = 100_000_000
 for i in range(1, max(self.input)):
-   distance_to_i = sum([range_sum(abs(i - x)) for x in self.input])
-   min_result = min(min_result, distance_to_i)
+    distance_to_i = sum([range_sum(abs(i - x)) for x in self.input])
+    min_result = min(min_result, distance_to_i)
 
 return min_result
 ```
@@ -58,7 +59,8 @@ That's our answer, so we can stop here for the day. There's also a little bonus 
 On my machine, running both parts as written took ~ `.4` seconds (`time ./advent 7`). Out of curiosity, I stuck a `cache` on `range_sum` and it got it down to `.3` seconds. A 25% improvement!
 
 ```py
-from functools import cache # python 3.9+
+from functools import cache  # python 3.9+
+
 
 @cache
 def range_sum(i: int) -> int:
@@ -96,14 +98,14 @@ def add(a, b):
     return a + b
 
 
-add(1, 2) # MISS
-add(1, 2) # HIT
-add(2, 1) # MISS
+add(1, 2)  # MISS
+add(1, 2)  # HIT
+add(2, 1)  # MISS
 
-add(2, 2) # MISS
+add(2, 2)  # MISS
 
-add(2, 3) # MISS
-add(2, 3) # HIt
+add(2, 3)  # MISS
+add(2, 3)  # HIt
 ```
 
 In the above example, `func` is `add` and `(a,b)` is `args`. The first time our wrapped `add` is called with `(1,2)`, it's not in our `results`. So, we actually run the now-obscrued `add` function (because remember, the user is _really_ calling `_function_wrapper` when they write `add(1,2)`), get our result, store it for later, and return it. The second time `add` is called with `(1,2)`, we know we've done that exact calculation before, so we just return the value in the dict.

@@ -41,9 +41,11 @@ The next thing we'll need to know is the bounds of our cube space - the biggest 
 def min_z(self):
     min({p[0] for p in self.cubes})
 
+
 @property
 def min_y(self):
     min({p[1] for p in self.cubes})
+
 
 ...
 ```
@@ -56,13 +58,16 @@ In any case, you'll notice that all 6 of these functions are _very_ similar. So 
 def _extreme_coord(self, index: int, func: Callable) -> int:
     return func({c[index] for c in self.cubes})
 
+
 @property
 def min_x(self) -> int:
     return self._extreme_coord(0, min)
 
+
 @property
 def min_y(self) -> int:
     return self._extreme_coord(1, min)
+
 
 ...
 ```
@@ -85,6 +90,7 @@ That's perfectly correct, but a little ugly because of the extreme nesting. Luck
 ```py
 from itertools import product
 
+
 def all_cube_coords(self):
     # +1 to be range inclusive
     return product(
@@ -100,6 +106,7 @@ Ok, so we'll be able to look at each cube in our problem space - what do we do w
 
 ```py
 COORD_OFFSETS = (-1, 0, 1)
+
 
 def neighbors(self, cube_x: int, cube_y: int, cube_z: int):
     for x, y, z in product(COORD_OFFSETS, repeat=3):
@@ -120,6 +127,7 @@ def num_active_neighbors(self, x: int, y: int, z: int) -> int:
             if self.cubes[neighbor]
         ]
     )
+
 
 @property
 def num_active(self) -> int:
@@ -179,9 +187,7 @@ def get_neighbors(cell: Tuple[int, ...]):
 From the main loop, we use that to build `neighbors`, a `Counter` which tracks how many time each neighbor is looked at. The key is the cell-tuple and the value is the number of occurrences:
 
 ```py
-neighbors = Counter(
-    neighbor for cell in living for neighbor in get_neighbors(cell)
-)
+neighbors = Counter(neighbor for cell in living for neighbor in get_neighbors(cell))
 
 # --- or, less concisely
 

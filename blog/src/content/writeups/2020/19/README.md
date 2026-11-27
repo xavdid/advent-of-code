@@ -78,6 +78,7 @@ To implement this, special care is taken to track how many times we've recursed 
 ```py
 num_loops = {"8": 0, "11": 0}  # detects loops
 
+
 def resolve_rules(self, key):
     if key in self.num_loops:
         if self.num_loops[key] == 6:
@@ -92,9 +93,7 @@ self.rules["8"] = "42 | 42 8"
 self.rules["11"] = "42 31 | 42 11 31"
 
 rule_0 = self.resolve_rules("0")
-part_2 = len(
-    [message for message in messages if re.match(f"^{rule_0}$", message)]
-)
+part_2 = len([message for message in messages if re.match(f"^{rule_0}$", message)])
 ```
 
 As for the trial and error, the hardcoded 6 started as a 10. That was the correct answer on the site. Then, I tried each lower number until my code put out a different number (5 levels of recursion) and then stuck with that + 1 (6).

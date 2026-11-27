@@ -43,7 +43,7 @@ class InputTypes(Enum):
 
 
 # almost always int, but occasionally str; None is fine to disable a part
-ResultType = int| str| None
+ResultType = int | str | None
 
 
 def print_answer(i: int, ans: ResultType):
@@ -52,7 +52,7 @@ def print_answer(i: int, ans: ResultType):
         print(f"=== {ans}")
 
 
-InputType = str| int| list[int]| list[str]| list[list[int]]
+InputType = str | int | list[int] | list[str] | list[list[int]]
 I = TypeVar("I", bound=InputType)
 
 

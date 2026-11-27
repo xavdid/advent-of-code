@@ -15,7 +15,12 @@ Let's start by isolating each passport by splitting on empty lines:
 ```py
 passports = self.input.split("\n\n")
 
-['ecl:gry pid:860033327 eyr:2020 hcl:#fffffd\nbyr:1937 iyr:2017 cid:147 hgt:183cm', 'iyr:2013 ecl:amb cid:350 eyr:2023 pid:028048884\nhcl:#cfa07d byr:1929', 'hcl:#ae17e1 iyr:2013\neyr:2024\necl:brn pid:760753108 byr:1931\nhgt:179cm', 'hcl:#cfa07d eyr:2025 pid:166559648\niyr:2011 ecl:brn hgt:59in']
+[
+    "ecl:gry pid:860033327 eyr:2020 hcl:#fffffd\nbyr:1937 iyr:2017 cid:147 hgt:183cm",
+    "iyr:2013 ecl:amb cid:350 eyr:2023 pid:028048884\nhcl:#cfa07d byr:1929",
+    "hcl:#ae17e1 iyr:2013\neyr:2024\necl:brn pid:760753108 byr:1931\nhgt:179cm",
+    "hcl:#cfa07d eyr:2025 pid:166559648\niyr:2011 ecl:brn hgt:59in",
+]
 ```
 
 The real rub comes from the prompt:
@@ -30,9 +35,19 @@ Rather than using the regular `string.split` method (which can only split on a s
 
 ```py
 import re
-re.split(r' |\n', passport)
 
-['ecl:gry', 'pid:860033327', 'eyr:2020', 'hcl:#fffffd', 'byr:1937', 'iyr:2017', 'cid:147', 'hgt:183cm']
+re.split(r" |\n", passport)
+
+[
+    "ecl:gry",
+    "pid:860033327",
+    "eyr:2020",
+    "hcl:#fffffd",
+    "byr:1937",
+    "iyr:2017",
+    "cid:147",
+    "hgt:183cm",
+]
 ```
 
 From there, a list comprehension lets us build a list of the keys and values which can be piped right into `dict`.
@@ -40,7 +55,16 @@ From there, a list comprehension lets us build a list of the keys and values whi
 ```py
 dict([s.split(":") for s in re.split(r" |\n", passport)])
 
-{'ecl': 'gry', 'pid': '860033327', 'eyr': '2020', 'hcl': '#fffffd', 'byr': '1937', 'iyr': '2017', 'cid': '147', 'hgt': '183cm'}
+{
+    "ecl": "gry",
+    "pid": "860033327",
+    "eyr": "2020",
+    "hcl": "#fffffd",
+    "byr": "1937",
+    "iyr": "2017",
+    "cid": "147",
+    "hgt": "183cm",
+}
 ```
 
 From there, it's pretty easy to write rules for validity. It either needs:
@@ -81,7 +105,7 @@ The validators mostly aren't super interesting, but there _are_ a couple of good
 matching hex values:
 
 ```py
-lambda x: bool(re.match(r"#[0-9a-f]{6}", x)),
+(lambda x: bool(re.match(r"#[0-9a-f]{6}", x)),)
 ```
 
 matching heights, which was the only one I couldn't reasonably fit in a lambda:

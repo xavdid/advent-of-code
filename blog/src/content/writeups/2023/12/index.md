@@ -28,23 +28,24 @@ def is_valid(groups: list[str], counts: list[int]) -> bool:
 This works for some basic tests:
 
 ```py
-is_valid(['#', '##', '###'], [1, 2, 3]) # true
-is_valid(['#', '###', '#'], [1, 3, 1]) # true
-is_valid(['#', '##'], [1, 3]) # false
-is_valid(['#', '##'], [1]) # false
+is_valid(["#", "##", "###"], [1, 2, 3])  # true
+is_valid(["#", "###", "#"], [1, 3, 1])  # true
+is_valid(["#", "##"], [1, 3])  # false
+is_valid(["#", "##"], [1])  # false
 ```
 
 Next, we need to turn a raw `record` (like `???.###`) into all of its possible combinations. Those 3 `?` could be anywhere between `0` and `3` `#`s and they could be in any position. If we had a list of indexes that could be replaced, we could use `itertools.combinations` to get each possibility. There's one wrinkle though - `combinations` takes a length:
 
 ```py
-combinations('ABCD', 2) # AB AC AD BC BD CD
-combinations('ABCD', 3) # ABC ABD ACD BCD
+combinations("ABCD", 2)  # AB AC AD BC BD CD
+combinations("ABCD", 3)  # ABC ABD ACD BCD
 ```
 
 We need every possible length, so we'll have to wrap our call to `combinations` in its own iterator. Luckily, the [recipes](https://docs.python.org/3/library/itertools.html#itertools-recipes) section of the Python docs have just the thing for this! The `powerset` function:
 
 ```py
 from itertools import chain, combinations
+
 
 def powerset(l: list[int]):
     "powerset([1,2,3]) --> () (1,) (2,) (3,) (1,2) (1,3) (2,3) (1,2,3)"
@@ -57,6 +58,7 @@ That looks like exactly what we need. It lets us build a function that shows eve
 ...
 import re
 from typing import Iterable
+
 
 def every_solve_combination(record: str) -> Iterable[list[str]]:
     """
@@ -73,7 +75,7 @@ def every_solve_combination(record: str) -> Iterable[list[str]]:
 We're doing some splitting and joining, but nothing too weird. That gives us:
 
 ```py
-list(every_solve_combination('???.###'))
+list(every_solve_combination("???.###"))
 # [
 #     ["###"],
 #     ["#", "###"],
@@ -110,7 +112,9 @@ As I was looking for tips on part 2 (more on that below), I came across [this Re
 
 ```py del={6} ins={7,8}
 from multiprocessing import Pool
+
 ...
+
 
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
@@ -217,6 +221,7 @@ This now-complete function will keep chopping records and groups until there's n
 ```py ins={3-11,15,18}
 ...
 
+
 def solve_line(line: str, with_multiplier=False) -> int:
     record, raw_shape = line.split()
     shape = tuple(map(int, raw_shape.split(",")))
@@ -226,6 +231,7 @@ def solve_line(line: str, with_multiplier=False) -> int:
         shape *= 5
 
     return num_valid_solutions(record, shape)
+
 
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
@@ -240,9 +246,9 @@ And... wait hang on, it's still looping forever. Ah, that's because we forgot th
 ```py ins={1,3}
 from functools import cache
 
+
 @cache
-def num_valid_solutions(record: str, groups: tuple[int, ...]) -> int:
-    ...
+def num_valid_solutions(record: str, groups: tuple[int, ...]) -> int: ...
 ```
 
 And _there_ it is. I see both parts complete in ~ `0.42s`, which feels pretty good after all the trouble it gave us. Great job today!

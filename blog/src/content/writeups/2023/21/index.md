@@ -14,19 +14,22 @@ We start in the land of the familiar- parse a grid and generate new states based
 ```py
 from ...utils.graphs import parse_grid
 
+
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
         grid = parse_grid(self.input, ignore_chars="#")
         plot_locations = set(grid)
 
-        possible_locations = { next(k for k, v in grid.items() if v == "S") }
+        possible_locations = {next(k for k, v in grid.items() if v == "S")}
 ```
 
 Next, for each possible location, we move to any adjacent spot in the grid. So we'll be iterating over `possible_locations` to produce next steps. Our iterable of iterables is a good opportunity to break out `itertools.chain.from_iterable`. It'll flatten that nested iterable into a single one:
 
 ```py
 from itertools import chain
+
 ...
+
 
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
@@ -145,9 +148,9 @@ Put all that info together and we've got ourselves a little formula:
 
 ```py
 1 * num_odd_parity_squares
-+ 4 * num_even_parity_squares
-+ 1 * num_even_parity_corner_squares
-- 2 * num_odd_parity_corner_squares
++4 * num_even_parity_squares
++1 * num_even_parity_corner_squares
+-2 * num_odd_parity_corner_squares
 ```
 
 Now, here's the awkward part. I had a lot of trouble building a small example that actually worked using this method. I know it works on my big actual input, but my small examples were consistently off by a few. I'm going to chalk that up to this puzzle being extra finnicky and carry on generalizing this solution to the actual puzzle (since that _does_ work). But it's just one more reason that this puzzle didn't do it for me.
@@ -176,6 +179,7 @@ With that, I think we're finally ready for some code! After all that figuring, t
 from collections import deque
 
 from ...utils.graphs import GridPoint, neighbors, parse_grid
+
 
 class Solution(StrSplitSolution):
     def solve(self) -> tuple[int, int]:
@@ -209,7 +213,9 @@ Then, part 1. We want the number of squares with even parity that can be reached
 
 ```py
 from typing import Callable
+
 ...
+
 
 class Solution(StrSplitSolution):
     def solve(self) -> tuple[int, int]:
@@ -219,7 +225,7 @@ class Solution(StrSplitSolution):
             return sum(f(v) for v in visited.values())
 
         distance_to_edge = grid_size // 2
-        assert distance_to_edge == 65 # checking assumptions is good!
+        assert distance_to_edge == 65  # checking assumptions is good!
         part_1 = num_points_where(lambda v: v < distance_to_edge and v % 2 == 0)
 ```
 
@@ -229,6 +235,7 @@ Next, part 2. We need the number of even & odd tiles and the number of squares i
 
 ```py
 ...
+
 
 class Solution(StrSplitSolution):
     def solve(self) -> tuple[int, int]:
@@ -248,6 +255,7 @@ All that remains is to use our equation from above:
 
 ```py
 ...
+
 
 class Solution(StrSplitSolution):
     def solve(self) -> tuple[int, int]:

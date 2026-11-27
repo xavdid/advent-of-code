@@ -30,6 +30,7 @@ Next, we use `itertools.combinations` to find every pair of matching antenna (wi
 ```py
 from itertools import combinations
 
+
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
         ...

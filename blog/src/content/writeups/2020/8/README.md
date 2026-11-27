@@ -24,6 +24,7 @@ And a simple `dataclass` to hold our instructions:
 ```py
 from dataclasses import dataclass
 
+
 @dataclass
 class Instruction:
     op: Operation
@@ -136,9 +137,7 @@ for i in range(len(self.input)):
     vm = VM(self.input)
     # swap the operation w/ a ternary
     vm.instructions[i].op = (
-        Operation.NOP
-        if vm.instructions[i].op == Operation.JMP
-        else Operation.JMP
+        Operation.NOP if vm.instructions[i].op == Operation.JMP else Operation.JMP
     )
 
     try:

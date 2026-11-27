@@ -20,7 +20,7 @@ There are a lot of ways to approach this, but I feel lke I've found an especiall
 ```py
 from itertools import batched
 
-list(batched('ABCDEFG', 2))
+list(batched("ABCDEFG", 2))
 # => [('A', 'B'), ('C', 'D'), ('E', 'F'), ('G',)]
 ```
 
@@ -28,6 +28,7 @@ If we batch a list of `int`s, each of our iterations will have both the `file_si
 
 ```py
 from itertools import batched
+
 
 class Solution(TextSolution):
     def part_1(self) -> int:
@@ -44,6 +45,7 @@ Then, for each of those batches, we can write the file id to the correct number 
 
 ```py ins={5,6,12-15}
 ...
+
 
 class Solution(TextSolution):
     def part_1(self) -> int:
@@ -63,9 +65,36 @@ class Solution(TextSolution):
 Which works wonderfully for our test input:
 
 ```py
-{0: 0, 1: 0, 5: 1, 6: 1, 7: 1, 11: 2, 15: 3, 16: 3, 17: 3, 19: 4,
- 20: 4, 22: 5, 23: 5, 24: 5, 25: 5, 27: 6, 28: 6, 29: 6, 30: 6,
- 32: 7, 33: 7, 34: 7, 36: 8, 37: 8, 38: 8, 39: 8, 40: 9, 41: 9}
+{
+    0: 0,
+    1: 0,
+    5: 1,
+    6: 1,
+    7: 1,
+    11: 2,
+    15: 3,
+    16: 3,
+    17: 3,
+    19: 4,
+    20: 4,
+    22: 5,
+    23: 5,
+    24: 5,
+    25: 5,
+    27: 6,
+    28: 6,
+    29: 6,
+    30: 6,
+    32: 7,
+    33: 7,
+    34: 7,
+    36: 8,
+    37: 8,
+    38: 8,
+    39: 8,
+    40: 9,
+    41: 9,
+}
 ```
 
 The gaps in the filesystem are also gaps in our `dict`, which will come in handy shortly.
@@ -75,12 +104,13 @@ Next, we'll do our swaps. We'll start with 2 memory pointers that will walk towa
 ```py
 ...
 
+
 class Solution(TextSolution):
     def part_1(self) -> int:
         ...
 
         writer = 0
-        reader = max_write_location # wherever we left off before
+        reader = max_write_location  # wherever we left off before
 
         while True:
             while writer in disk:
@@ -103,6 +133,7 @@ All that remains is to multiply all our indexes. We know our highest index (`max
 ```py
 ...
 
+
 class Solution(TextSolution):
     def part_1(self) -> int:
         ...
@@ -120,8 +151,10 @@ While moving whole files sounds easier than splitting them up, it means we have 
 from dataclasses import dataclass
 from typing import Iterable, Literal
 
+
 def parse_ints(l: Iterable[str]) -> list[int]:
     return [int(i) for i in l]
+
 
 @dataclass
 class Item:
@@ -156,6 +189,7 @@ Past that, our approach is _largely_ the same. In part 2, we try to move each fi
 ```py
 ...
 
+
 class Solution(TextSolution):
     def part_2(self) -> int:
         ...
@@ -173,6 +207,7 @@ Next, we have to find the leftmost gap. We could manage a `writer` ourselves, bu
 
 ```py
 ...
+
 
 class Solution(TextSolution):
     def part_2(self) -> int:
@@ -203,6 +238,7 @@ Once we've got valid swap locations, we can insert the file just before `writer`
 ```py
 ...
 
+
 class Solution(TextSolution):
     def part_2(self) -> int:
         ...
@@ -222,10 +258,13 @@ At first I tried to put digits back into a string, but because file ids are mult
 
 ```py
 from itertools import batched, chain
+
 ...
+
 
 def expand(i: Item) -> list[int]:
     return [i.id_] * i.size
+
 
 class Solution(TextSolution):
     def part_2(self) -> int:
@@ -247,8 +286,50 @@ class Solution(TextSolution):
 gets chained into:
 
 ```py
-[0, 0, 9, 9, 2, 1, 1, 1, 7, 7, 7, 0, 4, 4, 0, 3, 3, 3, 0, 0, 0, 0,
-5, 5, 5, 5, 0, 6, 6, 6, 6, 0, 0, 0, 0, 0, 8, 8, 8, 8, 0, 0]
+[
+    0,
+    0,
+    9,
+    9,
+    2,
+    1,
+    1,
+    1,
+    7,
+    7,
+    7,
+    0,
+    4,
+    4,
+    0,
+    3,
+    3,
+    3,
+    0,
+    0,
+    0,
+    0,
+    5,
+    5,
+    5,
+    5,
+    0,
+    6,
+    6,
+    6,
+    6,
+    0,
+    0,
+    0,
+    0,
+    0,
+    8,
+    8,
+    8,
+    8,
+    0,
+    0,
+]
 ```
 
 which is the exact format we need!

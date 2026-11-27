@@ -31,6 +31,7 @@ from operator import add, mul
 
 OPS = {"+": add, "*": mul}
 
+
 class Monkey:
     operation: Callable[[int], int]
 
@@ -72,8 +73,7 @@ Then, we parse the monkeys into a lookup map:
 
 ```py
 class Solution(StrSplitSolution):
-
-    separator = "\n\n" # each item of input is a full monkey block
+    separator = "\n\n"  # each item of input is a full monkey block
 
     def parse_monkeys(self) -> Dict[str, Monkey]:
         result = {}
@@ -117,6 +117,7 @@ class Monkey:
     def __lt__(self, other: "Monkey") -> bool:
         return self.num_inspections < other.num_inspections
 
+
 class Solution(StrSplitSolution):
     ...
 
@@ -142,15 +143,16 @@ Anyway, the code for part 2 isn't actually much once you know the trick. We'll m
 ```py
 class Solution(StrSplitSolution):
     ...
+
     def simulate_monkeys(
         self, num_rounds: int, worry_decreaser: int, shrinker: int | None = None
     ) -> int:
         monkeys = self.parse_monkeys()
-        for _ in range(num_rounds): # add variable
+        for _ in range(num_rounds):  # add variable
             for monkey in monkeys.values():
                 monkey.num_inspections += len(monkey.items)
                 for item in monkey.items:
-                    item = monkey.operation(item) // worry_decreaser # add variable
+                    item = monkey.operation(item) // worry_decreaser  # add variable
                     # mod the value, if applicable
                     if shrinker:
                         item = item % shrinker
@@ -168,7 +170,9 @@ And finally, our answers:
 
 ```py
 from math import lcm
+
 ...
+
 
 class Solution(StrSplitSolution):
     ...

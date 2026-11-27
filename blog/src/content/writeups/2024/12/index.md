@@ -18,6 +18,7 @@ from ...utils.graphs import parse_grid, neighbors
 
 type GridPoint = tuple[int, int]
 
+
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
         grid = parse_grid(self.input)
@@ -88,6 +89,7 @@ The biggest thing is that we're reusing our code that counts neighbors. Let's mo
 ```py
 ...
 
+
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
         ...
@@ -102,6 +104,7 @@ Now we can replace our use of neighbors in the DFS:
 
 ```py rem={13-15} ins={16}
 ...
+
 
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
@@ -125,6 +128,7 @@ But we can do even better! Because we're adding every item from an iterable into
 ```py rem={13,14} ins={15}
 ...
 
+
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
         ...
@@ -144,6 +148,7 @@ Next, we can simplify the perimeter calculation. Most of the time you write a `f
 
 ```py rem={9-18} ins={19}
 ...
+
 
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
@@ -183,6 +188,7 @@ Lastly, we can actually shrink one more thing: our `matching_neighbors` function
 ```py rem={8-10} ins={11-15}
 ...
 
+
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
         ...
@@ -202,6 +208,7 @@ If we want, we can shrink it once more via the `filter` function (which also ret
 
 ```py rem={8-12} ins={13-15}
 ...
+
 
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
@@ -307,7 +314,7 @@ So. For each point, we need to check its `L` neighbors in each direction. Each p
 ```py
 from itertools import product
 
-list(product([1,-1],repeat=2))
+list(product([1, -1], repeat=2))
 # => [(1, 1), (1, -1), (-1, 1), (-1, -1)]
 ```
 
@@ -315,7 +322,9 @@ For each point, it's an exterior corner if neither neighbor is in the region. It
 
 ```py ins={19-36}
 from itertools import product
+
 ...
+
 
 class Solution(StrSplitSolution):
     def solve(self) -> tuple[int, int]:

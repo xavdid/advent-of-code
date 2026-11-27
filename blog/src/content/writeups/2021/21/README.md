@@ -28,10 +28,12 @@ Next, we parse our input and store our players and their score:
 import re
 from dataclasses import dataclass
 
+
 @dataclass
 class Player:
     position: int
     score = 0
+
 
 players = list(
     # pos - 1, because they give us a square on the board, not an index
@@ -42,16 +44,16 @@ players = list(
 Now, a little code trick. In Python, `bool` is a subset of `int`. Among other things, this means you can use `bool` wherever you usually use an `int`. In cases where you've a list with exactly 2 elements, you can easily swap the value of the bool to get the other item:
 
 ```py
-l = ['a', 'b']
+l = ["a", "b"]
 
-index = False # eqiv to 0
-print(l[index]) # => 'a'
-
-index = not index
-print(l[index]) # => 'b'
+index = False  # eqiv to 0
+print(l[index])  # => 'a'
 
 index = not index
-print(l[index]) # => 'a'
+print(l[index])  # => 'b'
+
+index = not index
+print(l[index])  # => 'a'
 ```
 
 It's sort of a dumb trick, but very convenient when you need to swap between 2 values concisely.
@@ -106,6 +108,8 @@ We've still got many more layers to go, and we've already called `fib(6)` four s
 
 ```py
 answers = {0: 0, 1: 1}
+
+
 def fib(n) -> int:
     if n in answers:
         return answers[n]
@@ -203,8 +207,9 @@ Lastly, we slap on the magic `functools.cache`, which the runtime of our solutio
 Here's the whole solution:
 
 ```py
-... # part 1 imports
+...  # part 1 imports
 from functools import cache
+
 
 @cache
 def play(ap_pos: int, ap_score: int, ip_pos: int, ip_score: int) -> Tuple[int, int]:
@@ -229,7 +234,8 @@ def play(ap_pos: int, ap_score: int, ip_pos: int, ip_score: int) -> Tuple[int, i
 
     return ap_wins, ip_wins
 
-p1, p2 = parse_input() # parse input from part 1
+
+p1, p2 = parse_input()  # parse input from part 1
 return max(play(p1.position, 0, p2.position, 0))
 ```
 

@@ -29,7 +29,8 @@ This looks a lot like part 1, but we need to look at each pair of numbers in the
 
 ```py
 from itertools import combinations
-list(combinations('ABCD', 2))
+
+list(combinations("ABCD", 2))
 # [('A', 'B'), ('A', 'C'), ('A', 'D'), ('B', 'C'), ('B', 'D'), ('C', 'D')]
 ```
 

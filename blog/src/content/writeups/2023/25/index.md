@@ -21,6 +21,7 @@ First, parsing grid. We'll make a dict of `node -> set[node]`, ensuring that rel
 ```py
 from collections import defaultdict
 
+
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
         graph: dict[str, set[str]] = defaultdict(set)
@@ -35,6 +36,7 @@ Straightforward so far. Next, we'll make two sets and a way to count non-local n
 
 ```py
 ...
+
 
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
@@ -51,6 +53,7 @@ Next, we'll loop until there are exactly `3` connections between `left` and `rig
 
 ```py
 ...
+
 
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
@@ -97,7 +100,7 @@ class Solution(StrSplitSolution):
                 # in that case, just run again!
                 return self.sort_groups(graph)
 
-            ... # rest of original solution
+            ...  # rest of original solution
 
     def part_1(self) -> int:
         graph: dict[str, set[str]] = defaultdict(set)

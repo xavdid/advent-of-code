@@ -44,6 +44,7 @@ Our first real module is the `FlipFlopModule`, which tracks an internal `state` 
 ```py
 ...
 
+
 class FlipFlopModule(BaseModule):
     state = False
 
@@ -86,6 +87,7 @@ Finally, we're ready to parse the input. My approach does 3 passes, which I'm no
 ```py
 ...
 
+
 class Computer:
     def __init__(self, lines: list[str]) -> None:
         # first pass: identify conjunction modules and initialize an empty array of what points at them
@@ -100,6 +102,7 @@ Next, we'll actually initialize all our classes in a `dict`:
 
 ```py
 ...
+
 
 class Computer:
     modules: dict[str, BaseModule] = {}
@@ -130,6 +133,7 @@ Crucially, we're telling each conjunction module which modules (of any type) poi
 ```py
 ...
 
+
 class Computer:
     ...
 
@@ -147,6 +151,7 @@ Next, we push the button! We're building a queue that each mode will add to. We 
 
 ```py
 ...
+
 
 class Computer:
     ...
@@ -179,6 +184,7 @@ All that remains is to push the button 1000 times! And because we're using a `Co
 ```py
 ...
 
+
 class Computer:
     ...
 
@@ -198,7 +204,7 @@ b = Counter({"b": 2, "c": 3})
 a + b  # Counter({'b': 4, 'c': 3, 'a': 1})
 
 # 🤔
-sum([a, b]) # TypeError: unsupported operand type(s) for +: 'int' and 'Counter'
+sum([a, b])  # TypeError: unsupported operand type(s) for +: 'int' and 'Counter'
 
 # 💡
 sum([a, b], Counter())  # Counter({'b': 4, 'c': 3, 'a': 1})
@@ -210,6 +216,7 @@ And just like that, we have our totals! Returning those gives us our answer:
 
 ```py
 ...
+
 
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
@@ -271,6 +278,7 @@ Without an example input to test against, I decided to move forward with this na
 ```py ins=", i: int" ins="5000" ins="self.push_button(i) for i" ins={11-13}
 ...
 
+
 class Computer:
     ...
 
@@ -281,7 +289,7 @@ class Computer:
             source, pulse, target = queue.popleft()
             # these were from my input - your strings will be different
             if source in {"xm", "tr", "nh", "dr"} and pulse:
-                print(f'writing high to {source} at {i + 1}')
+                print(f"writing high to {source} at {i + 1}")
 
             ...
 
@@ -346,6 +354,7 @@ This is accompanied by a tweak to `count_pulses` and a new method:
 ```py ins="[0]" ins={9-50}
 ...
 
+
 class Computer:
     ...
 
@@ -367,7 +376,7 @@ class Computer:
             if len(result) == 4:
                 return lcm(*result)
 
-        raise ValueError('unable to find 4 writers')
+        raise ValueError("unable to find 4 writers")
 ```
 
 I locked in my answer with [my `@answer` decorator](https://github.com/xavdid/advent-of-code-python-template?tab=readme-ov-file#saving-answers) and constantly re-ran everything with the [universal test runner](https://github.com/xavdid/universal-test-runner) to make sure that everything still worked as I was iterating.
@@ -378,6 +387,7 @@ That's not bad, in the end. The full input is small, only about 60 modules, so i
 
 ```py ins={7-14} ins="push_button(penultimate_writers)"
 ...
+
 
 class Computer:
     ...
@@ -405,7 +415,7 @@ class Computer:
             if len(result) == 4:
                 return lcm(*result)
 
-        raise ValueError('unable to find 4 writers')
+        raise ValueError("unable to find 4 writers")
 ```
 
 [^1]: Checking the solution thread after I finished, there's apparently a binary math reason (based on how the subgraphs are laid out) that explains why they reset.

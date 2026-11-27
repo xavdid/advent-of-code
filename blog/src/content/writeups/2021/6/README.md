@@ -38,7 +38,7 @@ We go through our `result` and populate the `new_result`; then we swap them and 
 ```py
 [3] * 3
 # => [3, 3, 3]
-'cool' * 3
+"cool" * 3
 # => 'coolcoolcool'
 ```
 
@@ -73,22 +73,22 @@ We'll rely here on Python's `collections.defaultdict`. While a regular `dict` th
 from collections import defaultdict
 
 reg = {}
-d = defaultdict(int) # missing keys are 0
+d = defaultdict(int)  # missing keys are 0
 
-reg['a'] += 1
+reg["a"] += 1
 # => KeyError: 'a'
 
 # Instead, we need to write:
-if 'a' in reg:
-    reg['a'] += 1
+if "a" in reg:
+    reg["a"] += 1
 else:
-    reg['a'] = 1
+    reg["a"] = 1
 
 # or, as a one-liner:
 # reg['a'] = reg.get('a', int()) + 1
 
 # with a defaultdict, it "just works":
-d['a'] += 1
+d["a"] += 1
 ```
 
 We can also use `collections.Counter`, which is Python's implementation of the [multiset data structure](https://en.wikipedia.org/wiki/Multiset). In this case, it has the same utility as using `collections.defaultdict` with a factory method parameter of `int`, but `Counter` has some nice utility methods when we want to reason about the counts of individual items:
@@ -98,8 +98,8 @@ from collections import Counter
 
 c = Counter()
 
-c['a'] += 1
-c['b'] += 2
+c["a"] += 1
+c["b"] += 2
 
 for item, count in c.most_common():
     print(f'The value "{item}" has cardinality {count} in our counter.')
@@ -190,9 +190,10 @@ Given that the return value of this function can only be `1` or the sum of two m
 ```py
 from functools import lru_cache
 
-@lru_cache(maxsize=9*129)
-def num_fish(reproduction_counter, days):
-    ...
+
+@lru_cache(maxsize=9 * 129)
+def num_fish(reproduction_counter, days): ...
+
 
 part_1 = sum(num_fish(original_fish, 80) for original_fish in self.input)
 part_2 = sum(num_fish(original_fish, 128) for original_fish in self.input)

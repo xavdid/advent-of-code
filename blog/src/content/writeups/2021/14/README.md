@@ -22,7 +22,7 @@ for line in self.input[2:]:
 
 for _ in range(10):
     next_chain = []
-    for (l, r) in zip(chain, chain[1:]):
+    for l, r in zip(chain, chain[1:]):
         next_chain += [l, formula[(l, r)]]
     next_chain.append(chain[-1])
     chain = next_chain
@@ -42,6 +42,7 @@ The big breakthrough was realizing we don't care about the order of the input, j
 ```py
 # same input parsing as before
 ...
+
 
 # initial values
 def _solve(self, steps: int) -> int:

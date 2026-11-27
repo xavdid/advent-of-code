@@ -36,6 +36,7 @@ Let's put this in a class:
 ```py
 GridPoint = tuple[int, int]
 
+
 class SparseGrid:
     def parse_grid(self, raw_grid: str) -> tuple[dict[GridPoint, bool], int, int]:
         rows = raw_grid.split("\n")
@@ -74,6 +75,7 @@ class SparseGrid:
 
         self.grid, self.max_rows, self.max_cols = self.parse_grid(grid)
         self.path = self.parse_path(path)
+
     ...
 ```
 
@@ -81,6 +83,7 @@ There's two important pieces of state we need to maintain: our current location 
 
 ```py
 OFFSETS = [(0, 1), (1, 0), (0, -1), (-1, 0)]
+
 
 class SparseGrid:
     offset_index = 0
@@ -111,7 +114,7 @@ class SparseGrid:
                 self.rotate(instruction)
             else:
                 for _ in range(instruction):
-                    ... # TODO
+                    ...  # TODO
 
         return (
             # add 1 because our grid is 0-indexed
@@ -126,8 +129,10 @@ All that remains is moving a specified number of times (if able). That last part
 ```py
 ...
 
+
 def add(loc: GridPoint, offset: GridPoint) -> GridPoint:
     return loc[0] + offset[0], loc[1] + offset[1]
+
 
 class SparseGrid:
     ...
@@ -221,6 +226,7 @@ and we tweak `SparseGrid` to use it. We'll put solution-specific setup in the `_
 ```py
 ...
 
+
 class SparseGrid(BaseGrid):
     def _post_init(self, raw_grid: str):
         self.grid, self.max_rows, self.max_cols = self.parse_grid(raw_grid)
@@ -235,6 +241,7 @@ First, we'll re-parse the top section of our input. Instead of treating it like 
 
 ```py
 ...
+
 
 class CubeGrid(BaseGrid):
     cube_face_size: int
@@ -290,6 +297,7 @@ You can see by the way we're looping in the sample input that we'll correctly fi
 ```py
 from dataclasses import dataclass
 
+
 @dataclass
 class CubeFace:
     # (row, col) in the 2D map
@@ -297,9 +305,11 @@ class CubeFace:
     # values from the original grid belonging to this cube face
     subgrid: list[list[str]]
 
+
 ...
 
 FlatCube = dict[int, dict[int, int | None]]
+
 
 class CubeGrid(BaseGrid):
     ...
@@ -335,8 +345,7 @@ class CubeGrid(BaseGrid):
                     subgrid = [
                         list(
                             line[
-                                col
-                                * self.cube_face_size : (col + 1)
+                                col * self.cube_face_size : (col + 1)
                                 * self.cube_face_size
                             ]
                         )
@@ -354,39 +363,69 @@ class CubeGrid(BaseGrid):
 It looks like a lot, but that's our full grid parser! There's a nested comprehension for the subgrid and some odd-looking indexing, but it's not too bad overall. This is what we return for the sample input:
 
 ```py
-{'faces': [CubeFace(map_loc=(0, 2),
-                    subgrid=[['.', '.', '.', '#'],
-                             ['.', '#', '.', '.'],
-                             ['#', '.', '.', '.'],
-                             ['.', '.', '.', '.']]),
-           CubeFace(map_loc=(1, 0),
-                    subgrid=[['.', '.', '.', '#'],
-                             ['.', '.', '.', '.'],
-                             ['.', '.', '#', '.'],
-                             ['.', '.', '.', '.']]),
-           CubeFace(map_loc=(1, 1),
-                    subgrid=[['.', '.', '.', '.'],
-                             ['.', '.', '.', '.'],
-                             ['.', '.', '.', '#'],
-                             ['.', '.', '.', '.']]),
-           CubeFace(map_loc=(1, 2),
-                    subgrid=[['.', '.', '.', '#'],
-                             ['#', '.', '.', '.'],
-                             ['.', '.', '.', '.'],
-                             ['.', '.', '#', '.']]),
-           CubeFace(map_loc=(2, 2),
-                    subgrid=[['.', '.', '.', '#'],
-                             ['.', '.', '.', '.'],
-                             ['.', '#', '.', '.'],
-                             ['.', '.', '.', '.']]),
-           CubeFace(map_loc=(2, 3),
-                    subgrid=[['.', '.', '.', '.'],
-                             ['.', '#', '.', '.'],
-                             ['.', '.', '.', '.'],
-                             ['.', '.', '#', '.']])],
- 'flat_cube': {0: {0: None, 1: None, 2: 0, 3: None},
-               1: {0: 1, 1: 2, 2: 3, 3: None},
-               2: {0: None, 1: None, 2: 4, 3: 5}}}
+{
+    "faces": [
+        CubeFace(
+            map_loc=(0, 2),
+            subgrid=[
+                [".", ".", ".", "#"],
+                [".", "#", ".", "."],
+                ["#", ".", ".", "."],
+                [".", ".", ".", "."],
+            ],
+        ),
+        CubeFace(
+            map_loc=(1, 0),
+            subgrid=[
+                [".", ".", ".", "#"],
+                [".", ".", ".", "."],
+                [".", ".", "#", "."],
+                [".", ".", ".", "."],
+            ],
+        ),
+        CubeFace(
+            map_loc=(1, 1),
+            subgrid=[
+                [".", ".", ".", "."],
+                [".", ".", ".", "."],
+                [".", ".", ".", "#"],
+                [".", ".", ".", "."],
+            ],
+        ),
+        CubeFace(
+            map_loc=(1, 2),
+            subgrid=[
+                [".", ".", ".", "#"],
+                ["#", ".", ".", "."],
+                [".", ".", ".", "."],
+                [".", ".", "#", "."],
+            ],
+        ),
+        CubeFace(
+            map_loc=(2, 2),
+            subgrid=[
+                [".", ".", ".", "#"],
+                [".", ".", ".", "."],
+                [".", "#", ".", "."],
+                [".", ".", ".", "."],
+            ],
+        ),
+        CubeFace(
+            map_loc=(2, 3),
+            subgrid=[
+                [".", ".", ".", "."],
+                [".", "#", ".", "."],
+                [".", ".", ".", "."],
+                [".", ".", "#", "."],
+            ],
+        ),
+    ],
+    "flat_cube": {
+        0: {0: None, 1: None, 2: 0, 3: None},
+        1: {0: 1, 1: 2, 2: 3, 3: None},
+        2: {0: None, 1: None, 2: 4, 3: 5},
+    },
+}
 ```
 
 Each `CubeFace` knows its position in the `flat_cube`, and the nested value in the `flat_cube` points to the index in the `faces` list; `flat_cube[0][2]` is `0`, and `faces[0].map_loc` is `(0, 2)`.
@@ -420,6 +459,7 @@ CUBE_FACES_CLOCKWISE["left"] = list(reversed(CUBE_FACES_CLOCKWISE["right"]))
 CUBE_FACES_CLOCKWISE["back"] = list(reversed(CUBE_FACES_CLOCKWISE["front"]))
 
 ...
+
 
 @dataclass
 class CubeFace:
@@ -461,6 +501,7 @@ It's a bit of boilerplate, but it lets us write this type-safe code:
 ```py
 ...
 
+
 class CubeGrid(BaseGrid):
     ...
 
@@ -472,18 +513,18 @@ class CubeGrid(BaseGrid):
 We always iterate cube faces and map directions clockwise so they stay in sync and our perspective is consistent. Plus, the type hints will yell at us if we write `.cube_position = "bop"`, which I find helpful. Running this populates our face data, just like we said it would:
 
 ```py
-CubeFace(map_loc=(0, 2),
-         neighbors={'east': 'right',
-                    'north': 'back',
-                    'south': 'front',
-                    'west': 'left'},
-         _cube_position='top')
+CubeFace(
+    map_loc=(0, 2),
+    neighbors={"east": "right", "north": "back", "south": "front", "west": "left"},
+    _cube_position="top",
+)
 ```
 
 Again, we don't yet known _which_ indexes those directions correspond to, but we have an accurate mapping between the 2D neighbors of this cube face and it's 3D edge partners, plus its location in the 3D cube. With that starting point in hand, we can write a little recursion to fill that data in for the rest of `self.cube_faces`:
 
 ```py
 ...
+
 
 class CubeGrid(BaseGrid):
     ...
@@ -534,12 +575,7 @@ class CubeGrid(BaseGrid):
 `map_neighbor_indexes` is referencing our mapping of 2D map positions to `cube_face` indexes. For our `top` cube, it would be:
 
 ```py
-{
-    "east": None,
-    "south": 3,
-    "west": None,
-    "north": None
-}
+{"east": None, "south": 3, "west": None, "north": None}
 ```
 
 Which describes face `0`'s position in the map. Then we check each cardinal direction; if it's not `None` (and we haven't explored that index yet), we'll prep and explore it. On our one and only match when exploring `0`, we'll set `3`'s `cube_position` to `front` (the value of `self.faces[0].neighbors['south']`). Then we call `populate_neighbors` on `3` starting with the fact that its `north` is the cube we're exploring (`top`). Our index work from before keeps that nicely lined up and we can continue recursing.
@@ -554,6 +590,7 @@ At last, our `_post_init` is complete ([again](https://www.youtube.com/watch?v=s
 
 ```py
 ...
+
 
 class CubeGrid(BaseGrid):
     def _post_init(self, raw_grid: str):
@@ -572,8 +609,8 @@ Knowing that, we're off to the races:
 ```py
 ...
 
-class CubeGrid(BaseGrid):
 
+class CubeGrid(BaseGrid):
     ...
 
     def next_valid_loc(self) -> tuple[GridPoint, int, int]:
@@ -619,8 +656,8 @@ Let's start with the easy part. Since our location is purely local, we know we'v
 ```py
 ...
 
-class CubeGrid(BaseGrid):
 
+class CubeGrid(BaseGrid):
     ...
 
     def next_valid_loc(self) -> tuple[GridPoint, int, int]:
@@ -643,8 +680,8 @@ If we're outside the bounds, we can modulo to jump back within range. We also kn
 ```py
 ...
 
-class CubeGrid(BaseGrid):
 
+class CubeGrid(BaseGrid):
     ...
 
     def face(self, index=None) -> CubeFace:
@@ -678,8 +715,8 @@ Next we need to check if we need to change direction. Practically, this is only 
 ```py
 ...
 
-class CubeGrid(BaseGrid):
 
+class CubeGrid(BaseGrid):
     ...
 
     def next_valid_loc(self) -> tuple[GridPoint, int, int]:
@@ -709,8 +746,8 @@ I can follow that logic as I walk my way around my little digital cube, but I do
 ```py
 ...
 
-class CubeGrid(BaseGrid):
 
+class CubeGrid(BaseGrid):
     ...
 
     def next_valid_loc(self) -> tuple[GridPoint, int, int]:
@@ -740,6 +777,7 @@ All that remains is to calculate our absolute position on the grid for the answe
 ```py
 ...
 
+
 @dataclass
 class CubeFace:
     ...
@@ -747,7 +785,9 @@ class CubeFace:
     def absolute_loc(self, face_size: int):
         return self.map_loc[0] * face_size + 1, self.map_loc[1] * face_size + 1
 
+
 ...
+
 
 class CubeGrid(BaseGrid):
     ...

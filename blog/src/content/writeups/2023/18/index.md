@@ -20,6 +20,7 @@ from itertools import pairwise
 
 GridPoint = tuple[int, int]
 
+
 def num_points(outline: list[GridPoint]) -> int:
     """
     the number of the points inside an outline plus the number of points in the outline
@@ -53,6 +54,7 @@ OFFSETS: dict[str, GridPoint] = {
     "L": (0, -1),
     "U": (-1, 0),
 }
+
 
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
@@ -133,6 +135,7 @@ Next we adapt our part 2 code to scale its offsets:
 ```py del={18} ins={8,16,19} ins=", border_length"
 ...
 
+
 class Solution(StrSplitSolution):
     ...
 
@@ -187,6 +190,7 @@ Lastly, each part defines how to extract data from input:
 
 ```py
 ...
+
 
 class Solution(StrSplitSolution):
     ...

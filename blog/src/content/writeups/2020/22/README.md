@@ -73,6 +73,7 @@ class Deck:
 
         return sum(card * (max_size - index) for index, card in enumerate(self.cards))
 
+
 ...
 
 return winner.score()
@@ -83,11 +84,10 @@ return winner.score()
 Part 2 is the same basic idea as part 1, but with a few extra branches in the `if` statement. We'll also be recursing, so we'll copy our functionality into a function. Otherwise, it's quite similar:
 
 ```py
-MaybeDeck = Union[List[int], str] # handles both input types
+MaybeDeck = Union[List[int], str]  # handles both input types
 
-def play_game(
-    self, a: MaybeDeck, b: MaybeDeck, is_root_game=False
-) -> Union[int, bool]:
+
+def play_game(self, a: MaybeDeck, b: MaybeDeck, is_root_game=False) -> Union[int, bool]:
     player_1 = Deck(a)
     player_2 = Deck(b)
 
@@ -110,9 +110,7 @@ def play_game(
 
         if player_1.can_play_subgame and player_2.can_play_subgame:
             # recurse
-            player_1_won = self.play_game(
-                player_1.subgame_deck, player_2.subgame_deck
-            )
+            player_1_won = self.play_game(player_1.subgame_deck, player_2.subgame_deck)
             # I wish there was a cleaner way to do this
             if player_1_won:
                 round_winner = player_1

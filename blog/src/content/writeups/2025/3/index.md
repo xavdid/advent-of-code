@@ -29,6 +29,7 @@ def highest_joltage(num: str) -> int:
 
     return best_lead * 10 + best_follow
 
+
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
         return sum(highest_joltage(line) for line in self.input)
@@ -74,6 +75,7 @@ Now we need the last couple of functions: converting to and from a string and ou
 def highest_joltage(num: str, length: int) -> int:
     digits = _recursive_joltage([int(i) for i in num], length)
     return int("".join(map(str, digits)))
+
 
 class Solution(StrSplitSolution):
     def _solve(self, length: int) -> int:

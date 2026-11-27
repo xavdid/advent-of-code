@@ -63,9 +63,7 @@ num_valid = 0
 for line in self.input:
     first_index, second_index, char, password = parse_policy(line)
 
-    if (password[first_index - 1] == char) ^ (
-        password[second_index - 1] == char
-    ):
+    if (password[first_index - 1] == char) ^ (password[second_index - 1] == char):
         num_valid += 1
 
 return num_valid

@@ -20,8 +20,10 @@ import re
 
 Part = dict[str, int]
 
+
 def parse_part(line: str) -> Part:
     return {k: int(v) for k, v in re.findall(r"(.)=(\d+)", line)}
+
 
 # parse_part("{x=787,m=2655,a=1222,s=2876}")
 #   -> {'x': 787, 'm': 2655, 'a': 1222, 's': 2876}
@@ -57,6 +59,7 @@ That gives us our key and result. Next, we need to parse the middle part into ca
 
 ```py
 from operator import gt, lt
+
 
 def extract_filter_components(
     f: str,
@@ -102,6 +105,7 @@ We can now finally start our actual solution:
 ```py
 ...
 
+
 class Solution(TextSolution):
     separator = "\n\n"
 
@@ -120,6 +124,7 @@ Given that we're working with a tree structure, recursion is a good place to sta
 
 ```py ins={12-50}
 ...
+
 
 class Solution(TextSolution):
     def part_1(self) -> int:
@@ -235,16 +240,26 @@ class Solution(StrSplitSolution):
 Our final focus is the new workflow parser that returns a list of `tuple[str, RangedPart]`. Running it on workflow `in` should give us:
 
 ```py
-[('px',
-  {'a': range(1, 4001),
-   'm': range(1, 4001),
-   's': range(1, 1351),
-   'x': range(1, 4001)}),
- ('qqz',
-  {'a': range(1, 4001),
-   'm': range(1, 4001),
-   's': range(1351, 4001),
-   'x': range(1, 4001)})]
+[
+    (
+        "px",
+        {
+            "a": range(1, 4001),
+            "m": range(1, 4001),
+            "s": range(1, 1351),
+            "x": range(1, 4001),
+        },
+    ),
+    (
+        "qqz",
+        {
+            "a": range(1, 4001),
+            "m": range(1, 4001),
+            "s": range(1351, 4001),
+            "x": range(1, 4001),
+        },
+    ),
+]
 ```
 
 Since the only rule is `s < 1351`, everything else in unchanged. The core of this solution is being able to bisect a `range` at a point. Given `range(1, 4001)` and `1351`, we should get `(range(1, 1351), range(1351, 4001))`. That's easy to write:

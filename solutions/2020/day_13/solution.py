@@ -16,7 +16,9 @@ class Solution(BaseSolution):
     def part_1(self) -> int:
         min_leave_time = int(self.input[0])
         bus_ids = [int(x) for x in self.input[1].split(",") if x != "x"]
-        departure_time, best_bus = min([(ceil(min_leave_time / bus_id) * bus_id, bus_id) for bus_id in bus_ids])
+        departure_time, best_bus = min(
+            [(ceil(min_leave_time / bus_id) * bus_id, bus_id) for bus_id in bus_ids]
+        )
 
         return (departure_time - min_leave_time) * best_bus
 

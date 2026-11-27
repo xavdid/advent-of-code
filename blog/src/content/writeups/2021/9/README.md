@@ -53,8 +53,8 @@ from typing import List, Set, Tuple
 
 Point = Tuple[int, int]
 
-class Solution(StrSplitSolution):
 
+class Solution(StrSplitSolution):
     def neighbors(self, row: int, col: int) -> List[Point]:
         neighbors: List[Point] = []
         if col > 0:

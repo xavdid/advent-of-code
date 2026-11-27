@@ -19,7 +19,7 @@ class Solution(StrSplitSolution):
     def part_1(self) -> int:
         times = [int(t) for t in self.input[0].split()[1:]]
         distances = [int(d) for d in self.input[1].split()[1:]]
-        races = zip(times, distances) # [(7, 9), (15, 40), (30, 200)]
+        races = zip(times, distances)  # [(7, 9), (15, 40), (30, 200)]
 ```
 
 But, those two lines are identical, so we could use a comprehension too:

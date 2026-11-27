@@ -48,10 +48,12 @@ It might look hard, but we already know the function for this. It's `zip`, as me
 Enter Python's "spread operator", the humble asterisk `*`. It tells Python that instead of passing this list to a function as a single list, transform it into individual arguments:
 
 ```py
-l = [1,2,3]
+l = [1, 2, 3]
+
 
 def func(a, b, c):
     print(a, b, c)
+
 
 func(l)
 # => func() missing 2 required positional arguments: 'b' and 'c'
@@ -86,10 +88,7 @@ Wrap that all up and we've got our gamma value:
 from collections import Counter
 
 gamma = "".join(
-   [
-       Counter(place_values).most_common()[0][0]
-       for place_values in zip(*self.input)
-   ]
+    [Counter(place_values).most_common()[0][0] for place_values in zip(*self.input)]
 )
 # => 10110
 ```
@@ -99,11 +98,11 @@ Because each line can only have 2 possible values, you know that for each most c
 ```py
 epsilon = []
 for c in gamma:
-    if c == '1':
-        epsilon.append('0')
+    if c == "1":
+        epsilon.append("0")
     else:
-        epsilon.append('1')
-epsilon = ''.join(epsilon)
+        epsilon.append("1")
+epsilon = "".join(epsilon)
 
 # or, shrunk down:
 
@@ -160,23 +159,25 @@ values = self.input
 result = ""
 
 while len(values) > 1:
-   place_to_check = len(result)
-   counts = Counter([i[place_to_check] for i in values])
-   if counts["1"] > counts["0"]:
-       result += "1"
-   elif counts["0"] > counts["1"]:
-       result += "0"
-   else:
-       result += "1"
+    place_to_check = len(result)
+    counts = Counter([i[place_to_check] for i in values])
+    if counts["1"] > counts["0"]:
+        result += "1"
+    elif counts["0"] > counts["1"]:
+        result += "0"
+    else:
+        result += "1"
 
-   values = [n for n in values if n.startswith(result)]
+    values = [n for n in values if n.startswith(result)]
 ```
 
 When the loop exits, we'll have a `values` list with exactly one item, which is the `02` result. The process for `C02` is similar, but what goes into `result` changes - it takes the less popular option and `0` in case of ties. So, let's put our algorithm in a function and make it configurable:
 
 ```py
 from typing import Literal, Union
+
 one_or_zero = Union[Literal["0"], Literal["1"]]
+
 
 class Solution(StrSplitSolution):
     ...

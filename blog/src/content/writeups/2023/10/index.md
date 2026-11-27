@@ -16,6 +16,7 @@ Since we'll be doing lookups across a 2-D plane, our first order of business is 
 GridPoint = tuple[int, int]
 Grid = dict[GridPoint, str]
 
+
 def parse_grid(raw_grid: list[str]) -> Grid:
     """
     returns 2-tuples of (row, col) with their value
@@ -98,9 +99,9 @@ def find_start_adjacent(grid: Grid, grid_size: int, start: GridPoint) -> GridPoi
         if start in possible_moves(neighbor, grid[neighbor]):
             result.append(neighbor)
 
-    assert (
-        len(result) == 2
-    ), f"didn't find exactly 2 points that could reach start: {result}"
+    assert len(result) == 2, (
+        f"didn't find exactly 2 points that could reach start: {result}"
+    )
     return result[0]
 ```
 
@@ -110,6 +111,7 @@ For each step we'll have 2 possible moves; we need to move to the one we didn't 
 
 ```py ins={7,9,11-14,16,17,19}
 ...
+
 
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
@@ -158,6 +160,7 @@ With the area of our shape, we can plug that into Pick's theorem and solve. The 
 
 ```py ins={13,18-19,21-22,24} ins="solve" ins="tuple[int, int]"
 ...
+
 
 class Solution(StrSplitSolution):
     def solve(self) -> tuple[int, int]:

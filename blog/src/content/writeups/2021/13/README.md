@@ -40,8 +40,8 @@ def print_grid(dots: Grid):
     for y in range(max_y + 1):
         for x in range(max_x + 1):
             print("#" if (x, y) in dots else ".", end="")
-        print() # newline!
-    print() # space after the print
+        print()  # newline!
+    print()  # space after the print
 ```
 
 Passing the `end` kwarg to `print` lets us skip the regular newline. We also add `1` to the `range` since it stops _before_ the end value otherwise.
@@ -86,6 +86,7 @@ In regex, that's: `(x|y)=(\d+)`. The parens denote capture groups, or the specif
 ```py
 import re
 
+
 def parse_folds(folds: List[str]) -> List[Tuple[bool, int]]:
     result: List[Tuple[bool, int]] = []
     for fold in folds:
@@ -105,7 +106,7 @@ Finally, we've got all the pieces we need to do part 1! Here is the whole thing:
 ```py
 break_index = self.input.index("")
 dots: Grid = {
-   cast(Point, tuple(map(int, s.split(",")))) for s in self.input[:break_index]
+    cast(Point, tuple(map(int, s.split(",")))) for s in self.input[:break_index]
 }
 folds = parse_folds(self.input[break_index + 1 :])
 
@@ -122,7 +123,7 @@ dots = fold_grid(dots, *folds[0])
 size_after_first_fold = len(dots)
 
 for fold_ins in folds[1:]:
-   dots = fold_grid(dots, *fold_ins)
+    dots = fold_grid(dots, *fold_ins)
 
 print()
 print_grid(dots)

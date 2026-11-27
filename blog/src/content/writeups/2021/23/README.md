@@ -18,15 +18,7 @@ The part of this that gave me the most trouble was how to model the data. It's _
 
 ```py
 # the state in the example
-[
-    None,
-    None,
-    [None, "B", "A"],
-    None,
-    [None, "C", "D"],
-    None,
-    ...
-]
+[None, None, [None, "B", "A"], None, [None, "C", "D"], None, ...]
 ```
 
 Each step is either empty or has a letter; each room is a sub array. But, I found this a little hard to visualize and manipulate, so I went for a more traditional grid. Each point is a `tuple` of `(horiz, vert)`. Here's the initial example again:
@@ -41,6 +33,7 @@ It's a "grid", but there's a fixed number of valid points. For instance, `(1,1)`
 
 ```py
 from dataclasses import dataclass
+
 # we're not using these all yet, but we will!
 from typing import (
     Callable,
@@ -57,6 +50,7 @@ from typing import (
 
 Amphipod = Union[Literal["A"], Literal["B"], Literal["C"], Literal["D"]]
 GridPoint = Tuple[int, int]
+
 
 @dataclass
 class State:
@@ -87,6 +81,7 @@ Ok! So put those together and we have a state which knows exactly where all of t
 ```py
 # which column each amph belongs to
 HOME_HORIZ: Dict[Amphipod, int] = {"A": 2, "B": 4, "C": 6, "D": 8}
+
 
 class State:
     ...
@@ -122,6 +117,7 @@ Turn it around and that's a brand new `State`! In practice, we'll be coupling a 
 
 ```py
 COST: Dict[Amphipod, int] = {"A": 1, "B": 10, "C": 100, "D": 1000}
+
 
 class State:
     ...
@@ -417,20 +413,21 @@ For this approach to work, the items in the set have to be _immutable_, or uncha
 
 ```py
 s = set()
-s.add(1) # ok
-s.add('a') # ok
-s.add([0]) # unhashable type: 'list'
+s.add(1)  # ok
+s.add("a")  # ok
+s.add([0])  # unhashable type: 'list'
 
 d = {}
 d[1] = 1
-d['a'] = 'a'
-d[set()] = None # unhashable type: 'set'
+d["a"] = "a"
+d[set()] = None  # unhashable type: 'set'
 ```
 
 This is the error we're seeing! We're trying to check if `current` (an instance of our `State` `dataclass`) is in a set. Do that, it needs to be hashable. Dataclasses can be hashable, but all of their properties must _also_ be hashable. Since we're storing a `dict`, that won't work. Instead, we'll have to devise a way to represent our `State` in a hashable way, a process known as _serialization_. There are a few ways to do this, but the simplest is as a string. We have to be careful to ensure that our `populated` dict has consistent serialized output. That requires sorting our keys, so that the same dict always has the same output, an important feature here. Here's how that looks:
 
 ```py
 from functools import cached_property
+
 
 class State:
     ...
@@ -533,6 +530,7 @@ def _parse_input(self, extra: bool) -> Dict[GridPoint, Amphipod]:
         )
     return locations
 
+
 def _dijkstra(self, max_room_size: int) -> int:
     locations = self._parse_input(max_room_size != 2)
     ...
@@ -543,6 +541,7 @@ Thanks to our prep, our two parts become calls to that function:
 ```py
 def part_1(self) -> int:
     return self._dijkstra(2)
+
 
 def part_2(self) -> int:
     return self._dijkstra(4)

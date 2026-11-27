@@ -40,6 +40,7 @@ Back in our `part_1` function, we'll loop over our input lines and call the func
 ```py
 ...
 
+
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
         return sum(calculate_calibration(line) for line in self.input)

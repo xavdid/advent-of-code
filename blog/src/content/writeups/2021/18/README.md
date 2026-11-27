@@ -21,6 +21,7 @@ None of them jumped out as obvious answers, so I picked the option that seemed m
 ```py
 from dataclasses import dataclass
 
+
 @dataclass
 class Item:
     val: int
@@ -122,6 +123,7 @@ We do some bounds checking, but it's otherwise not so bad. The resulting `Item` 
 
 ```py
 from math import ceil, floor
+
 
 def split(pairs: Pairs) -> bool:
     i = 0

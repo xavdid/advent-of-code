@@ -38,7 +38,8 @@ If you're a visual learner, here's a great gif from [Wikimedia](https://commons.
 That out of the way, let's apply that to today's problem. First, as always, input parsing!
 
 ```py
-GridPoint = tuple[int, int] # so useful, I actually have it in my base class
+GridPoint = tuple[int, int]  # so useful, I actually have it in my base class
+
 
 class Solution(StrSplitSolution):
     grid: List[List[str]] = []
@@ -58,7 +59,7 @@ for row, line in enumerate(self.input):
     if line.find("S") >= 0:
         col = line.find("S")
         return row, col
-# or
+    # or
     ...
     col = line.find("S")
     if col >= 0:
@@ -72,15 +73,16 @@ from collections import defaultdict
 
 ...
 
+
 class Solution(StrSplitSolution):
     ...
 
     def part_1(self) -> int:
         start = self.parse_grid()
 
-        visited: set[GridPoint] = set() # thing to track #1
-        distances = defaultdict(lambda: 10_000) # thing to track #2
-        queue: list[tuple[int, GridPoint]] = [(0, start)] # thing to track #3
+        visited: set[GridPoint] = set()  # thing to track #1
+        distances = defaultdict(lambda: 10_000)  # thing to track #2
+        queue: list[tuple[int, GridPoint]] = [(0, start)]  # thing to track #3
 ```
 
 We're using Python's `defaultdict`, a superbly useful data structure. Instead of ever throwing a `KeyError`, it'll instead call a function you provide. It's most commonly used with a basic data type (as `defaultdict(int)`, since `int()` returns `0`), but can be anything. We're worried about finding minimum distances, so the default, unvisited distance should be bigger than we're ever going to see. Given the size of our input grid (42x84), 10k seemed like plenty.
@@ -91,7 +93,9 @@ Then, the algorithm itself, annotated with the numbered step from above:
 
 ```py
 from heapq import heappop, heappush
+
 ...
+
 
 class Solution(StrSplitSolution):
     ...
@@ -162,6 +166,7 @@ from itertools import product
 from operator import itemgetter
 
 DIRECTIONS = sorted(product((-1, 0, 1), repeat=2), key=itemgetter(1))
+
 
 def neighbors(
     center: GridPoint,

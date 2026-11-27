@@ -57,6 +57,7 @@ Now all we need is to parse the input and string those functions together:
 ```py
 DIRECTIONS = set([*COMPASS, "F"])
 
+
 def execute(self, instructions: List[str]):
     for instruction in instructions:
         move_type = instruction[0]
@@ -90,10 +91,10 @@ First, we add a few new variables to our class to hold which mode we're in (`way
 
 ```py
 def __init__(self, waypoint=False) -> None:
-        ...
-        self.waypoint = waypoint
-        self.waypoint_x = 10
-        self.waypoint_y = 1
+    ...
+    self.waypoint = waypoint
+    self.waypoint_x = 10
+    self.waypoint_y = 1
 ```
 
 Our `move` method has to now _mostly_ move the waypoint coordinates instead of the ship. The notable change is that an `F` move in `waypoint` mode moves the `distance` times the `offset`. Otherwise, everything is familiar:

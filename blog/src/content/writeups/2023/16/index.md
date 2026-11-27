@@ -49,6 +49,7 @@ Ultimately, we need to explore every light beam to its conclusion. Beams can spl
 ```py
 ...
 
+
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
         grid = parse_grid(self.input)
@@ -82,6 +83,7 @@ ROW_COLL_OFFSETS: dict[Direction, GridPoint] = {
     Direction.DOWN: (1, 0),
     Direction.LEFT: (0, -1),
 }
+
 
 class State:
     loc: GridPoint
@@ -138,6 +140,7 @@ So that's easy enough, but there's an issue. We calculate our next state based o
 
 Rotation = Literal["CCW", "CW"]
 
+
 class Direction(Enum):
     UP = 0
     RIGHT = 1
@@ -149,7 +152,9 @@ class Direction(Enum):
         offset = 1 if towards == "CW" else -1
         return Direction((facing.value + offset) % 4)
 
+
 ...
+
 
 class State:
     ...
@@ -333,15 +338,16 @@ Besides hashing, the other place we were spending a lot of time budget was calcu
 
 ```py ins={1,8}
 from functools import cache
+
 ...
+
 
 @dataclass(frozen=True)
 class State:
     ...
 
     @cache
-    def next_states(self, char: str) -> list["State"]:
-        ...
+    def next_states(self, char: str) -> list["State"]: ...
 ```
 
 The caching happens at the `class` level, so it's shared between runs. _That_ 1-line change (by itself) gets us down to ~ 2.6 seconds (43% improved), marginally our best yet. But why settle?

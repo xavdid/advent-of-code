@@ -17,6 +17,7 @@ But, we're not here to do extra work, let's let the language handle that for us.
 ```py
 from dataclasses import dataclass
 
+
 @dataclass(frozen=True, eq=True)
 class Point:
     x: int
@@ -47,6 +48,7 @@ class Point:
         x, y = input_.split(",")
         return Point(int(x), int(y))
 
+
 ...
 
 segments: List[Segment] = []
@@ -69,6 +71,7 @@ class Segment:
         Exactly vertical or horizontal
         """
         return self.start.x == self.stop.x or self.start.y == self.stop.y
+
 
 for line in self.input:
     ...
@@ -173,9 +176,10 @@ Lastly is our solve loop. We can do both parts in one swing here:
 def num_repeated(c: Counter) -> int:
     return len([v for v in c.values() if v > 1])
 
+
 for line in self.input:
     ...
-    if s.is_flat or s.is_diagonal: # changed!
+    if s.is_flat or s.is_diagonal:  # changed!
         segments.append(s)
 
 

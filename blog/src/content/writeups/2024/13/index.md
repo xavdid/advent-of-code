@@ -23,13 +23,13 @@ If both equations have the same value for `B`, we can ignore it from both. So le
 ```py
 # step 1
 
-67 * (A*94 + B*22 == 8400)
+67 * (A * 94 + B * 22 == 8400)
 # => 6298*A + 1474*B == 562800
 
 
 # step 1.5
 
-22 * (A*34 + B*67 == 5400)
+22 * (A * 34 + B * 67 == 5400)
 # => 748*A + 1474*B == 118800
 ```
 
@@ -38,7 +38,7 @@ Now that both equations have `1474*B`, we can subtract one from the other to eli
 ```py
 # step 2
 
-(6298*A + 1474*B) - (748*A + 1474*B) == 562800 - 118800
+(6298 * A + 1474 * B) - (748 * A + 1474 * B) == 562800 - 118800
 # => (5550*A + 0*B) == 444000
 ```
 
@@ -59,11 +59,11 @@ Now that we have one of our unknowns, we can use it to demystify the other (by p
 ```py
 # step 3
 
-A*94 + B*22 == 8400
+A * 94 + B * 22 == 8400
 # -> 80*94 + B*22 == 8400
 # => 7520 + B*22 == 8400
 
-7520 + B*22 == 8400
+7520 + B * 22 == 8400
 # -> B*22 == 8400 - 7520
 # => B*22 == 880
 
@@ -81,8 +81,7 @@ Of course, the point is to solve these with Python, not by hand. We can write a 
 ```py
 def find_intersection(
     a_x: int, a_y: int, b_x: int, b_y: int, x_prize: int, y_prize: int
-) -> tuple[float, float]:
-    ... # TODO
+) -> tuple[float, float]: ...  # TODO
 ```
 
 The argument ordering may seem a little strange, but it'll make more sense soon (when we parse our input). Now we do our same steps. The variable names are a little overly descriptive, but I was having trouble keeping everything straight. Readability is more important than clever naming!
@@ -130,6 +129,7 @@ Now to call it! A regex to find every number can pull our 6 values out of the in
 ```py
 ...
 
+
 class Solution(StrSplitSolution):
     separator = "\n\n"
 
@@ -142,6 +142,7 @@ Then all we need is to sum up the blocks for which both their `a` and `b` are ni
 
 ```py ins={11-22}
 ...
+
 
 class Solution(StrSplitSolution):
     separator = "\n\n"

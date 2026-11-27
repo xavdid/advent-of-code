@@ -13,6 +13,7 @@ Our puzzle today calls for a list of `int`s, which will grow into a list of list
 ```py
 NestedList = list[list[int]]
 
+
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
         histories: NestedList = [list(map(int, line.split())) for line in self.input]
@@ -24,6 +25,7 @@ Next, we need a function to "simplify" a list of `int`s into a bunch of zeroes. 
 
 ```py
 ...
+
 
 def simplify(nums: list[int]) -> NestedList:
     result = [nums]
@@ -40,7 +42,7 @@ def simplify(nums: list[int]) -> NestedList:
 This approach takes advantage of a fun Python trick - `zip(l, l[1:])` - which gets us tuples of each consecutive pair of items in a list:
 
 ```py
-a = [1,2,3,4,5]
+a = [1, 2, 3, 4, 5]
 print(list(zip(a, a[1:])))
 # [(1, 2), (2, 3), (3, 4), (4, 5)]
 ```
@@ -61,6 +63,7 @@ To put it all together, we need a comprehension:
 
 ```py ins={7}
 ...
+
 
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
@@ -110,6 +113,7 @@ Lastly, we call our tweaked solve method and call it a day!
 
 ```py
 ...
+
 
 class Solution(StrSplitSolution):
     ...

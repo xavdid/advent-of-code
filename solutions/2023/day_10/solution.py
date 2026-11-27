@@ -31,9 +31,9 @@ def find_start_adjacent(grid: Grid, grid_size: int, start: GridPoint) -> GridPoi
         if start in possible_moves(neighbor, grid[neighbor]):
             result.append(neighbor)
 
-    assert (
-        len(result) == 2
-    ), f"didn't find exactly 2 points that could reach start: {result}"
+    assert len(result) == 2, (
+        f"didn't find exactly 2 points that could reach start: {result}"
+    )
     return result[0]
 
 

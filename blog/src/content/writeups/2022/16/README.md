@@ -46,6 +46,7 @@ Now, we call that:
 ```py
 ...
 
+
 class Solution(StrSplitSolution):
     def parse_valves(self) -> Valve:
         # name to Valve object
@@ -67,6 +68,7 @@ Next, we build a mapping of a `Valve` to its immediate neighbors:
 
 NeighborMap = dict[Valve, list[Valve]]
 
+
 class Solution(StrSplitSolution):
     def parse_valves(self) -> Valve:
         ...
@@ -82,6 +84,7 @@ Now we're done with our strings, everything is `Valve` objects from here out. Ne
 
 ```py
 ...
+
 
 class Solution(StrSplitSolution):
     ...
@@ -133,6 +136,7 @@ This will let us do lookups between any 2 pairs of `Valve` objects. We'll call t
 ```py
 ...
 
+
 class Solution(StrSplitSolution):
     ...
 
@@ -158,6 +162,7 @@ Next up, we need a way to generate every possible sequence of valves you can wal
 
 ```py
 ...
+
 
 class Solution(StrSplitSolution):
     ...
@@ -190,68 +195,98 @@ Anyway, to help visualize this recursion, here's the arguments for reach functio
 <summary>Recursive Call Arguments (click to expand)</summary>
 
 ```py
-{'time': 30,
- 'working_sequence': [],
- 'current': Valve(name='AA', rate=0),
- 'to_check': {Valve(name='JJ', rate=21),
-                Valve(name='EE', rate=3),
-                Valve(name='HH', rate=22),
-                Valve(name='DD', rate=20),
-                Valve(name='CC', rate=2),
-                Valve(name='BB', rate=13)}}
+{
+    "time": 30,
+    "working_sequence": [],
+    "current": Valve(name="AA", rate=0),
+    "to_check": {
+        Valve(name="JJ", rate=21),
+        Valve(name="EE", rate=3),
+        Valve(name="HH", rate=22),
+        Valve(name="DD", rate=20),
+        Valve(name="CC", rate=2),
+        Valve(name="BB", rate=13),
+    },
+}
 
-{'time': 27,
- 'working_sequence': [Valve(name='JJ', rate=21)],
- 'current': Valve(name='JJ', rate=21),
- 'to_check': {Valve(name='EE', rate=3),
-                Valve(name='HH', rate=22),
-                Valve(name='DD', rate=20),
-                Valve(name='CC', rate=2),
-                Valve(name='BB', rate=13)}}
+{
+    "time": 27,
+    "working_sequence": [Valve(name="JJ", rate=21)],
+    "current": Valve(name="JJ", rate=21),
+    "to_check": {
+        Valve(name="EE", rate=3),
+        Valve(name="HH", rate=22),
+        Valve(name="DD", rate=20),
+        Valve(name="CC", rate=2),
+        Valve(name="BB", rate=13),
+    },
+}
 
-{'time': 22,
- 'working_sequence': [Valve(name='JJ', rate=21), Valve(name='EE', rate=3)],
- 'current': Valve(name='EE', rate=3),
- 'to_check': {Valve(name='DD', rate=20),
-                Valve(name='HH', rate=22),
-                Valve(name='BB', rate=13),
-                Valve(name='CC', rate=2)}}
+{
+    "time": 22,
+    "working_sequence": [Valve(name="JJ", rate=21), Valve(name="EE", rate=3)],
+    "current": Valve(name="EE", rate=3),
+    "to_check": {
+        Valve(name="DD", rate=20),
+        Valve(name="HH", rate=22),
+        Valve(name="BB", rate=13),
+        Valve(name="CC", rate=2),
+    },
+}
 
-{'time': 20,
- 'working_sequence': [Valve(name='JJ', rate=21),
-                        Valve(name='EE', rate=3),
-                        Valve(name='DD', rate=20)],
- 'current': Valve(name='DD', rate=20),
- 'to_check': {Valve(name='HH', rate=22),
-                Valve(name='BB', rate=13),
-                Valve(name='CC', rate=2)}}
+{
+    "time": 20,
+    "working_sequence": [
+        Valve(name="JJ", rate=21),
+        Valve(name="EE", rate=3),
+        Valve(name="DD", rate=20),
+    ],
+    "current": Valve(name="DD", rate=20),
+    "to_check": {
+        Valve(name="HH", rate=22),
+        Valve(name="BB", rate=13),
+        Valve(name="CC", rate=2),
+    },
+}
 
-{'time': 15,
- 'working_sequence': [Valve(name='JJ', rate=21),
-                        Valve(name='EE', rate=3),
-                        Valve(name='DD', rate=20),
-                        Valve(name='HH', rate=22)],
- 'current': Valve(name='HH', rate=22),
- 'to_check': {Valve(name='BB', rate=13), Valve(name='CC', rate=2)}}
+{
+    "time": 15,
+    "working_sequence": [
+        Valve(name="JJ", rate=21),
+        Valve(name="EE", rate=3),
+        Valve(name="DD", rate=20),
+        Valve(name="HH", rate=22),
+    ],
+    "current": Valve(name="HH", rate=22),
+    "to_check": {Valve(name="BB", rate=13), Valve(name="CC", rate=2)},
+}
 
-{'time': 8,
- 'working_sequence': [Valve(name='JJ', rate=21),
-                        Valve(name='EE', rate=3),
-                        Valve(name='DD', rate=20),
-                        Valve(name='HH', rate=22),
-                        Valve(name='BB', rate=13)],
- 'current': Valve(name='BB', rate=13),
- 'to_check': {Valve(name='CC', rate=2)}}
+{
+    "time": 8,
+    "working_sequence": [
+        Valve(name="JJ", rate=21),
+        Valve(name="EE", rate=3),
+        Valve(name="DD", rate=20),
+        Valve(name="HH", rate=22),
+        Valve(name="BB", rate=13),
+    ],
+    "current": Valve(name="BB", rate=13),
+    "to_check": {Valve(name="CC", rate=2)},
+}
 
-{'time': 6,
- 'working_sequence': [Valve(name='JJ', rate=21),
-                        Valve(name='EE', rate=3),
-                        Valve(name='DD', rate=20),
-                        Valve(name='HH', rate=22),
-                        Valve(name='BB', rate=13),
-                        Valve(name='CC', rate=2)],
- 'current': Valve(name='CC', rate=2),
- 'to_check': set()}
+{
+    "time": 6,
+    "working_sequence": [
+        Valve(name="JJ", rate=21),
+        Valve(name="EE", rate=3),
+        Valve(name="DD", rate=20),
+        Valve(name="HH", rate=22),
+        Valve(name="BB", rate=13),
+        Valve(name="CC", rate=2),
+    ],
+    "current": Valve(name="CC", rate=2),
+    "to_check": set(),
+}
 ```
 
 </details>
@@ -262,6 +297,7 @@ Now that we have a concept of sequences (a series of stops at valves), we can sc
 
 ```py
 ...
+
 
 class Solution(StrSplitSolution):
     ...
@@ -283,6 +319,7 @@ With all that in place, we can finally get the answer for part 1:
 
 ```py
 ...
+
 
 class Solution(StrSplitSolution):
     ...
@@ -311,6 +348,7 @@ The first order of business is calling `every_sequence` again, but with `time=26
 ```py
 ...
 
+
 class Solution(StrSplitSolution):
     ...
 
@@ -337,6 +375,7 @@ Next, we have to find our winning pair of paths. We'll start by iterating over t
 ```py
 ...
 
+
 class Solution(StrSplitSolution):
     ...
 
@@ -350,7 +389,7 @@ class Solution(StrSplitSolution):
             if score_a * 2 < score:
                 break
 
-            ... # TODO
+            ...  # TODO
 
         return max_steam_alone, score
 ```
@@ -359,6 +398,7 @@ Because we're starting at the highest score and descending, we know that if 2x `
 
 ```py
 ...
+
 
 class Solution(StrSplitSolution):
     ...

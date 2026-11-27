@@ -26,7 +26,7 @@ Now for the good stuff: the scoring of hands. While we could accomplish this wit
 You'll note that (for hand scoring) we don't actually care _what_ the cards are, just how many buckets they fall into. Sounds like a perfect job for `collections.Counter`! Given an iterable, it'll tell us how many of each unique item there are:
 
 ```py
-Counter('T55J5') # Counter({'5': 3, 'T': 1, 'J': 1})
+Counter("T55J5")  # Counter({'5': 3, 'T': 1, 'J': 1})
 ```
 
 `T55J5` is a 3 of a kind, since it's got 3 of 1 thing, then 1 each of two other things. This unique patterning combined with a perennial favorite, [structural pattern matching](https://peps.python.org/pep-0636/), means we can identify each hand based on the values in a `Counter`. It inherits from `dict`, so we can get all the values with `.values()` and sort them. Once we know which hand we have, we can give better hands a higher number so they're sorted ahead of the bad ones. Here's what that looks like:
@@ -59,6 +59,7 @@ Now we have to put these together by finishing where we usually start: input par
 ```py
 ...
 
+
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
         scored_hands: list[tuple[int, tuple[int, ...], int]] = []
@@ -82,9 +83,9 @@ Aww, those `J`s [wanna be joker](https://www.youtube.com/watch?v=yke02BDVMEA). T
 ```py ins={4, 8,10-11}
 ...
 
+
 class Solution(StrSplitSolution):
-    def _solve(self, with_joker: bool) -> int:
-        ... # code from pt 1
+    def _solve(self, with_joker: bool) -> int: ...  # code from pt 1
 
     def part_1(self) -> int:
         return self._solve(with_joker=False)
@@ -123,6 +124,7 @@ Finally, we need slight adjustments to our core loop:
 
 ```py ins=", with_joker=with_joker" ins=", card_values" ins={5}
 ...
+
 
 class Solution(StrSplitSolution):
     def _solve(self, with_joker: bool) -> int:

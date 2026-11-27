@@ -21,7 +21,7 @@ First, the utils. We need a way to track the direction we're facing and where we
 from enum import IntEnum
 from typing import Literal, NamedTuple
 
-from ...utils.graphs import GridPoint # tuple[int, int]
+from ...utils.graphs import GridPoint  # tuple[int, int]
 
 Rotation = Literal["CCW", "CW"]
 
@@ -72,6 +72,7 @@ from ...utils.graphs import parse_grid
 
 type State = tuple[int, Position]
 
+
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
         visited: set[Position] = set()
@@ -87,7 +88,9 @@ Now the main loop. We'll pop the cheapest unvisited position, mark it as visited
 
 ```py
 from heapq import heappop, heappush
+
 ...
+
 
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
@@ -122,6 +125,7 @@ We'll keep checking positions until we've found the target at which point we can
 ```py ins={10-11}
 ...
 
+
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
         ...
@@ -129,7 +133,7 @@ class Solution(StrSplitSolution):
         while queue:
             cost, position = heappop(queue)
 
-            if grid[position.loc] == 'E':
+            if grid[position.loc] == "E":
                 return cost
 
             visited.add(position)
@@ -209,6 +213,7 @@ Once we've set `lowest_cost` to something less than `inf`, we know that the opti
 
 ```py ins={17,18}
 ...
+
 
 class Solution(StrSplitSolution):
     def solve(self) -> tuple[int, int]:

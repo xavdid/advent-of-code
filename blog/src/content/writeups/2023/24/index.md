@@ -55,6 +55,7 @@ Next, we need to solve for `b`. Since we have the other 3 variables, it's easy t
 ```py
 ...
 
+
 @dataclass
 class Hailstone:
     ...
@@ -75,6 +76,7 @@ Before continuing, let's We'll parse our stones and examine each pair of them to
 from itertools import combinations
 
 ...
+
 
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
@@ -111,6 +113,7 @@ Which is easy to translate into Python code:
 ```py ins={8}
 ...
 
+
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
         ...
@@ -123,6 +126,7 @@ That's the `x` coordinate where the lines intersect! Now we can plug that back i
 
 ```py ins={9}
 ...
+
 
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
@@ -141,6 +145,7 @@ Let's add those checks:
 
 ```py ins={8-13,16-18,23-27}
 ...
+
 
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
@@ -178,6 +183,7 @@ We know which direction (left or right) our hailstone will fly based on the sign
 ```py ins={7-11,20-21}
 ...
 
+
 @dataclass
 class Hailstone:
     ...
@@ -187,6 +193,7 @@ class Hailstone:
             return self.px > x
 
         return self.px < x
+
 
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
@@ -243,6 +250,7 @@ More broadly, we're looking for values of `v` such that `distance % (v - vx) == 
 ```py
 ...
 
+
 def possible_velocities(hailstone_velocity: int, distance: int) -> set[int]:
     return {
         v
@@ -254,6 +262,7 @@ def possible_velocities(hailstone_velocity: int, distance: int) -> set[int]:
         if v != hailstone_velocity and distance % (v - hailstone_velocity) == 0
     }
 
+
 @dataclass
 class Hailstone:
     ...
@@ -264,6 +273,7 @@ class Hailstone:
 
     def position(self, dim: str) -> int:
         return getattr(self, f"p{dim}")
+
 
 class Solution(StrSplitSolution):
     ...
@@ -321,6 +331,7 @@ class Hailstone:
 
         return x_intersection, y_intersection
 
+
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
         ...
@@ -328,9 +339,7 @@ class Solution(StrSplitSolution):
         for l, r in combinations(hailstones, 2):
             ...
 
-            x_intersection = (r.y_intercept - l.y_intercept) / (
-                l.slope - r.slope
-            )
+            x_intersection = (r.y_intercept - l.y_intercept) / (l.slope - r.slope)
             y_intersection = l.slope * x_intersection + l.y_intercept
             x_intersection, y_intersection = l.intersection_with(r)
             ...

@@ -17,11 +17,12 @@ Anyway, the code. First things first, we need the bones of our solution. We're c
 ```py
 REPORTING_CYCLES = {20, 60, 100, 140, 180, 220}
 
+
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
         result = 0
 
-        x = 1 # starts at 1, not 0!
+        x = 1  # starts at 1, not 0!
 
         for cycle in range(1, 221):
             # start cycle!
@@ -41,9 +42,10 @@ Next are the instructions! Instead of iterating through them each time there's a
 ```py
 ...
 
+
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
-        ... # initialize values
+        ...  # initialize values
         instruction_pointer = 0
         in_addx = False
         for cycle in range(1, 221):
@@ -60,7 +62,7 @@ class Solution(StrSplitSolution):
             else:
                 in_addx = True
 
-            ... # report values
+            ...  # report values
 
             # end cycle!
 
@@ -115,7 +117,7 @@ This is actually the same algorithm we used in [day 3](/writeups/2022/day/3/#par
 ```py
 lines = []
 for i in range(0, 241, 40):
-    lines.append(''.join(pixels[i : i + 40]))
+    lines.append("".join(pixels[i : i + 40]))
 
 print("\n".join(lines))
 ```

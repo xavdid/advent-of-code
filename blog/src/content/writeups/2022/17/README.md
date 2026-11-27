@@ -36,6 +36,7 @@ Points = set[GridPoint]
 Direction = Literal["<", ">", "down"]
 OFFSETS: dict[Direction, tuple[int, int]] = {"<": (-1, 0), ">": (1, 0), "down": (0, -1)}
 
+
 @dataclass
 class Block:
     points: set[GridPoint]
@@ -49,6 +50,7 @@ Next, we need an easy way to build a `Block` in the proper shape. We can do that
 
 ```py
 ...
+
 
 class Horiz(Block):
     def __init__(self, y: int):
@@ -81,7 +83,9 @@ Next, we our loop where we spawn blocks, blow them around, and move them down un
 
 ```py
 from itertools import cycle
+
 ...
+
 
 class Solution(TextSolution):
     def part_1(self) -> int:
@@ -96,12 +100,14 @@ Now, we can drop exactly `2022` blocks. We'll be manually calling the `next` fun
 ```py
 ...
 
+
 def is_in_range(p: GridPoint) -> bool:
     return 0 <= p[0] < 7 and p[1] >= 0
 
 
 def all_in_range(points: Points) -> bool:
     return all(map(is_in_range, points))
+
 
 class Solution(TextSolution):
     def part_1(self) -> int:
@@ -129,6 +135,7 @@ Lastly, we add our about-to-settle blocks to the set and re-calculate the height
 ```py
 ...
 
+
 @dataclass
 class Block:
     ...
@@ -136,6 +143,7 @@ class Block:
     @property
     def highest_point(self) -> int:
         return max(y for _, y in self.points)
+
 
 class Solution(TextSolution):
     def part_1(self) -> int:
@@ -166,6 +174,7 @@ If all 3 of those are the same as we've seen before, then the block we're about 
 ```py
 ...
 
+
 class Solution(TextSolution):
     # our part 1 code, moved into a method
     def simulate_blocks(self, num_blocks: int) -> int:
@@ -194,15 +203,18 @@ This includes a function to translate a `y` value into a 7-digit string, represe
 ```py
 ...
 
+
 @dataclass
 class Block:
     ...
 
     @property
     def name(self):
-        return self.__class__.__name__ # 'Horiz', 'Plus', etc
+        return self.__class__.__name__  # 'Horiz', 'Plus', etc
+
 
 ...
+
 
 class Solution(TextSolution):
     def simulate_blocks(self, num_blocks: int) -> int:
@@ -262,6 +274,7 @@ If that all makes sense, we can code it up!
 
 ```py
 ...
+
 
 class Solution(TextSolution):
     def simulate_blocks(self, num_blocks: int) -> int:

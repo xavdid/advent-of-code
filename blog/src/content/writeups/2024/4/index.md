@@ -35,6 +35,7 @@ The code for this is straightforward:
 GridPoint = tuple[int, int]
 Grid = dict[GridPoint, str]
 
+
 def parse_grid(raw_grid: list[str]) -> Grid:
     """
     returns 2-tuples of (row, col) with their value
@@ -81,10 +82,11 @@ The full neighbor generation is written with `(x, y)` variable names (because it
 # all 9 possible offsets
 OFFSETS = [(-1, -1), (-1, 0), (-1, 1), (0, -1), ...]
 
+
 def neighbors(
     center: GridPoint,
     num_directions=8,
-    *, # all further arguments must be specified via a keyword for readability
+    *,  # all further arguments must be specified via a keyword for readability
     max_size: Optional[int] = None,
     diagonals=False,
 ) -> Iterator[tuple[int, int]]:
@@ -123,6 +125,7 @@ Those in hand, we can actually solve part 1. We need to look for any `X` in our 
 def subtract_points(a: GridPoint, b: GridPoint) -> GridPoint:
     return a[0] - b[0], a[1] - b[1]
 
+
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
         grid = parse_grid(self.input)
@@ -156,6 +159,7 @@ In order to find `X-MAS`, we'll need some small logical tweaks and a new set of 
 
 ```py
 ...
+
 
 class Solution(StrSplitSolution):
     ...

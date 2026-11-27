@@ -29,7 +29,8 @@ Regex shines when you use special tokens which can match text dynamically. Inste
 That's actually all we need to find our commands! We can now find all of our `mul` instructions with `re.findall` which finds all matches of your pattern:
 
 ```py
-import re # built-in regex module
+import re  # built-in regex module
+
 
 class Solution(TextSolution):
     def part_1(self) -> int:
@@ -46,6 +47,7 @@ Luckily, regex supports "capture groups". These don't affect whether a pattern w
 ```py rem={5} ins={6}
 ...
 
+
 class Solution(TextSolution):
     def part_1(self) -> int:
         mul_instructions = re.findall(r"mul\(\d{1,3},\d{1,3}\)", self.input)
@@ -57,6 +59,7 @@ class Solution(TextSolution):
 
 ```py rem={5} ins={6-9}
 ...
+
 
 class Solution(TextSolution):
     def part_1(self) -> int:
@@ -82,6 +85,7 @@ In our case, we want to our regex from part 1, or either of those other function
 ```py
 ...
 
+
 class Solution(TextSolution):
     ...
 
@@ -96,12 +100,12 @@ We're swapping from `re.findall` to `re.finditer` for part 2. `findall` _only_ r
 `finditer` returns `Match` objects ([docs](https://docs.python.org/3/library/re.html#match-objects)) which hold more information about what exactly we found. Most useful is the `.group()` method, which takes any number of integers and returns the captured data at that index. The full matched text is at `0` and our captured groups are at `1` and `2` respectively. So the (updated) example input gives:
 
 ```py
-('mul(2,4)', '2', '4')
+("mul(2,4)", "2", "4")
 ("don't()", None, None)
-('mul(5,5)', '5', '5')
-('mul(11,8)', '11', '8')
-('do()', None, None)
-('mul(8,5)', '8', '5')
+("mul(5,5)", "5", "5")
+("mul(11,8)", "11", "8")
+("do()", None, None)
+("mul(8,5)", "8", "5")
 ```
 
 > NOTE: I'm not using `match.groups()` here, but it's worth mentioning that it (confusingly) behaves differently from `match.group(0, 1, 2)`. `.groups()` _only_ includes your capture groups while we're also interested in the full match data here. Which is useful to you in the future will depend on what data you're extracting.

@@ -46,6 +46,7 @@ from operator import add, sub, mul, truediv
 
 OPERATIONS = {"+": add, "-": sub, "*": mul, "/": truediv}
 
+
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
         ...
@@ -74,6 +75,7 @@ Seemed easy enough, I thought to myself. After looking through the sample input,
 
 ```py
 ...
+
 
 class Solution(StrSplitSolution):
     ...
@@ -113,6 +115,7 @@ Without overlap, I could fully resolve `right` so I'd know what value `left` wou
 ```py
 ...
 
+
 class Solution(StrSplitSolution):
     ...
 
@@ -142,6 +145,7 @@ Full of overconfidence, I reused my original code [^2] and stuck it in a loop:
 ```py
 ...
 
+
 class Solution(StrSplitSolution):
     ...
 
@@ -155,12 +159,12 @@ class Solution(StrSplitSolution):
             attempt_tbd = tbd.copy()
 
             while left_leader not in attempt_settled:
-                ... # previous code
+                ...  # previous code
 
             if attempt_settled[left_leader] == goal:
                 return i
 
-        raise ValueError('no solution found')
+        raise ValueError("no solution found")
 ```
 
 I looked at the input and most numbers were less than 50. I figured 1,000 would be _plenty_ of headroom. I ran it on the sample input and... success! Now let's do the actual puzzle and... error. Ok, bump it up to 10k... nope. 100k? 1 million? Still, no dice. I'd clearly need a different approach, but I was out of (practical) ideas.
@@ -208,10 +212,12 @@ If we replace the value of `humn` with `1j`, we can largely repeat part 1 and se
 ```py
 ...
 
+
 class Solution(StrSplitSolution):
     def _solve(self, settled: dict, tbd: dict):
         while "root" not in settled:
-            ... # part 1 loop
+            ...  # part 1 loop
+
     ...
 
     def part_2(self) -> int:
@@ -229,13 +235,14 @@ class Solution(StrSplitSolution):
 Running that on the sample gives us the following equation:
 
 ```py
-(-0.5+0.5j) == 150
+(-0.5 + 0.5j) == 150
 ```
 
 If we treat `j` as a variable, Wolfram once again confirms `301` as the answer. But we can't keep plugging data into Wolfram- we have to actually spit out an answer. Luckily, we can easily separate out the real and imaginary portions of a number. After that, solving the equation itself is blessedly simple; just some subtraction and division. Let's wrap it up:
 
 ```py
 ...
+
 
 class Solution(StrSplitSolution):
     ...

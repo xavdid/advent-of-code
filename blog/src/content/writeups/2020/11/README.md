@@ -37,18 +37,18 @@ It's represented in code as:
 
 ```py
 a = [
-  '.L..L',
-  '.L...',
-  '.....',
-  '..L..',
-  '....L',
+    ".L..L",
+    ".L...",
+    ".....",
+    "..L..",
+    "....L",
 ]
 ```
 
 And we can access points in a natural way:
 
 ```py
-a[0][1] # => 'L'
+a[0][1]  # => 'L'
 ```
 
 Anyway, let's break some ground.
@@ -70,6 +70,7 @@ We also want a representation of the floor types since it keeps us nice and orga
 ```py
 from enum import Enum
 
+
 # inherit from str so it prints nicely
 class Tile(str, Enum):
     FLOOR = "."
@@ -81,6 +82,7 @@ Next, we need to be able to look up the tile at a point, taking into account the
 
 ```py
 from functools import cache
+
 
 @cache
 def tile_at(self, y, x) -> Tile:
@@ -130,10 +132,7 @@ def next_tile(self, y, x) -> Tile:
     num_occupied_adjacent = self.num_occupied_adjacent(y, x)
     if tile == Tile.EMPTY_SEAT and num_occupied_adjacent == 0:
         return Tile.OCCUPIED_SEAT
-    if (
-        tile == tile.OCCUPIED_SEAT
-        and num_occupied_adjacent >= self.change_threshold
-    ):
+    if tile == tile.OCCUPIED_SEAT and num_occupied_adjacent >= self.change_threshold:
         return Tile.EMPTY_SEAT
     return tile
 ```
@@ -168,6 +167,7 @@ Before we wrap up, we need a way to count a given tile type in the grid. Plus, i
 def print_grid(self):
     print()
     print("\n".join(["".join(row) for row in self.grid]))
+
 
 def count_tiles(self):
     res = Counter()
@@ -276,6 +276,7 @@ We use this to recurse from from `tile_at` if we have a heading and didn't find 
 
 ```py
 SEATS = {"L", "#"}
+
 
 @cache
 def tile_at(self, y, x, heading=None) -> str:

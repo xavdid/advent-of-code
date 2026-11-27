@@ -53,7 +53,9 @@ class State:
         return State(new_pop, self.max_room_size)
 
     def cost_between_points(self, a: GridPoint, b: GridPoint) -> int:
-        step_cost = COST[cast("Amphipod", self.populated.get(a) or self.populated.get(b))]
+        step_cost = COST[
+            cast("Amphipod", self.populated.get(a) or self.populated.get(b))
+        ]
         return (a[1] + b[1] + abs(a[0] - b[0])) * step_cost
 
     def _new_state(self, loc: GridPoint, to: GridPoint) -> tuple[int, State]:

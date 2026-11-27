@@ -131,9 +131,7 @@ With that knowledge in hand, we can simply our solution to the following:
 step = 1
 timestamp = 0
 for offset, bus_id in buses:
-    timestamp = next(
-        ts for ts in count(timestamp, step) if (ts + offset) % bus_id == 0
-    )
+    timestamp = next(ts for ts in count(timestamp, step) if (ts + offset) % bus_id == 0)
     step *= bus_id
 return timestam
 ```

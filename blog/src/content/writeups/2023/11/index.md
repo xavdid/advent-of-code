@@ -11,7 +11,7 @@ pub_date: "2023-12-11"
 As least for part 1, all we need from the grid is the locations of the `#`. We can make a slight modification to our grid parser [from yesterday](https://advent-of-code.xavd.id/writeups/2023/day/10/):
 
 ```py ins=", ignore_chars: str = ''" ins={14,18,19}
-def parse_grid(raw_grid: list[str], ignore_chars: str = '') -> Grid:
+def parse_grid(raw_grid: list[str], ignore_chars: str = "") -> Grid:
     """
     returns 2-tuples of (row, col) with their value
 
@@ -65,6 +65,7 @@ from itertools import combinations
 
 ...
 
+
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
         grid_size = len(self.input)
@@ -100,6 +101,7 @@ Here are those changes:
 
 ```py ins=", multiplier: int" ins=" * (multiplier - 1)" ins=", multiplier" ins=" _solve" ins={22,25}
 ...
+
 
 def expand_points(val: int, empty_lines: set[int], multiplier: int) -> int:
     return len(tuple(filter(lambda i: i < val, empty_lines))) * (multiplier - 1)

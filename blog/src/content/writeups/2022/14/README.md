@@ -20,6 +20,7 @@ from itertools import pairwise
 Grid = set[GridPoint]
 Walls = frozenset[GridPoint]
 
+
 class Solution(StrSplitSolution):
     x_min = 1000
     x_max = 0
@@ -62,6 +63,7 @@ SOURCE: GridPoint = (500, 0)
 
 ...
 
+
 class Solution(StrSplitSolution):
     def print_grid(self, grid: Grid):
         for y in range(self.y_max + 2):
@@ -89,6 +91,7 @@ from itertools import count, pairwise
 
 ...
 
+
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
         grid = self.parse_walls()
@@ -97,10 +100,10 @@ class Solution(StrSplitSolution):
             x = 500
             for y in count(1):
                 if (x, y) not in grid:
-                    continue # tries next downward position
+                    continue  # tries next downward position
 
                 grid.add((x, y - 1))
-                break # starts next grain
+                break  # starts next grain
 
                 assert y < self.max_y + 3, "falling off the bottom!"
             assert grain_num < 25, "too many grains!"
@@ -112,6 +115,7 @@ Next up is the L/R logic. If our destination is occupied, can we land at either 
 
 ```py
 ...
+
 
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
@@ -140,10 +144,10 @@ A couple more loops and we see our sand pooling like the example shows. Last thi
 ```py
 ...
 
+
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
         grid = self.parse_walls()
-
 
         for grain_num in count():
             x = 500
@@ -153,18 +157,18 @@ class Solution(StrSplitSolution):
                     return grain_num
 
                 if (x, y) not in grid:
-                    continue # tries next downward position
+                    continue  # tries next downward position
 
                 if (x - 1, y) not in grid:
                     x -= 1
-                    continue # tries next downward position with updated x
+                    continue  # tries next downward position with updated x
 
                 if (x + 1, y) not in grid:
                     x += 1
-                    continue # tries next downward position with updated x
+                    continue  # tries next downward position with updated x
 
                 grid.add((x, y - 1))
-                break # starts next grain
+                break  # starts next grain
 ```
 
 Not so bad once we got rolling.
@@ -179,6 +183,7 @@ I started by adding logic checks around the `not in grid` lines to also check fo
 from dataclasses import dataclass
 
 ...
+
 
 @dataclass
 class Grid:
@@ -197,6 +202,7 @@ Because the only set operation we're doing is `in`, we don't have to re-implemen
 ```py
 ...
 
+
 class Solution(StrSplitSolution):
     ...
 
@@ -212,6 +218,7 @@ We do need small tweaks to the solution so it handles both parts:
 
 ```py
 ...
+
 
 class Solution(StrSplitSolution):
     ...
@@ -234,6 +241,7 @@ If we returned `part_1` there, we would still have a working part 1 solution. Bu
 
 ```py
 ...
+
 
 class Solution(StrSplitSolution):
     ...

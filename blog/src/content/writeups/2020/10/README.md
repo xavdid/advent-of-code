@@ -20,8 +20,8 @@ adapters = [0, *sorted_input, sorted_input[-1] + 3]
 Here's another appearance of Python's `*` operator. It lets us flatten our input into an outside array. Here's a quick example:
 
 ```py
-[0, [1, 2, 3], 4] # => [0, [1, 2, 3], 4]
-[0, *[1, 2, 3], 4] # => [0, 1, 2, 3, 4]
+[0, [1, 2, 3], 4]  # => [0, [1, 2, 3], 4]
+[0, *[1, 2, 3], 4]  # => [0, 1, 2, 3, 4]
 ```
 
 There's also the neat `list[-1]`, which gets the last element of the list. Since `sorted_input` is sorted, using `[-1]` saves us a `max` call.
@@ -31,7 +31,7 @@ To track the number of differences concisely, we'll use `defaultdict`. It's like
 ```py
 d = {}
 
-d[1] += 3 # KeyError!
+d[1] += 3  # KeyError!
 
 if 1 in d:
     d[1] += 3
@@ -42,8 +42,9 @@ else:
 
 # or
 from collections import defaultdict
+
 dd = defaultdict(int)
-dd[1] += 3 # defaultdict(<class 'int'>, { 1: 3 })
+dd[1] += 3  # defaultdict(<class 'int'>, { 1: 3 })
 ```
 
 Since we don't know what how many differences there'll be (the puzzle only worries about 1s and 3s, but there could be any number) then this will help keep our code tight.
@@ -122,6 +123,7 @@ Our recursive code is pretty similar to the linear solution above, but the core 
 max_value = max(self.input) + 3
 adapters = set([0, *self.input, max_value])
 
+
 @cache
 def num_paths_to(val: int) -> int:
     if val not in adapters:
@@ -130,6 +132,7 @@ def num_paths_to(val: int) -> int:
         return 1
 
     return num_paths_to(val - 1) + num_paths_to(val - 2) + num_paths_to(val - 3)
+
 
 return num_paths_to(max_value)
 ```

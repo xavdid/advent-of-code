@@ -29,8 +29,8 @@ There's no trick here, so we can write it just like that:
 total = 0
 
 for index, i in enumerate(self.input):
-   if index > 0 and i > self.input[index - 1]:
-       total += 1
+    if index > 0 and i > self.input[index - 1]:
+        total += 1
 
 return total
 ```
@@ -55,8 +55,8 @@ Let's do #1 with a simple iteration:
 
 ```py
 windows = [
-   [self.input[i], self.input[i + 1], self.input[i + 2]]
-   for i in range(0, len(self.input) - 2)
+    [self.input[i], self.input[i + 1], self.input[i + 2]]
+    for i in range(0, len(self.input) - 2)
 ]
 
 return num_increases([sum(w) for w in windows])
@@ -81,7 +81,7 @@ Our second approach works just as well as the first, but in a slightly more "pyt
 One last approach is using `zip`, which "zips" up multiple iterables into little groups. For each list, it makes a group from the first element, the second element, etc:
 
 ```py
-zip([1,2,3], [4,5,6], [7,8,9])
+zip([1, 2, 3], [4, 5, 6], [7, 8, 9])
 # [(1, 4, 7), (2, 5, 8), (3, 6, 9)]
 ```
 
@@ -97,9 +97,7 @@ Instead of thinking of our windows as neighbors in a list, what if they were ele
 If we skip the first element from the input and use it as a second list, then it lines up exactly where we want it. We can skip the first two elements and use it again. Our groups (`A`, `B`, `C`) are the same as in the example. So, if we combine our slice syntax with the `zip` function, we get:
 
 ```py
-return num_increases(
-   [sum(x) for x in zip(self.input, self.input[1:], self.input[2:])]
-)
+return num_increases([sum(x) for x in zip(self.input, self.input[1:], self.input[2:])])
 ```
 
 Luckily for us, `zip` stops as soon as any of the inputs end, so we don't have to worry about stopping early enough. I'm much happier with that solution than where we started.

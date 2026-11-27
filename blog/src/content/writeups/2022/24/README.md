@@ -31,12 +31,13 @@ OFFSETS: dict[DIRECTIONS, GridPoint] = {
     "^": (-1, 0),
 }
 
+
 @dataclass
 class Blizzard:
     direction: DIRECTIONS
     position: GridPoint
-    max_row: int = field(repr=False) # hidden from print statements
-    max_col: int = field(repr=False) # hidden from print statements
+    max_row: int = field(repr=False)  # hidden from print statements
+    max_col: int = field(repr=False)  # hidden from print statements
 
     def move(self):
         offset_row, offset_col = OFFSETS[self.direction]
@@ -53,6 +54,7 @@ Next, the actual grid. Rather than take the walls into account for the size of t
 
 ```py
 ...
+
 
 class Grid:
     blizzards: list[Blizzard] = []
@@ -88,6 +90,7 @@ from heapq import heappop, heappush
 ...
 
 Step = tuple[int, GridPoint]
+
 
 class Grid:
     ...
@@ -127,9 +130,9 @@ class Grid:
             t, pos = now
 
             # gut check
-            assert (
-                pos not in self.states[t]
-            ), f"Invalid! Occupied tile {pos} at time {t} at the same time a storm did"
+            assert pos not in self.states[t], (
+                f"Invalid! Occupied tile {pos} at time {t} at the same time a storm did"
+            )
 
             # TODO: add items to queue
             # something will hopefully return a time (our answer)
@@ -151,6 +154,7 @@ Here's what that all looks like:
 
 ```py
 ...
+
 
 class Grid:
     ...
@@ -226,6 +230,7 @@ Here's the updates we need to make:
 ```py
 ...
 
+
 class Grid:
     ...
 
@@ -234,7 +239,10 @@ class Grid:
     def __init__(self, raw_grid: str) -> None:
         ...
 
-        self.bottom_right_point: GridPoint = self.max_rows - 1, self.max_cols - 1 # renamed
+        self.bottom_right_point: GridPoint = (
+            self.max_rows - 1,
+            self.max_cols - 1,
+        )  # renamed
 
     # updated args
     def run(self, start_time: int, end_point: GridPoint) -> int:
@@ -269,6 +277,7 @@ Running the solution is pretty straightforward too:
 
 ```py
 ...
+
 
 class Solution(TextSolution):
     def solve(self) -> tuple[int, int]:

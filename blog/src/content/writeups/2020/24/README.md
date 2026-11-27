@@ -83,11 +83,14 @@ from collections import Counter
 
 Point = Tuple[int, int, int]
 
+
 def calculate_offset(tile: Point, offset: Point) -> Point:
     return tuple(map(sum, zip(tile, offset)))
 
+
 def neighbors(tile: Point) -> List[Point]:
     return [calculate_offset(tile, o) for o in offsets.values()]
+
 
 # part 1 code, builds the first set of `black_tiles`
 ...

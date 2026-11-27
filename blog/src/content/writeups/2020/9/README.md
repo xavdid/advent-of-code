@@ -21,9 +21,7 @@ for i in range(PREAMBLE_SIZE, len(self.input)):
 Next, the sums. Just like [day 1](https://github.com/xavdid/advent-of-code/tree/main/solutions/202001), we'll reach for `itertools.combinations`:
 
 ```py
-sums = {
-    sum(pair) for pair in combinations(self.input[i - PREAMBLE_SIZE : i], 2)
-}
+sums = {sum(pair) for pair in combinations(self.input[i - PREAMBLE_SIZE : i], 2)}
 ```
 
 This strikes me as a great example of Python code being both readable and concise (not to toot my own horn). Each piece should be familiar:

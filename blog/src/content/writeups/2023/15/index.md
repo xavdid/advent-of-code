@@ -21,6 +21,7 @@ def make_hash(ins: str) -> int:
 
     return result
 
+
 class Solution(StrSplitSolution):
     separator = ","
 
@@ -40,7 +41,9 @@ We'll start with a `defaultdict` that maps box ids to `dict`s (which are each a 
 
 ```py
 from collections import defaultdict
+
 ...
+
 
 class Solution(StrSplitSolution):
     separator = ","
@@ -51,10 +54,10 @@ class Solution(StrSplitSolution):
 
         for ins in self.input:
             if "-" in ins:
-                label = ins[:-1] # "abc-"
+                label = ins[:-1]  # "abc-"
                 lenses[make_hash(label)].pop(label, None)
             elif "=" in ins:
-                label, val_str = ins.split("=") # "abc=6"
+                label, val_str = ins.split("=")  # "abc=6"
                 lenses[make_hash(label)][label] = int(val_str)
             else:
                 raise ValueError(f"unrecognized pattern: {ins}")
@@ -66,6 +69,7 @@ The last thing is summing up the results. We have to look at each box and, insid
 
 ```py ins={11-17}
 ...
+
 
 class Solution(StrSplitSolution):
     separator = ","

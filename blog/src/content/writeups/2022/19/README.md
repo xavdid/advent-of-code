@@ -23,13 +23,18 @@ Unfortunately, tuples of ints lke that aren't easy to do math with. We can add t
 
 ```py
 # mine 1 ore
-(3, 0, 0, 0) + (1, 0, 0, 0) # (3, 0, 0, 0, 1, 0, 0, 0)
+(3, 0, 0, 0) + (1, 0, 0, 0)  # (3, 0, 0, 0, 1, 0, 0, 0)
 
 # can afford clay robot?
-(4, 0, 0, 0) >= (3, 0, 12, 0) # True, but shouldn't be based on how prices work
+(4, 0, 0, 0) >= (3, 0, 12, 0)  # True, but shouldn't be based on how prices work
 
 # buy a robot
-(4, 0, 13, 0) - (3, 0, 12, 0) # TypeError: unsupported operand type(s) for -: 'tuple' and 'tuple'
+(4, 0, 13, 0) - (
+    3,
+    0,
+    12,
+    0,
+)  # TypeError: unsupported operand type(s) for -: 'tuple' and 'tuple'
 ```
 
 Instead, we need something that acts like a tuple, but is better fit for math operations Enter, the `MathTuple`:
@@ -37,6 +42,7 @@ Instead, we need something that acts like a tuple, but is better fit for math op
 ```py
 from operator import add, ge, gt, le, lt, sub
 from typing import Callable, NamedTuple
+
 
 class MathTuple(NamedTuple):
     ore: int = 0
@@ -73,13 +79,13 @@ Suddenly, all our examples work:
 
 ```py
 # mine 1 ore
-MathTuple(0, 0, 0, 0) + MathTuple(1, 0, 0, 0) # MathTuple(4, 0, 0, 0)
+MathTuple(0, 0, 0, 0) + MathTuple(1, 0, 0, 0)  # MathTuple(4, 0, 0, 0)
 
 # can afford clay robot?
-MathTuple(4, 0, 0, 0) >= MathTuple(3, 0, 12, 0) # False
+MathTuple(4, 0, 0, 0) >= MathTuple(3, 0, 12, 0)  # False
 
 # buy a robot
-MathTuple(4, 0, 13, 0) - MathTuple(3, 0, 12, 0) # MathTuple(1, 0, 1, 0)
+MathTuple(4, 0, 13, 0) - MathTuple(3, 0, 12, 0)  # MathTuple(1, 0, 1, 0)
 ```
 
 We're subclassing `NamedTuple`, which is itself a subclass of `tuple`. I went with `NamedTuple` over my [perennial favorite](https://xavd.id/blog/post/python-dataclasses-from-scratch/) the dataclass because being able to iterate over the properties predictably is important. Dataclasses can be made to do that, but it's slow and more code than it's worth. Tuples are simple and very interoperable.
@@ -115,13 +121,13 @@ for line in self.input:
             "geode": MathTuple(ore=costs[4], obsidian=costs[5]),
         }
     )
-
 ```
 
 Next, we need a class to track our inventory:
 
 ```py
 ...
+
 
 class Inventory(NamedTuple):
     current: MathTuple = MathTuple()
@@ -164,13 +170,16 @@ Now that we need to add (mine) and subtract (buy) from our inventory, it's a goo
 ```py
 ...
 
+
 class MathTuple(NamedTuple):
     ...
 
     def increment(self, material: str) -> "MathTuple":
         return self._replace(**{material: getattr(self, material) + 1})
 
+
 ...
+
 
 class Inventory(NamedTuple):
     ...
@@ -181,7 +190,9 @@ class Inventory(NamedTuple):
     def buy(self, price: MathTuple) -> "Inventory":
         return Inventory(self.current - price)
 
+
 ...
+
 
 def find_max_geodes(prices: Blueprint, num_minutes: int) -> int:
     ...
@@ -278,6 +289,7 @@ We can knock the first two out:
 ```py
 ...
 
+
 def find_max_geodes(prices: Blueprint, num_minutes: int) -> int:
     ...
 
@@ -332,6 +344,7 @@ The core change is to sort and cut the queue when it exceeds a certain size:
 
 MAX_QUEUE_SIZE = 1000
 
+
 def find_max_geodes(prices: Blueprint, num_minutes: int) -> int:
     ...
 
@@ -351,9 +364,10 @@ Because we encapsulated all our adding and subtracting logic in `Inventory`, tha
 ```py
 ...
 
+
 class Inventory(NamedTuple):
     current: MathTuple = MathTuple()
-    total: MathTuple = MathTuple() # add a running total
+    total: MathTuple = MathTuple()  # add a running total
 
     def mine(self, robots: MathTuple) -> "Inventory":
         # adjust by adding to the total
@@ -376,7 +390,9 @@ class Inventory(NamedTuple):
             self.total.ore,
         )
 
+
 ...
+
 
 def find_max_geodes(prices: Blueprint, num_minutes: int) -> int:
     ...

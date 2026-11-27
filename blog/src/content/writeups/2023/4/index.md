@@ -24,6 +24,7 @@ Next, we need to call that on each line and do some math. The fact that the scor
 ```py
 ...
 
+
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
         total = 0
@@ -56,6 +57,7 @@ from collections import defaultdict
 
 ...
 
+
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
         num_copies: defaultdict[int, int] = defaultdict(int)
@@ -65,6 +67,7 @@ For each card, the N _next_ cards each get a copy for each winner on that card. 
 
 ```py
 ...
+
 
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
@@ -92,6 +95,7 @@ Luckily, these are both easy fixes:
 
 ```py ins={10} ins="+= num_copies[card_id]" ins="defaultdict(int)"
 ...
+
 
 class Solution(StrSplitSolution):
     def part_1(self) -> int:

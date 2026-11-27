@@ -66,10 +66,11 @@ Python supplies the [`cProfile` module](https://docs.python.org/3/library/profil
 ```py
 import cProfiler
 
-def very_slow_function():
-    ...
 
-cProfile.run('very_slow_function()')
+def very_slow_function(): ...
+
+
+cProfile.run("very_slow_function()")
 ```
 
 There are a number of ways to sort the results - I've found `tottime` to be most helpful. It pinpoints the individual functions that execution spends the most time in. I've got it [built into my `advent` command](https://github.com/xavdid/advent-of-code/blob/513f070cd043b898d5b745e248ab0dd466d689f0/advent#L89-L92), but you can drop it into your code pretty easily. Let's drop to 10M loops and remove our `print` statements (surprisingly slow) and see what we get:

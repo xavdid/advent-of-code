@@ -172,7 +172,7 @@ class Tile:
 Now we can grab any side both programmatically and by name. This lets us write a function to specify where a corner's exterior sides should be:
 
 ```py
-class Solution():
+class Solution:
     ...
 
     def align_corner(self, tile: Tile, side_a: str, side_b: str) -> None:
@@ -184,6 +184,7 @@ class Solution():
             and self.edge_counts[tile.get_side(side_b)] == 1
         ):
             tile.rotate()
+
 
 # in Solution.solve()
 next_tile = next(t for t in self.tiles if t.num == corner_num)
@@ -229,6 +230,7 @@ class Tile:
 
         raise ValueError("Non-matching tile")
 
+
 class Solution:
     ...
 
@@ -244,17 +246,15 @@ class Solution:
 Back in our main loop:
 
 ```py
+...
+
+if column == 0 and row == 0:
     ...
+else:
+    next_tile = self.find_and_rotate_tile("left", next_row[-1].right_side)
 
-    if column == 0 and row == 0:
-        ...
-    else:
-        next_tile = self.find_and_rotate_tile(
-            "left", next_row[-1].right_side
-        )
-
-    self.tiles.remove(next_tile)
-    next_row.append(next_tile)
+self.tiles.remove(next_tile)
+next_row.append(next_tile)
 ```
 
 The first time through `row, column` we grab and store a corner. On subsequent loops, we find a tile whose `left` side matches the `.right_side` of the last tile we found. We can keep that up through the end of the row... until we get to the next row. Now `next_row` is empty and there's no previous tile. Instead, we need to match off the `bottom` of the first tile in the row above:
@@ -280,7 +280,7 @@ Now let's start part 2.
 We need to build the actual grid contents by dropping the borders of our tile:
 
 ```py
-class Tile():
+class Tile:
     ...
 
     def drop_border(self) -> List[str]:
@@ -299,20 +299,20 @@ then our result should be:
 
 ```py
 [
-    'ABCDEFGHI',
-    'DEFGHIABC',
-    'GHIABCDEF',
+    "ABCDEFGHI",
+    "DEFGHIABC",
+    "GHIABCDEF",
 ]
 ```
 
 We can leverage the `zip` function, which is perfect for this. If we feed it 3 iterables (remember, `tile.drop_border()` gives a list of strings), it'll give us the first item from each, the second from each, etc:
 
 ```py
-tiles = [['ABC', 'DEF', 'GHI'], ['DEF', 'GHI', 'ABC'], ['GHI', 'ABC', 'DEF']]
+tiles = [["ABC", "DEF", "GHI"], ["DEF", "GHI", "ABC"], ["GHI", "ABC", "DEF"]]
 list(zip(*tiles))
 
 # gives
-[('ABC', 'DEF', 'GHI'), ('DEF', 'GHI', 'ABC'), ('GHI', 'ABC', 'DEF')]
+[("ABC", "DEF", "GHI"), ("DEF", "GHI", "ABC"), ("GHI", "ABC", "DEF")]
 ```
 
 Which is exactly what we want:
@@ -364,6 +364,7 @@ To verify a sighting is actually pretty easy. Given a row and a column where the
 ```py
 MONSTER_BOTTOM = r"#..#..#..#..#..#"
 
+
 class Image:
     ...
 
@@ -381,6 +382,7 @@ Next, actually walking the image. While we hunt for `MONSTER_MIDDLE`s, we don't 
 
 ```py
 MONSTER_MIDDLE = r"#....##....##....###"
+
 
 class Image:
     ...

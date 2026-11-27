@@ -31,30 +31,30 @@ Let's walk through the first block of my input (translated into Python) and brea
 ```py
 w, x, y, z = 0, 0, 0, 0
 
-w = 7           # 1. read from input; can only be a single digit. Using 7 for example's sake
+w = 7  # 1. read from input; can only be a single digit. Using 7 for example's sake
 
 # top section
-x *= 0          # 2. RESET X
-x += z          # 3. X = Z = 0 (initially); Z will have a value in later blocks
-x %= 26         # 4. 0 % 26 == 0; no-op
-z //= 1         # 5. VAR; no-op when value is 1
-x += 15         # 6. VAR; X = 15 + Z = 15
-x = int(x == w) # 7. X == W? Always false, see below; X = 0
-x = int(x == 0) # 8. X = !X; Always true, see below; X = 1
+x *= 0  # 2. RESET X
+x += z  # 3. X = Z = 0 (initially); Z will have a value in later blocks
+x %= 26  # 4. 0 % 26 == 0; no-op
+z //= 1  # 5. VAR; no-op when value is 1
+x += 15  # 6. VAR; X = 15 + Z = 15
+x = int(x == w)  # 7. X == W? Always false, see below; X = 0
+x = int(x == 0)  # 8. X = !X; Always true, see below; X = 1
 
 # middle section
-y *= 0          # 9. RESET Y
-y += 25         # 10. Y = 25
-y *= x          # 11. Y = 25 * 1; no-op
-y += 1          # 12. Y = 26
-z *= y          # 13. Whatever Z was when we started (hasn't changed yet) * 26 = 0
+y *= 0  # 9. RESET Y
+y += 25  # 10. Y = 25
+y *= x  # 11. Y = 25 * 1; no-op
+y += 1  # 12. Y = 26
+z *= y  # 13. Whatever Z was when we started (hasn't changed yet) * 26 = 0
 
 # bottom section
-y *= 0          # 14. RESET Y
-y += w          # 15. Y = W = 7
-y += 13         # 16. VAR; Y = 20
-y *= x          # 17. Y = 20 * 1; no-op
-z += y          # 18. Z = 20
+y *= 0  # 14. RESET Y
+y += w  # 15. Y = W = 7
+y += 13  # 16. VAR; Y = 20
+y *= x  # 17. Y = 20 * 1; no-op
+z += y  # 18. Z = 20
 ```
 
 As we step through it, we realize we can pull a lot of lines out
@@ -84,32 +84,32 @@ def block_mode_1(digit, line_16_var, z=0):
 That's a lot more approachable, right? In cases where `L6` is `1`, we multiply `Z` by `26` and add `digit` (which you choose) and whatever's in your puzzle input. Unfortunately, our ALU code needs to finish with `0` in the `Z` register- that'll never happen in a `1`-block (we only add and multiply). Let's take a peek at a `26`-block:
 
 ```py
-w, x, y, z = 0, 0, 0, 20 # using the output of the last example
+w, x, y, z = 0, 0, 0, 20  # using the output of the last example
 
-w = 7           # 1. read from input; can only be a single digit. Using 7 for example's sake
+w = 7  # 1. read from input; can only be a single digit. Using 7 for example's sake
 
 # top section
-x *= 0          # 2. RESET X
-x += z          # 3. X = Z = 20 (result of last 1-block
-x %= 26         # 4. 20 % 26 == 0; no-op
-z //= 26        # 5. VAR; Z = 0
-x += -11        # 6. VAR; X = -11 + 20 = 9
-x = int(x == w) # 7. X == W? No; X = 0
-x = int(x == 0) # 8. X = !X; X = 1
+x *= 0  # 2. RESET X
+x += z  # 3. X = Z = 20 (result of last 1-block
+x %= 26  # 4. 20 % 26 == 0; no-op
+z //= 26  # 5. VAR; Z = 0
+x += -11  # 6. VAR; X = -11 + 20 = 9
+x = int(x == w)  # 7. X == W? No; X = 0
+x = int(x == 0)  # 8. X = !X; X = 1
 
 # middle section
-y *= 0          # 9. RESET Y
-y += 25         # 10. Y = 25
-y *= x          # 11. Y = 25 * 1; no-op
-y += 1          # 12. Y = 26
-z *= y          # 13. Whatever Z was when we started (20) * 26 = 9200
+y *= 0  # 9. RESET Y
+y += 25  # 10. Y = 25
+y *= x  # 11. Y = 25 * 1; no-op
+y += 1  # 12. Y = 26
+z *= y  # 13. Whatever Z was when we started (20) * 26 = 9200
 
 # bottom section
-y *= 0          # 14. RESET Y
-y += w          # 15. Y = W = 7
-y += 6          # 16. VAR; Y = 13
-y *= x          # 17. Y = 13 * 1; no-op
-z += y          # 18. Z = 9213
+y *= 0  # 14. RESET Y
+y += w  # 15. Y = W = 7
+y += 6  # 16. VAR; Y = 13
+y *= x  # 17. Y = 13 * 1; no-op
+z += y  # 18. Z = 9213
 ```
 
 Looks fairly similar, with an important difference: the variable on `L6` is negative. That means, depending on the value of `Z`, it's now possible that `L7` evaluates to `1`, meaning `L8` is `0`. That causes a big change in the rest of the block!
@@ -117,32 +117,32 @@ Looks fairly similar, with an important difference: the variable on `L6` is nega
 We can see that with `Z = 20` and `W` (our chosen input digit) equal to `7`, we were 2 short of our match on `L6`. But good news- we get to pick that value! Let's pick `9` instead. Here's how that plays out:
 
 ```py
-w, x, y, z = 0, 0, 0, 20 # using the output of the block-1 example
+w, x, y, z = 0, 0, 0, 20  # using the output of the block-1 example
 
-w = 9           # 1. read from input; can only be a single digit.
+w = 9  # 1. read from input; can only be a single digit.
 
 # top section
-x *= 0          # 2. RESET X
-x += z          # 3. X = Z = 20 (result of last 1-block
-x %= 26         # 4. 20 % 26 == 0; no-op
-z //= 26        # 5. VAR; Z = 0
-x += -11        # 6. VAR; X = -11 + 20 = 9
-x = int(x == w) # 7. X == W? Yes! X = 1
-x = int(x == 0) # 8. X = !X; X = 0; <--- big change!
+x *= 0  # 2. RESET X
+x += z  # 3. X = Z = 20 (result of last 1-block
+x %= 26  # 4. 20 % 26 == 0; no-op
+z //= 26  # 5. VAR; Z = 0
+x += -11  # 6. VAR; X = -11 + 20 = 9
+x = int(x == w)  # 7. X == W? Yes! X = 1
+x = int(x == 0)  # 8. X = !X; X = 0; <--- big change!
 
 # middle section
-y *= 0          # 9. RESET Y
-y += 25         # 10. Y = 25
-y *= x          # 11. Y = 0
-y += 1          # 12. Y = 1
-z *= y          # 13. Z = 0 * 1 = 0
+y *= 0  # 9. RESET Y
+y += 25  # 10. Y = 25
+y *= x  # 11. Y = 0
+y += 1  # 12. Y = 1
+z *= y  # 13. Z = 0 * 1 = 0
 
 # bottom section
-y *= 0          # 14. RESET Y
-y += w          # 15. Y = W = 9
-y += 6          # 16. VAR; Y = 15
-y *= x          # 17. Y = 13 * 0 = 0
-z += y          # 18. Z = 0 + 0 = 0!
+y *= 0  # 14. RESET Y
+y += w  # 15. Y = W = 9
+y += 6  # 16. VAR; Y = 15
+y *= x  # 17. Y = 13 * 0 = 0
+z += y  # 18. Z = 0 + 0 = 0!
 ```
 
 That's more like it! This 26-block does the opposite of the 1-block. If X is made to match Z, everything gets reduced (or, if Z was small enough, zeroed out!).
@@ -159,7 +159,7 @@ def block_mode_26(digit, line_6_var, line_16_var, z):
         return z // 26
 
     # middle section
-    z *= 26 # oh no
+    z *= 26  # oh no
 
     # bottom section
     return z + digit + line_16_var
@@ -170,10 +170,11 @@ These blocks are the only chance we have to make Z smaller. Eventually, `Z` need
 Well, whenever we enter one of these blocks, we get to pick `digit`. So, we need to do so strategically to ensure a match. Let's put everything we have together and simplify it for some clarity:
 
 ```py
-def block_mode_1(digit_1,  line_16_var, z=0):
+def block_mode_1(digit_1, line_16_var, z=0):
     return z * 26 + digit_1 + line_16_var
 
-def block_mode_26(digit_2, line_6_var,  z):
+
+def block_mode_26(digit_2, line_6_var, z):
     # top section
     x = z % 26 + line_6_var
 
@@ -181,21 +182,21 @@ def block_mode_26(digit_2, line_6_var,  z):
         # if x is equal, the rest of the script is a no-op
         return z // 26
 
-    return -1 # no match!
+    return -1  # no match!
 ```
 
 The `26`s cancel out (because of the mod division in the 2nd function)! That's awfully convenient. For the second function to return `0`, `digit_1 + line_16_var + line_6_var` must equal `digit_2`. Make sense? We can even verify this real quick:
 
 ```py
 line_16_var = 15
-line_6_var = -11 # copied from my puzzle input
+line_6_var = -11  # copied from my puzzle input
 
-for x in range(1,10):
-    for y in range(1,10):
+for x in range(1, 10):
+    for y in range(1, 10):
         z = block_mode_1(x, line_16_var)
         res = block_mode_26(y, line_6_var, z)
         if res == 0:
-            print(x,y)
+            print(x, y)
 ```
 
 gives us:
@@ -216,25 +217,25 @@ Because of the way we multiply by 26 and then add an offset, we can roll back th
 z = 0
 
 # add 5, 9, then 3 during a few 1-block loops
-z *= 26 # 0
-z += 5 # 5
+z *= 26  # 0
+z += 5  # 5
 # ---
-z *= 26 # 130
-z += 9 # 139
+z *= 26  # 130
+z += 9  # 139
 # ---
-z *= 26 # 3614
-z += 3 # 3617
+z *= 26  # 3614
+z += 3  # 3617
 
 
 # now, unroll:
-x = z % 26 # 3, the last number we added
-z //= 26 # 139
+x = z % 26  # 3, the last number we added
+z //= 26  # 139
 # ---
-x = z % 26 # 9, the second number we added
-z //= 26 # 5
+x = z % 26  # 9, the second number we added
+z //= 26  # 5
 # ---
-x = z % 26 # 5, the first number we added
-z //= 26 # 0, tada!
+x = z % 26  # 5, the first number we added
+z //= 26  # 0, tada!
 ```
 
 So, using only basic math, we've got a system to that can add and remove values in a last-in-first-out pattern. Sounds a lot like a [stack](<https://en.wikipedia.org/wiki/Stack_(abstract_data_type)>)!
@@ -251,6 +252,7 @@ As always, first we need to process our input. Looking at the simplified functio
 from dataclasses import dataclass
 from typing import Iterable, List
 
+
 # https://stackoverflow.com/a/312464/1825390
 def blocks(l: List[str]) -> Iterable[List[str]]:
     """
@@ -260,11 +262,13 @@ def blocks(l: List[str]) -> Iterable[List[str]]:
     for i in range(0, len(l), n):
         yield l[i : i + n]
 
+
 def get_int_from_line(line: str) -> int:
     """
     Get the integer we need from a given line
     """
     return int(line.split(" ")[-1])
+
 
 PUSH_OP = 1
 
@@ -283,7 +287,7 @@ stack: List[Frame] = []
 result: List[str] = [""] * 14
 
 for idx, block in enumerate(blocks(self.input)):
-    op = get_int_from_line(block[4]) # either 1 or 26
+    op = get_int_from_line(block[4])  # either 1 or 26
     var = get_int_from_line(block[15 if op == PUSH_OP else 5])
 
     curr = Frame(idx, op, var)

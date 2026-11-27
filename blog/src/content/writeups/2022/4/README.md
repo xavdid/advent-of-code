@@ -56,6 +56,7 @@ from typing import Set
 # helps with IDE hints, but isn't required for the solution
 ISet = Set[int]
 
+
 def is_either_subset(a: ISet, b: ISet) -> bool:
     return a <= b or b <= a
 ```
@@ -71,24 +72,24 @@ It lets us "spread" a variable to function arguments easily:
 def add(a, b):
     return a + b
 
+
 numbers = (1, 2)
 
 # 1 tuple can't become 2 arguments
-add(numbers) # TypeError: add() missing 1 required positional argument: 'b'
+add(numbers)  # TypeError: add() missing 1 required positional argument: 'b'
 
 # unless you "spread" it!
-add(*numbers) # 3
+add(*numbers)  # 3
 
 # make sure the element length lines up though...
-add(*(1,2,3)) # TypeError: add() takes 2 positional arguments but 3 were given
+add(*(1, 2, 3))  # TypeError: add() takes 2 positional arguments but 3 were given
 ```
 
 Because we know our function takes exactly 2 arguments and our `map` result is exactly 2 elements long, we can safely use the spread operator to combine the two. All together, with sum:
 
 ```py
 return sum(
-    is_either_subset(*map(pair_to_range, line.split(",")))
-    for line in self.input
+    is_either_subset(*map(pair_to_range, line.split(","))) for line in self.input
 )
 ```
 
@@ -100,6 +101,7 @@ Ironically, part 2 is slightly simpler for us, given that we already have sets (
 
 ```py
 ...
+
 
 def do_ranges_overlap(a: ISet, b: ISet) -> bool:
     return bool(a & b)
@@ -115,7 +117,9 @@ Because Python functions are first-class objects (meaning they can be passed aro
 
 ```py
 from typing import Callable, Set
+
 ...
+
 
 class Solution(StrSplitSolution):
     ...

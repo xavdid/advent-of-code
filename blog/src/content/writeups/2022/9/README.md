@@ -19,6 +19,7 @@ from typing import Tuple
 
 GridPoint = Tuple[int, int]
 
+
 def get_offset(direction: str) -> GridPoint:
     if direction == "U":
         return 0, 1
@@ -38,6 +39,7 @@ Next, our `RopeEnd` class, representing a bit of the rope that moves. It takes a
 from dataclasses import dataclass
 
 ...
+
 
 @dataclass
 class RopeEnd:
@@ -69,7 +71,6 @@ class Solution(StrSplitSolution):
                 head.move(head_offset)
 
                 # TODO
-
 
         return len(locations)
 ```
@@ -122,9 +123,9 @@ It's not the most elegant, but it _does_ work. We'll clean it up later. Lastly, 
 def get_catchup_offset(head: RopeEnd, tail: RopeEnd) -> Tuple[int, int]:
     x, y = head.offset(tail)
     # either (2, 0) or (2, 1) in any order, with negatives
-    assert (
-        abs(x) == 2 or abs(y) == 2
-    ), f"should be at most 2 away in any one direction (got {x, y})"
+    assert abs(x) == 2 or abs(y) == 2, (
+        f"should be at most 2 away in any one direction (got {x, y})"
+    )
     if x == 0 or y == 0:
         return squish_offset(x), squish_offset(y)
 
@@ -192,6 +193,7 @@ from dataclasses import dataclass, field
 
 ...
 
+
 @dataclass
 class RopeEnd:
     x: int = 0
@@ -223,6 +225,7 @@ Our code here is mostly the same, but I moved the `too_far` function off the cla
 ```py
 def should_move(o: GridPoint) -> bool:
     return abs(o[0]) > 1 or abs(o[1]) > 1
+
 
 class Solution(StrSplitSolution):
     def simulate_rope(self, rope_size: int) -> int:

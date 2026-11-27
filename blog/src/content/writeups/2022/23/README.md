@@ -13,6 +13,7 @@ Today's task is a spin on the widely-studied [Conway's Game of Life](https://en.
 ```py
 GridPoint = tuple[int, int]
 
+
 class Grid:
     def __init__(self, raw_grid: str) -> None:
         self.grid: set[GridPoint] = set()
@@ -27,6 +28,7 @@ Before we get into the meat of the solution, we need to be able to correctly fin
 
 ```py
 from operator import itemgetter
+
 
 class Grid:
     ...
@@ -47,6 +49,7 @@ Because our rectangle is the smallest that contains every elf, we can easily cou
 
 ```py
 ...
+
 
 class Grid:
     ...
@@ -70,6 +73,7 @@ from collections import defaultdict
 
 ...
 
+
 class Grid:
     ...
 
@@ -89,8 +93,10 @@ That's pretty straightforward:
 ```py
 ...
 
+
 def calculate_offset(tile: GridPoint, offset: GridPoint) -> GridPoint:
     return tuple(map(sum, zip(tile, offset)))
+
 
 OFFSETS: dict[str, list[tuple[int, int]]] = {
     "N": [(-1, -1), (-1, 0), (-1, 1)],
@@ -98,6 +104,7 @@ OFFSETS: dict[str, list[tuple[int, int]]] = {
     "S": [(1, 1), (1, 0), (1, -1)],
     "W": [(1, -1), (0, -1), (-1, -1)],
 }
+
 
 class Grid:
     directions = ["N", "S", "W", "E"]
@@ -132,6 +139,7 @@ The second half involves untangling our `potential_moves`. We skip any destinati
 ```py
 ...
 
+
 class Grid:
     ...
 
@@ -151,6 +159,7 @@ The last piece is we have to "rotate" our directions order by moving the first o
 ```py
 ...
 
+
 class Grid:
     ...
 
@@ -164,6 +173,7 @@ Back at the root, we need to call the grid code and return the score after 10 ro
 
 ```py
 ...
+
 
 class Solution(TextSolution):
     def part_1(self) -> int:
@@ -182,6 +192,7 @@ Lucky for us, we already know if there are any moves! If `potential_moves` is em
 ```py
 ...
 
+
 class Grid:
     ...
 
@@ -195,6 +206,7 @@ We'll want to adjust our main code as well:
 
 ```py
 ...
+
 
 class Solution(TextSolution):
     def solve(self) -> tuple[int, int]:

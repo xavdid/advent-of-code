@@ -76,7 +76,7 @@ The other interesting thing is how we don't have any square brackets here, meani
 
 ```py
 nums = [1, 2, 3]
-higher_nums = [i + 1 for i in nums] # [2, 3, 4]
+higher_nums = [i + 1 for i in nums]  # [2, 3, 4]
 ```
 
 If you don't include the square brackets, you get a syntax error. So why does our smaller solution work without any brackets?
@@ -84,14 +84,8 @@ If you don't include the square brackets, you get a syntax error. So why does ou
 ```py
 sorted(
     # --- what is this?
-    sum(
-        map(
-            int,
-            elf.split("\n")
-        )
-    )
-    for elf
-    in raw_elves
+    sum(map(int, elf.split("\n")))
+    for elf in raw_elves
     # ---
 )
 ```
@@ -100,19 +94,19 @@ To answer that question, let's look at what type(s) we can return from a compreh
 
 ```py
 # a list, the most common result
-[sum(map(int, elf.split("\n"))) for elf in ['1\n2', '2\n1']]
+[sum(map(int, elf.split("\n"))) for elf in ["1\n2", "2\n1"]]
 # [3, 3]
 
 # a set, which removes duplicates
-{sum(map(int, elf.split("\n"))) for elf in ['1\n2', '2\n1']}
+{sum(map(int, elf.split("\n"))) for elf in ["1\n2", "2\n1"]}
 # {3}
 
 # a tuple, called explicitly
-tuple(sum(map(int, elf.split("\n"))) for elf in ['1\n2', '2\n1'])
+tuple(sum(map(int, elf.split("\n"))) for elf in ["1\n2", "2\n1"])
 # (3, 3)
 
 # something else entirely
-(sum(map(int, elf.split("\n"))) for elf in ['1\n2', '2\n1'])
+(sum(map(int, elf.split("\n"))) for elf in ["1\n2", "2\n1"])
 # <generator object <genexpr> at 0x104c92b90>
 ```
 

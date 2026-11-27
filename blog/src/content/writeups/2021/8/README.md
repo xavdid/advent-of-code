@@ -46,6 +46,7 @@ def validate(i: List[str]):
     assert len(i) == 1
     return i[0]
 
+
 result[1] = validate([x for x in digits if len(x) == 2])
 ```
 
@@ -96,9 +97,7 @@ for line in self.input:
     result[6] = validate(
         [x for x in digits if len(x) == 6 and not set(result[1]) < set(x)]
     )
-    result[3] = validate(
-        [x for x in digits if len(x) == 5 and set(result[1]) < set(x)]
-    )
+    result[3] = validate([x for x in digits if len(x) == 5 and set(result[1]) < set(x)])
 ```
 
 Now we can clear out used numbers:
@@ -117,9 +116,7 @@ There are two groups left, each with two items. We can identify `9` within its g
 for line in self.input:
     ...
 
-    result[9] = validate(
-        [x for x in digits if len(x) == 6 and set(result[4]) < set(x)]
-    )
+    result[9] = validate([x for x in digits if len(x) == 6 and set(result[4]) < set(x)])
     result[0] = validate([x for x in digits if len(x) == 6 and x != result[9]])
 ```
 

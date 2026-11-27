@@ -16,6 +16,7 @@ from itertools import cycle
 
 from ...utils.graphs import parse_grid
 
+
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
         grid = parse_grid(self.input)
@@ -31,6 +32,7 @@ Next, we find our starting location from the grid and start our set of places we
 ```py
 ...
 
+
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
         ...
@@ -43,6 +45,7 @@ Now, the loop! We step once in our given direction (using `add_points`, also fro
 
 ```py
 ...
+
 
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
@@ -71,6 +74,7 @@ Part 1 only cares about the unique locations we visited. We can track directions
 ```py rem={8,19,23,29} ins={3,9,20,24,30}
 ...
 
+
 def track_guard(grid: Grid) -> int:
     OFFSETS = cycle([(-1, 0), (0, 1), (1, 0), (0, -1)])
     offset = next(OFFSETS)
@@ -94,10 +98,11 @@ def track_guard(grid: Grid) -> int:
     return len(visited)
     return len({l for l, _ in visited})
 
+
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
         grid = parse_grid(self.input)
-        ... # the part 1 logic was moved above
+        ...  # the part 1 logic was moved above
         return track_guard(grid)
 ```
 
@@ -145,6 +150,7 @@ That's loop detection working, but we're not actually throwing our guard for any
 ```py
 ...
 
+
 class Solution(StrSplitSolution):
     ...
 
@@ -153,14 +159,14 @@ class Solution(StrSplitSolution):
 
         possible_obstacle_locations = 0
         for loc in grid:
-            if grid[loc] != '.':
+            if grid[loc] != ".":
                 continue
 
-            grid[loc] = "#" # try the grid with an obstacle here
+            grid[loc] = "#"  # try the grid with an obstacle here
             exited, _ = track_guard(grid)
             if not exited:
                 possible_obstacle_locations += 1
-            grid[loc] = "." # and reset it afterwards!
+            grid[loc] = "."  # and reset it afterwards!
 
         return possible_obstacle_locations
 ```

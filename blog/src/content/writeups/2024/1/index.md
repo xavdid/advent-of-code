@@ -95,7 +95,7 @@ Next, we need to know how many times each number from the left column appears in
 ```py
 from collections import Counter
 
-c = Counter(r) # r is the right list
+c = Counter(r)  # r is the right list
 # => Counter({3: 3, 4: 1, 5: 1, 9: 1})
 ```
 

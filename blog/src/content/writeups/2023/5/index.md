@@ -13,6 +13,7 @@ Our input is in two sections, so we'll need to handle them individually. The see
 ```py
 Transformation = tuple[range, int]
 
+
 def parse_range(line: str) -> Transformation:
     dest_start, source_start, size = map(int, line.split())
 
@@ -31,6 +32,7 @@ In our main method, we can put the parsing together:
 
 ```py
 ...
+
 
 class Solution(TextSolution):
     def part_1(self) -> int:
@@ -57,6 +59,7 @@ That lets us send each seed through all the map layers:
 
 ```py ins={10-15}
 ...
+
 
 class Solution(TextSolution):
     def part_1(self) -> int:
@@ -92,6 +95,7 @@ First things first, we need some helper functions to know if two ranges overlap 
 ```py
 def do_ranges_overlap(a: range, b: range) -> bool:
     return a.start < b.stop and b.start < a.stop
+
 
 def shift_range(r: range, offset: int) -> range:
     return range(r.start + offset, r.stop + offset)
@@ -191,7 +195,9 @@ Finally, we can put it all together (highlighting differences from part 1):
 
 ```py ins={1,10-11,18,20-25}
 from itertools import batched, chain
+
 ...
+
 
 class Solution(TextSolution):
     ...

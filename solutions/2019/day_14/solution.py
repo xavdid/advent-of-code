@@ -70,7 +70,9 @@ class Solution(BaseSolution):
 
             self.debug("need", unresolved_resources, "have", stockpile)
 
-            _resource_name, num_resources_unresolved = next(iter(unresolved_resources.items()))
+            _resource_name, num_resources_unresolved = next(
+                iter(unresolved_resources.items())
+            )
             reaction = self.reactions[_resource_name]
 
             self.debug(

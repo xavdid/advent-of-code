@@ -33,7 +33,9 @@ class Solution(StrSplitSolution):
 
     def parse_points(self) -> set[GridPoint3D]:
         return {
-            cast("GridPoint3D", (tuple(map(int, line.split(","))) for line in self.input))
+            cast(
+                "GridPoint3D", (tuple(map(int, line.split(","))) for line in self.input)
+            )
         }
 
     @answer(3466)

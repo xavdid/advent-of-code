@@ -25,6 +25,7 @@ Point = Tuple[int, int]
 max_x = len(self.input[0]) - 1
 max_y = len(self.input) - 1
 
+
 def neighbors(loc: Point) -> List[Point]:
     res = []
     x, y = loc
@@ -39,6 +40,7 @@ def neighbors(loc: Point) -> List[Point]:
         res.append((x + i, y + j))
 
     return res
+
 
 grid: Dict[Point, int] = {}
 for y, line in enumerate(self.input):
@@ -88,14 +90,17 @@ add_one = lambda x: x + 1
 
 # equivalent to
 
+
 def add_one(x):
     return x + 1
+
 
 # ---
 
 give_inf = lambda: inf
 
 # equivalent to
+
 
 def give_inf():
     return inf
@@ -121,7 +126,7 @@ while True:
             continue
         distances[n] = min(distances[n], distances[current] + grid[n])
 
-    visited.add(current) # step 4
+    visited.add(current)  # step 4
 ```
 
 So that's step 3 - we're looking at the neighbors and calculating the minimum path. We use `grid[n]` because the value at that point in the input is the distance. We also covered step 4 in that last block (_mark the current node as visited_).
@@ -155,7 +160,7 @@ And then finally:
 
 ```py
 if current == target:
-    return int(distances[current]) # because distances are technically floats
+    return int(distances[current])  # because distances are technically floats
 ```
 
 Nicely done! That's some classic Computer Science we're getting to implement.
@@ -215,10 +220,10 @@ For this part, our algorithm itself doesn't change, just the way we generate the
 
 ```py
 def _solve(self, grid_mult: int) -> int:
-   grid, max_x, max_y = self.parse_grid(grid_mult)
+    grid, max_x, max_y = self.parse_grid(grid_mult)
 
-   # everything else is the same once we remove the old grid_parsing
-   ...
+    # everything else is the same once we remove the old grid_parsing
+    ...
 ```
 
 That `parse_grid` is similar to before, but with some additions. Here's what we had before:
@@ -235,6 +240,7 @@ This part isn't too bad, but there's a lot of chances for math mistakes. I decid
 
 ```py
 from itertools import product
+
 product(range(3), range(3))
 # [
 #     (0, 0),

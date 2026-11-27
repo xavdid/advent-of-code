@@ -40,18 +40,18 @@ In an unusual move, part 2 needs only a couple of lines changed from part 1 to w
 ```py
 depth = 0
 horiz = 0
-aim = 0 # added
+aim = 0  # added
 
 for ins in self.input:
     direction, value_str = ins.split(" ")
     value = int(value_str)
     if direction == "forward":
         horiz += value
-        depth += aim * value # added
+        depth += aim * value  # added
     elif direction == "up":
-        aim -= value # changed
+        aim -= value  # changed
     elif direction == "down":
-        aim += value # changed
+        aim += value  # changed
     else:
         raise ValueError(f'Unrecognized direction: "{direction}"')
 

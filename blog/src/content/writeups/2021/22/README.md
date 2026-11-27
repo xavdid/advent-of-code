@@ -12,9 +12,11 @@ Another suspiciously simple part 1. Honestly, the hardest thing to write concise
 
 ```py
 from typing import List, Tuple
+
 Instruction = Tuple[bool, Tuple[range, range, range]]
 
 signed_int = r"(-?\d+)"
+
 
 def parse_input(self) -> List[Instruction]:
     results = []
@@ -22,7 +24,7 @@ def parse_input(self) -> List[Instruction]:
         action, raw_bounds = line.split(" ")
         bounds = [
             map(int, x)
-            for x in re.findall(fr"[xyz]={signed_int}..{signed_int}", raw_bounds)
+            for x in re.findall(rf"[xyz]={signed_int}..{signed_int}", raw_bounds)
         ]
         results.append((action == "on", tuple(range(l, h + 1) for l, h in bounds)))
     return results
@@ -102,8 +104,10 @@ from dataclasses import dataclass
 from functools import reduce
 from operator import mul
 
+
 def product(values: List[int]) -> int:
     return reduce(mul, values, 1)
+
 
 @dataclass(frozen=True)
 class Box:
@@ -214,6 +218,7 @@ def all_overlaps(root: Box, rest: List[Box]) -> Set[Box]:
             result.add(overlap)
 
     return result
+
 
 def total_volume(boxes: List[Box]) -> int:
     if not boxes:

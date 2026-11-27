@@ -15,6 +15,7 @@ First, our input:
 ```py
 GridPoint3D = tuple[int, int, int]
 
+
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
         points: set[GridPoint3D] = {
@@ -29,6 +30,8 @@ from itertools import product
 from typing import Iterable
 
 ...
+
+
 def neighbors_3d(p: GridPoint3D) -> Iterable[GridPoint3D]:
     for idx, offset in product(range(3), (-1, 1)):
         copied = list(p)
@@ -61,12 +64,17 @@ So, let's make a structure to track status of each point:
 from enum import Enum, auto
 
 ...
+
+
 class PointState(Enum):
     UNREACHABLE = auto()
     ROCK = auto()
     REACHABLE = auto()
 
+
 ...
+
+
 class Solution(StrSplitSolution):
     def part_2(self) -> int:
         # input parsing from part 1
@@ -84,6 +92,7 @@ Now that we have our rock structure expressed in the grid, we can run the fill a
 ```py
 ...
 
+
 class Solution(StrSplitSolution):
     def part_2(self) -> int:
         ...
@@ -98,6 +107,7 @@ Now we're ready to begin! We'll start in the corner (`(0,0,0)`) and add neighbor
 
 ```py
 ...
+
 
 class Solution(StrSplitSolution):
     def part_2(self) -> int:
@@ -124,6 +134,7 @@ And finally, we re-run our part 1 with a slightly different condition. I couldn'
 
 ```py
 ...
+
 
 class Solution(StrSplitSolution):
     def part_2(self) -> int:

@@ -1,7 +1,6 @@
 # prompt: https://adventofcode.com/2022/day/10
 
 
-
 from ...base import StrSplitSolution, answer
 
 REPORTING_CYCLES = {20, 60, 100, 140, 180, 220}

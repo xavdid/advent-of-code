@@ -18,6 +18,7 @@ Code wise, we'll start by parsing our grid. We reach once again for my `parse_gr
 ```py
 from ...utils.graphs import parse_grid
 
+
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
         grid = parse_grid(self.input, ignore_chars="#")
@@ -30,6 +31,7 @@ Next, we'll do our actual walking. We'll start simple, by tracking our steps in 
 
 ```py
 from ...utils.graphs import GridPoint, neighbors, parse_grid
+
 
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
@@ -51,7 +53,7 @@ class Solution(StrSplitSolution):
                 cur = moves[0]
             else:
                 # TODO: intersection!
-                print(f'found intersection at {cur}, bailing!')
+                print(f"found intersection at {cur}, bailing!")
                 break
 ```
 
@@ -59,6 +61,7 @@ Running this code on the sample gets us to `(5, 3)` successfully. Now for the ac
 
 ```py ins={7,9,10,19} rem={18}
 ...
+
 
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
@@ -69,7 +72,7 @@ class Solution(StrSplitSolution):
         while paths:
             cur, seen = paths.pop()
 
-            while True: # same code, but indented one more level
+            while True:  # same code, but indented one more level
                 ...
 
                 if len(moves) == 1:
@@ -92,6 +95,7 @@ OFFSETS = {
     "^": (0, -1),
 }
 
+
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
         ...
@@ -108,7 +112,7 @@ class Solution(StrSplitSolution):
                     else:
                         moves = []
                 else:
-                    moves = [ # same, but indented
+                    moves = [  # same, but indented
                         n
                         for n in neighbors(cur, num_directions=4)
                         if n in grid and n not in seen
@@ -119,6 +123,7 @@ The empty `moves` mean no further paths are added and this line of exploration n
 
 ```py ins={7,13-15,19}
 ...
+
 
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
@@ -160,7 +165,7 @@ Ultimately, we want to build a graph where each intersection knows the distance 
     (13, 5): {(5, 3): 22, (13, 13): 12, (19, 13): 38},
     (13, 13): {(3, 11): 24, (11, 21): 18, (13, 5): 12, (19, 13): 10},
     (19, 13): {(13, 5): 38, (13, 13): 10, (19, 19): 10},
-    (19, 19): {(11, 21): 10, (19, 13): 10, (22, 21): 5}
+    (19, 19): {(11, 21): 10, (19, 13): 10, (22, 21): 5},
 }
 ```
 
@@ -173,11 +178,12 @@ from collections import defaultdict
 
 ...
 
+
 class Solution(StrSplitSolution):
     ...
 
     def part_2(self) -> int:
-        ... # parse graph, find start
+        ...  # parse graph, find start
 
         paths: list[tuple[GridPoint, set[GridPoint]]] = [(start, {start})]
         paths: list[tuple[GridPoint, GridPoint]] = [(start, start)]
@@ -199,6 +205,7 @@ Next, we'll change how we calculate next steps. We don't care about the slides a
 
 ```py ins={15,26-27,30,34-37,39} rem={14,31-33}
 ...
+
 
 class Solution(StrSplitSolution):
     ...
@@ -249,6 +256,7 @@ Next, we need to traverse the graph and find all the routes. This looks like a s
 
 ```py ins={14,17-28}
 ...
+
 
 class Solution(StrSplitSolution):
     ...

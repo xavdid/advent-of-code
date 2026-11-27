@@ -18,15 +18,15 @@ Our first task is to figure out how to represent the boards and rows. When repre
 
 ```py
 grid = [
-  #  column
-  #  0  1  2
-    [1, 2, 3], # row 0
-    [4, 5, 6], # row 1
-    [7, 8, 9], # row 2
+    #  column
+    #  0  1  2
+    [1, 2, 3],  # row 0
+    [4, 5, 6],  # row 1
+    [7, 8, 9],  # row 2
 ]
-grid[0][1] # => 2
-grid[1][2] # => 6
-grid[2][0] # => 7
+grid[0][1]  # => 2
+grid[1][2]  # => 6
+grid[2][0]  # => 7
 ```
 
 Once we've loaded the inputs into grids, we need to be able to check off pulled numbers. Each time a number is pulled, we'd need to loop through each row (and column; we can rotate rows using `zip` like we have [before](/writeups/2021/day/3/)) to see if any of them are a subset of the already-pulled numbers. If so, that board's a winner! If this approach sounds like a lot of repeated loops, it's because it is. We can certainly code it up, but let's consider an alternative way to store our input.
@@ -79,14 +79,14 @@ and pull out that pulled number in each group. If the group is empty, bingo! Do 
 pulls, boards = self.parse_boards()
 
 for pull in pulls:
-   for board in boards:
-       for group in board:
-           group.discard(pull)
-           if not group:
-               # sum up all groups on this board; only do the first half
-               # of the board since the remaining numbers are duplicated
-               total = sum([sum(x) for x in board[:5]])
-               return total * pull
+    for board in boards:
+        for group in board:
+            group.discard(pull)
+            if not group:
+                # sum up all groups on this board; only do the first half
+                # of the board since the remaining numbers are duplicated
+                total = sum([sum(x) for x in board[:5]])
+                return total * pull
 
 # don't really need this since our puzzle is guaranteed to find the answer, but
 # it's a good practice in case it's possible to fail to find

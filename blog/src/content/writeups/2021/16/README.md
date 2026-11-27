@@ -13,9 +13,9 @@ Hoo boy- lots of reading here. The good news is that it's ultimately much simple
 First things first: we need a function to turn a hex string (like `D2FE28`) into their component (padded) bits. Neither part of that ask (`hex -> int` or `int -> bin`) is particularly onerous:
 
 ```py
-int('3', 16)
+int("3", 16)
 # => 3
-int('d', 16)
+int("d", 16)
 # => 13
 
 # ---
@@ -32,7 +32,7 @@ Python has a whole [mini-language for formatting strings](https://docs.python.or
 
 ```py
 x = 3
-f'{int(x, 16):0>4b}'
+f"{int(x, 16):0>4b}"
 # => '0011'
 ```
 
@@ -79,9 +79,9 @@ class Packet:
     ...
 
     def pop_bits(self, num_bits: int) -> str:
-        result = self.raw_packet[:num_bits] # grab the bits
-        self.raw_packet = self.raw_packet[num_bits:] # advance the raw_packet
-        self.length += num_bits # increment the running count
+        result = self.raw_packet[:num_bits]  # grab the bits
+        self.raw_packet = self.raw_packet[num_bits:]  # advance the raw_packet
+        self.length += num_bits  # increment the running count
         return result
 ```
 
@@ -122,7 +122,7 @@ The only tricky thing here is the spread operator on `*segment`. This is a conci
 
 ```py
 # not part of actual solution!
-p = Packet(hex_to_bits('D2FE28'))
+p = Packet(hex_to_bits("D2FE28"))
 print(p.value)
 # => 2021
 ```
@@ -166,8 +166,10 @@ And that should do it! All the examples should parse correctly. The last thing i
 ```py
 class Packet:
     ...
+
     def summed_versions(self):
         return self.version + sum([p.summed_versions() for p in self.sub_packets])
+
 
 return Packet(hex_to_bits(self.input)).summed_versions()
 ```
@@ -187,7 +189,7 @@ class Packet:
 
         if self.is_literal:
             ...
-            self.value = bin_to_int("".join(value_bits)) # not new
+            self.value = bin_to_int("".join(value_bits))  # not new
         else:
             # moved all this under an else block
             if self.pop_bits(1) == "0":
@@ -195,7 +197,7 @@ class Packet:
             else:
                 ...
 
-            self.value = self.calculate_operator_value() # need to define this
+            self.value = self.calculate_operator_value()  # need to define this
 
     def calculate_operator_value(self) -> int:
         # TODO
@@ -209,6 +211,7 @@ This is the part of building an interpreter (because that's what we're doing!) w
 ```py
 from functools import reduce
 from operator import mul
+
 
 class Packet:
     ...
@@ -251,6 +254,7 @@ What if we declared all those functions separately and then called whichever one
 from functools import reduce
 from operator import eq, gt, lt, mul
 from typing import Callable, Dict, Iterable, List, Tuple
+
 
 def product(seq: Iterable[int]) -> int:
     return reduce(mul, seq, 1)

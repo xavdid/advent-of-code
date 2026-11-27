@@ -17,6 +17,7 @@ Because we have to parse out the two separate blocks, we'll treat the input as a
 def parse_int_list(l: list[str]) -> list[int]:
     return [int(i) for i in l]
 
+
 class Solution(TextSolution):
     def part_1(self) -> int:
         raw_rules, raw_updates = self.input.split("\n\n")
@@ -49,14 +50,17 @@ That lets us filter for updates that pass every rule and pull out their middle e
 ```py
 ...
 
+
 class Solution(TextSolution):
     def part_1(self) -> int:
         ...
 
         return sum(
-            update[len(update) // 2] # get middle element
+            update[len(update) // 2]  # get middle element
             for update in updates
-            if all(adheres_to_rule(r, update) for r in rules) # for updates that pass all rules
+            if all(
+                adheres_to_rule(r, update) for r in rules
+            )  # for updates that pass all rules
         )
 ```
 
@@ -145,7 +149,9 @@ So now we have an `update` and know that it's not sorted correctly. `graphlib.To
 
 ```py
 from graphlib import TopologicalSorter
+
 ...
+
 
 class Solution(TextSolution):
     def solve(self) -> tuple[int, int]:

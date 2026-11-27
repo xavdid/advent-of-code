@@ -97,6 +97,7 @@ Now for our code. We'll want to be able to quickly look up a given number, so we
 ```py
 from dataclasses import dataclass
 
+
 @dataclass
 class Node:
     val: int

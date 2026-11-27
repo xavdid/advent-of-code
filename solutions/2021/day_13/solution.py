@@ -69,7 +69,8 @@ class Solution(StrSplitSolution):
     def solve(self) -> tuple[int, str]:
         break_index = self.input.index("")
         dots: Grid = {
-            cast("Point", tuple(map(int, s.split(",")))) for s in self.input[:break_index]
+            cast("Point", tuple(map(int, s.split(","))))
+            for s in self.input[:break_index]
         }
         folds = parse_folds(self.input[break_index + 1 :])
 

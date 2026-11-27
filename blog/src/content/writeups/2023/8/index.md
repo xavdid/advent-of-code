@@ -15,6 +15,7 @@ We split our input into 2 blocks (above and below the `\n\n` break). For the top
 ```py
 import re
 
+
 class Solution(TextSolution):
     def part_1(self) -> int:
         raw_directions, raw_nodes = self.input.split("\n\n")
@@ -33,6 +34,7 @@ On each step, we exit if we're on `ZZZ`. Otherwise, we take a step according to 
 
 ```py
 ...
+
 
 class Solution(TextSolution):
     def part_1(self) -> int:
@@ -54,6 +56,7 @@ Ok, so we _might_ be able to just run a modified version of our part 1 code, but
 ```py ins={7, 9, 11, 14}
 ...
 
+
 class Solution(TextSolution):
     ...
 
@@ -74,6 +77,7 @@ I did some manual investigation of my input data, which is a great way to start 
 
 ```py ins="_from_start_to_z" ins=", start: str" ins={5-6,9,12-13}
 ...
+
 
 class Solution(TextSolution):
     def _from_start_to_z(self, current: str) -> int:
@@ -144,6 +148,7 @@ We're most of the way there already, but we can now clean our code up:
 
 ```py ins=" _solve" ins={14,16-20}
 ...
+
 
 class Solution(TextSolution):
     ...

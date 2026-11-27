@@ -32,8 +32,9 @@ For the actual computation, we map that function over our input and use the `ite
 ```py
 ...
 
+
 class Solution(StrSplitSolution):
-    separator = " " # split on spaces instead of newlines
+    separator = " "  # split on spaces instead of newlines
 
     def part_1(self) -> int:
         stones = self.input
@@ -75,6 +76,7 @@ With those two facts in mind, we could store our stones in a `dict` where the ke
 from collections import defaultdict
 
 ...
+
 
 class Solution(StrSplitSolution):
     ...

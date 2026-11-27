@@ -15,6 +15,7 @@ Our `from_snafu` function is really just following the instructions closely, plu
 ```py
 MULTIPLIERS = {"2": 2, "1": 1, "0": 0, "-": -1, "=": -2}
 
+
 def from_snafu(s: str) -> int:
     return sum(5**idx * MULTIPLIERS[c] for idx, c in enumerate(reversed(s)))
 ```

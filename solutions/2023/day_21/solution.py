@@ -43,9 +43,9 @@ class Solution(StrSplitSolution):
                 queue.append((distance + 1, n))
 
         distance_to_edge = grid_size // 2
-        assert (
-            distance_to_edge == 65
-        ), f"unexpected distance to edge, got {distance_to_edge}"
+        assert distance_to_edge == 65, (
+            f"unexpected distance to edge, got {distance_to_edge}"
+        )
 
         part_1 = num_points_where(lambda v: v < distance_to_edge and v % 2 == 0)
 
