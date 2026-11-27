@@ -94,9 +94,9 @@ class Solution(StrSplitSolution):
         for numbers in (
             tuple(map(int, findall(r"[\d-]+", line))) for line in self.input
         ):
-            sensors.append(
+            sensors.append(  # noqa: PERF401
                 Sensor(numbers[0], numbers[1], cast("GridPoint", numbers[2:]))
-            )  # noqa: PERF401
+            )
 
         return sensors
 

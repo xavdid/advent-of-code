@@ -8,12 +8,14 @@ If something in here is giving you trouble, please file an issue:
 https://github.com/xavdid/advent-of-code-python-template/issues
 """
 
+from collections.abc import Callable
 from enum import Enum, auto
 from functools import wraps
 from pathlib import Path
 from pprint import pprint
 from typing import (
     TYPE_CHECKING,
+    Protocol,
     TypeVar,
     TypeVarTuple,
     cast,
@@ -262,24 +264,19 @@ R = TypeVar("R")  # return type generic
 Ts = TypeVarTuple("Ts")  # tuple items generic
 
 
-@overload
-def answer[*Ts](  # type: ignore
-    expected: tuple[*Ts],
-) -> Callable[
-    [Callable[[SolutionClassType], tuple[*Ts]]],
-    Callable[[SolutionClassType], tuple[*Ts]],
-]: ...
+class AnswerDecorator[R](Protocol):
+    def __call__[S: BaseSolution](
+        self, func: Callable[[S], R], /
+    ) -> Callable[[S], R]: ...
 
 
 @overload
-def answer[R](
-    expected: R,
-) -> Callable[[Callable[[SolutionClassType], R]], Callable[[SolutionClassType], R]]: ...
+def answer[*Ts](expected: tuple[*Ts]) -> AnswerDecorator[tuple[*Ts]]: ...
+@overload
+def answer[R](expected: R) -> AnswerDecorator[R]: ...
 
 
-def answer[R](
-    expected: R,
-) -> Callable[[Callable[[SolutionClassType], R]], Callable[[SolutionClassType], R]]:
+def answer[R](expected: R) -> AnswerDecorator[R]:
     """
     Decorator to assert the result of the function is a certain thing.
     This is specifically designed to be used on instance methods of BaseSolution.
@@ -296,10 +293,10 @@ def answer[R](
     ```
     """
 
-    def deco(func: Callable[[SolutionClassType], R]):
+    def deco[S: BaseSolution](func: Callable[[S], R]) -> Callable[[S], R]:
         @wraps(func)
         # uses `self` because that's what's passed to the original solution function
-        def wrapper(self: SolutionClassType):
+        def wrapper(self: S) -> R:
             result = func(self)
             # only assert the answer for non-test data
             if not self.use_test_data and result is not None and result != expected:

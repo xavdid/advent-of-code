@@ -41,8 +41,6 @@ class FlipFlopModule(BaseModule):
 
 
 class ConjunctionModule(BaseModule):
-    _sources: ClassVar[dict[str, bool]] = {}
-
     def send(self, source: str, is_high_pulse: bool) -> list[Pulse]:
         self._sources[source] = is_high_pulse
 
@@ -53,7 +51,7 @@ class ConjunctionModule(BaseModule):
         return self.build_pulses(to_send)
 
     def register_sources(self, sources: list[str]):
-        if self._sources:
+        if hasattr(self, "_sources"):
             raise ValueError("already registered sources!")
         self._sources = dict.fromkeys(sources, False)
 

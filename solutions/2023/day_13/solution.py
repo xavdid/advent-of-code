@@ -23,7 +23,7 @@ def score_block(block: str, distance_to_match: int) -> int:
     if row := reflection_row(rows, distance_to_match):
         return 100 * row
 
-    if col := reflection_row(list(zip(*rows)), distance_to_match):
+    if col := reflection_row(list(zip(*rows)), distance_to_match):  # type: ignore
         return col
 
     raise ValueError("no reflection found!")
