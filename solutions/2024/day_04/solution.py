@@ -26,7 +26,7 @@ class Solution(StrSplitSolution):
                 offset = subtract_points(neighbor, center)
 
                 if (
-                    grid.get((maybe_a := add_points(neighbor, offset))) == "A"
+                    grid.get(maybe_a := add_points(neighbor, offset)) == "A"
                     and grid.get(add_points(maybe_a, offset)) == "S"
                 ):
                     total += 1

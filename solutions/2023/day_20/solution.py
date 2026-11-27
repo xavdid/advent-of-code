@@ -3,6 +3,7 @@
 from collections import Counter, deque
 from dataclasses import dataclass
 from math import lcm
+from typing import ClassVar
 
 from ...base import StrSplitSolution, answer
 
@@ -40,7 +41,7 @@ class FlipFlopModule(BaseModule):
 
 
 class ConjunctionModule(BaseModule):
-    _sources: dict[str, bool] = {}
+    _sources: ClassVar[dict[str, bool]] = {}
 
     def send(self, source: str, is_high_pulse: bool) -> list[Pulse]:
         self._sources[source] = is_high_pulse
@@ -54,11 +55,11 @@ class ConjunctionModule(BaseModule):
     def register_sources(self, sources: list[str]):
         if self._sources:
             raise ValueError("already registered sources!")
-        self._sources = {s: False for s in sources}
+        self._sources = dict.fromkeys(sources, False)
 
 
 class Computer:
-    modules: dict[str, BaseModule] = {}
+    modules: ClassVar[dict[str, BaseModule]] = {}
 
     def __init__(self, lines: list[str]) -> None:
         # first pass: identify conjunction modules and initialize an empty array of what points at them

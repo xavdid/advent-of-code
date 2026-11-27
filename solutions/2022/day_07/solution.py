@@ -1,7 +1,7 @@
 # prompt: https://adventofcode.com/2022/day/7
 
 
-from typing import Dict, List, Tuple
+from typing import ClassVar
 
 from ...base import StrSplitSolution, answer
 
@@ -10,13 +10,13 @@ class Solution(StrSplitSolution):
     _year = 2022
     _day = 7
 
-    directory_sizes: List[int] = []
+    directory_sizes: ClassVar[list[int]] = []
 
     def parse_filesystem(self):
         filesystem = {"/": {}}
         current_path = []
 
-        def get_dir() -> Dict:
+        def get_dir() -> dict:
             res = filesystem
             for segment in current_path:
                 res = res[segment]
@@ -46,7 +46,7 @@ class Solution(StrSplitSolution):
 
         return filesystem
 
-    def calculate_directory_sizes(self, directory: Dict) -> int:
+    def calculate_directory_sizes(self, directory: dict) -> int:
         total = 0
         for size_or_dir in directory.values():
             if isinstance(size_or_dir, int):
@@ -66,7 +66,7 @@ class Solution(StrSplitSolution):
         return SPACE_REQUIRED - unused_space
 
     @answer((1391690, 5469168))
-    def solve(self) -> Tuple[int, int]:
+    def solve(self) -> tuple[int, int]:
         filesystem = self.parse_filesystem()
         self.debug(filesystem)
 

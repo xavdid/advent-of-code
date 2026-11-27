@@ -1,10 +1,13 @@
 # prompt: https://adventofcode.com/2022/day/9
 
+import itertools
 from dataclasses import dataclass, field
-from typing import cast
+from typing import TYPE_CHECKING, cast
 
 from ...base import StrSplitSolution, answer
-from ...utils.graphs import GridPoint
+
+if TYPE_CHECKING:
+    from ...utils.graphs import GridPoint
 
 
 def get_offset(direction: str) -> GridPoint:
@@ -30,7 +33,7 @@ class RopeEnd:
     def loc(self):
         return self.x, self.y
 
-    def offset(self, other: "RopeEnd") -> GridPoint:
+    def offset(self, other: RopeEnd) -> GridPoint:
         return self.x - other.x, self.y - other.y
 
     def move(self, offset: GridPoint):
@@ -64,10 +67,10 @@ class Solution(StrSplitSolution):
 
             for _ in range(int(distance_str)):
                 rope[0].move(head_offset)
-                for a, b in zip(rope, rope[1:]):
+                for a, b in itertools.pairwise(rope):
                     tail_offset = a.offset(b)
                     if should_move(tail_offset):
-                        b.move(cast(GridPoint, tuple(map(squish_offset, tail_offset))))
+                        b.move(cast("GridPoint", tuple(map(squish_offset, tail_offset))))
 
         return len(rope[-1].locations)
 

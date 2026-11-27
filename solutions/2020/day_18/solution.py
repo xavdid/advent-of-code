@@ -2,7 +2,6 @@
 
 import ast
 from operator import __add__, __mul__
-from typing import Tuple
 
 from ...base import BaseSolution, InputTypes, answer
 
@@ -11,7 +10,7 @@ from ...base import BaseSolution, InputTypes, answer
 OPERATORS = {"+": __add__, "*": __mul__}
 
 
-def solve(equation: str) -> Tuple[int, int]:
+def solve(equation: str) -> tuple[int, int]:
     number = None
     operator = None
     pointer = 0

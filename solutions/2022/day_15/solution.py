@@ -3,10 +3,14 @@
 from dataclasses import InitVar, dataclass
 from operator import itemgetter
 from re import findall
-from typing import Iterable, cast
+from typing import TYPE_CHECKING, cast
 
 from ...base import StrSplitSolution, answer, slow
-from ...utils.graphs import GridPoint
+
+if TYPE_CHECKING:
+    from collections.abc import Iterable
+
+    from ...utils.graphs import GridPoint
 
 TUNING_MULTIPLIER = 4_000_000
 
@@ -90,7 +94,7 @@ class Solution(StrSplitSolution):
         for numbers in (
             tuple(map(int, findall(r"[\d-]+", line))) for line in self.input
         ):
-            sensors.append(Sensor(numbers[0], numbers[1], cast(GridPoint, numbers[2:])))  # noqa: PERF401
+            sensors.append(Sensor(numbers[0], numbers[1], cast("GridPoint", numbers[2:])))  # noqa: PERF401
 
         return sensors
 

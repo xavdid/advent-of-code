@@ -21,7 +21,7 @@ class Solution(StrSplitSolution):
     _year = 2022
     _day = 12
 
-    grid: list[list[str]] = []
+    grid: list[list[str]]
 
     def find_letters(self, letter: str):
         for row, line in enumerate(self.grid):
@@ -55,7 +55,6 @@ class Solution(StrSplitSolution):
             for n in neighbors(
                 current,
                 4,
-                ignore_negatives=True,
                 max_x_size=num_rows,
                 max_y_size=num_cols,
             ):

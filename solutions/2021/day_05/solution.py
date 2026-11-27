@@ -2,7 +2,6 @@
 
 from collections import Counter
 from dataclasses import dataclass
-from typing import List, Tuple
 
 from ...base import StrSplitSolution, answer
 
@@ -13,7 +12,7 @@ class Point:
     y: int
 
     @staticmethod
-    def from_input(input_: str) -> "Point":
+    def from_input(input_: str) -> Point:
         x, y = input_.split(",")
         return Point(int(x), int(y))
 
@@ -38,7 +37,7 @@ class Segment:
         return abs(self.start.x - self.stop.x) == abs(self.start.y - self.stop.y)
 
     @property
-    def points(self) -> List[Point]:
+    def points(self) -> list[Point]:
         x_min = min(self.start.x, self.stop.x)
         x_max = max(self.start.x, self.stop.x)
         x_vals = range(x_min, x_max + 1)
@@ -70,7 +69,7 @@ class Solution(StrSplitSolution):
     _day = 5
 
     @answer((5145, 16518))
-    def solve(self) -> Tuple[int, int]:
+    def solve(self) -> tuple[int, int]:
         part_1 = Counter()
         part_2 = Counter()
 

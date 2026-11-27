@@ -1,6 +1,5 @@
 # prompt: https://adventofcode.com/2021/day/4
 
-from typing import List, Set, Tuple
 
 from ...base import StrSplitSolution, answer
 
@@ -9,9 +8,9 @@ class Solution(StrSplitSolution):
     _year = 2021
     _day = 4
 
-    def parse_boards(self) -> Tuple[List[int], List[List[Set[int]]]]:
+    def parse_boards(self) -> tuple[list[int], list[list[set[int]]]]:
         pulls = list(map(int, self.input[0].split(",")))
-        raw_boards: List[List[Tuple[int, ...]]] = [[]]
+        raw_boards: list[list[tuple[int, ...]]] = [[]]
         for line in self.input[2:]:
             if line == "":
                 raw_boards[-1] += [*zip(*raw_boards[-1])]
@@ -25,7 +24,7 @@ class Solution(StrSplitSolution):
         raw_boards[-1] += [*zip(*raw_boards[-1])]
 
         # make everything a set
-        boards: List[List[Set[int]]] = [[set(x) for x in board] for board in raw_boards]
+        boards: list[list[set[int]]] = [[set(x) for x in board] for board in raw_boards]
         return pulls, boards
 
     @answer(25410)

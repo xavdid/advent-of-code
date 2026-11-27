@@ -1,6 +1,5 @@
 # prompt: https://adventofcode.com/2020/day/12
 
-from typing import List
 
 from ...base import BaseSolution, InputTypes
 
@@ -25,7 +24,7 @@ class Ship:
     def distance(self) -> int:
         return abs(self.x) + abs(self.y)
 
-    def execute(self, instructions: List[str]):
+    def execute(self, instructions: list[str]):
         for instruction in instructions:
             move_type = instruction[0]
             value = int(instruction[1:])

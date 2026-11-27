@@ -1,7 +1,6 @@
 from collections import defaultdict
 from dataclasses import dataclass
 from enum import Enum, IntEnum, auto
-from typing import List, Optional, Tuple, Union
 
 from ..base import BaseSolution, InputTypes
 
@@ -33,7 +32,7 @@ class Instruction:
 
 class IntcodeComputer:
     def __init__(
-        self, program, inputs: List[int] = None, debug=False, default_input=None
+        self, program, inputs: list[int] | None = None, debug=False, default_input=None
     ):
         self.program = defaultdict(int)
         # used to be a list, now it's default dict so I can read from anywhere
@@ -90,7 +89,7 @@ class IntcodeComputer:
         self.idle = False
         return next(self.inputs)
 
-    def add_input(self, val: Union[int, List[int], Tuple[int, ...], str]):
+    def add_input(self, val: int | list[int] | tuple[int, ...] | str):
         self.idle = False
         if isinstance(val, (list, tuple)):
             for i in val:
@@ -115,7 +114,7 @@ class IntcodeComputer:
             return 1
         raise ValueError("invalid opcode:", opcode)
 
-    def parse_opcode(self, opcode: int) -> Tuple[int, int, int, int]:
+    def parse_opcode(self, opcode: int) -> tuple[int, int, int, int]:
         """
         Parse the 5-digit code
         Returns (opcode, mode, mode, mode)
@@ -148,8 +147,8 @@ class IntcodeComputer:
         return instruction.parameter
 
     def execute_opcode(
-        self, opcode: int, params: List[Instruction], flush=None
-    ) -> Optional[bool]:
+        self, opcode: int, params: list[Instruction], flush=None
+    ) -> bool | None:
         """
         returns a boolean communicating whether the pointer should be incremented
         (not all instructions increment the pointer)

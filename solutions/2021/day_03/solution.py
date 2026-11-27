@@ -1,11 +1,11 @@
 # prompt: https://adventofcode.com/2021/day/3
 
 from collections import Counter
-from typing import Literal, Union
+from typing import Literal
 
 from ...base import StrSplitSolution, answer
 
-one_or_zero = Union[Literal["0"], Literal["1"]]
+one_or_zero = Literal["0", "1"]
 
 
 class Solution(StrSplitSolution):

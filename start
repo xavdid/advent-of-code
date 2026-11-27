@@ -40,22 +40,28 @@ if __name__ == "__main__":
     day_dir.mkdir(parents=True, exist_ok=True)
     Path(day_dir, "input.txt").touch()
     Path(day_dir, "input.test.txt").touch()
-    Path(day_dir, "README.md").write_text(
-        "\n".join(
-            [
-                f"# {year} Day {day}",
-                "",
-                f"For a full explanation of this code, check out https://advent-of-code.xavd.id/writeups/{year}/day/{day}",
-            ]
+    # don't modify existing readmes
+    if not (p := Path(day_dir, "README.md")).exists():
+        p.write_text(
+            "\n".join(
+                [
+                    f"# {year} Day {day}",
+                    "",
+                    f"For a full explanation of this code, check out https://advent-of-code.xavd.id/writeups/{year}/day/{day}",
+                ]
+            )
         )
-    )
 
     writeup_folder = Path(
         Path.cwd(), "blog", "src", "content", "writeups", str(year), str(day)
     )
     writeup_folder.mkdir(parents=True, exist_ok=True)
+
+    # old solutions have a README.md in the blog instead of index.md. Astro doesn't care, but this code should account for both
     writeup_path = writeup_folder / "index.md"
-    if not writeup_path.exists():
+    if any(p.suffix == ".md" for p in writeup_folder.iterdir()):
+        pass
+    elif not writeup_path.exists():
         writeup_path.write_text(
             "\n".join(
                 [
@@ -76,10 +82,13 @@ if __name__ == "__main__":
                 ]
             )
         )
-    solution_symlink = day_dir / "index.md"
-    solution_symlink.symlink_to(
-        writeup_path.relative_to(solution_symlink.parent, walk_up=True)
-    )
+
+        # symlink the blog file into the solution folder so I have everything visible in one place.
+        # uses a unique name so I can gitignore it
+        solution_symlink = day_dir / "solution.md"
+        solution_symlink.symlink_to(
+            writeup_path.relative_to(solution_symlink.parent, walk_up=True)
+        )
 
     solution_path = Path(day_dir, "solution.py")
     if solution_path.exists():

@@ -3,16 +3,16 @@
 
 from collections import Counter
 from itertools import product
-from typing import List, Optional, Set, Tuple, cast
+from typing import cast
 
 from ...base import TextSolution, answer
 
-Point3D = Tuple[int, int, int]
+Point3D = tuple[int, int, int]
 
 
 def align_scanner_reports(
-    source_scanner: List[Point3D], target_scanner: List[Point3D]
-) -> Tuple[List[Point3D], Optional[Point3D]]:
+    source_scanner: list[Point3D], target_scanner: list[Point3D]
+) -> tuple[list[Point3D], Point3D | None]:
     """
     Given a pair of scanner reports, attempt to orient the second in terms of the first.
 
@@ -23,16 +23,16 @@ def align_scanner_reports(
     Returns the adjusted target points, plus their offset (from source -> target)
     """
     # if it's a match, we'll build 3 lists of adjusted values
-    aligned_target_values: List[List[int]] = []
+    aligned_target_values: list[list[int]] = []
     # the offset between the source and possible match, if matched
-    target_coordinates: List[int] = []
+    target_coordinates: list[int] = []
     # once we've matched a destination column, skip it
-    found_dims: Set[int] = set()
+    found_dims: set[int] = set()
 
     # check each of x, y, z values independently
     for source_dim in range(3):
         # pre-assign anything we'll set in the loops below
-        target_dim_values: List[int] = []
+        target_dim_values: list[int] = []
         num_shared_beacons = -1
         difference = target_dim = None
 
@@ -79,7 +79,7 @@ def align_scanner_reports(
     assert len(aligned_target_values) == 3
     assert len(target_coordinates) == 3
 
-    points = cast(List[Point3D], list(zip(*aligned_target_values)))
+    points = cast("list[Point3D]", list(zip(*aligned_target_values)))
     return points, tuple(target_coordinates)
 
 
@@ -87,7 +87,7 @@ class Solution(TextSolution):
     _year = 2021
     _day = 19
 
-    def parse_input(self) -> List[List[Point3D]]:
+    def parse_input(self) -> list[list[Point3D]]:
         """
         Parses each individual scanner block into a list of tuples
 
@@ -126,14 +126,14 @@ class Solution(TextSolution):
         ]
 
     @answer((496, 14478))
-    def solve(self) -> Tuple[int, int]:
+    def solve(self) -> tuple[int, int]:
         scanners = self.parse_input()
 
-        beacons: Set[Point3D] = set()
+        beacons: set[Point3D] = set()
         # scanner 0 is always aligned
         aligned_scanner_reports = [scanners[0]]
         unaligned_scanners = scanners[1:]
-        scanner_locations: List[Point3D] = [(0, 0, 0)]
+        scanner_locations: list[Point3D] = [(0, 0, 0)]
 
         # we check each aligned scanner against unaligned reports to identify new beacons
         while aligned_scanner_reports:

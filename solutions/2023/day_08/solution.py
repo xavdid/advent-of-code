@@ -3,9 +3,12 @@
 import math
 import re
 from itertools import cycle
-from typing import Iterable
+from typing import TYPE_CHECKING
 
 from ...base import TextSolution, answer
+
+if TYPE_CHECKING:
+    from collections.abc import Iterable
 
 
 class Solution(TextSolution):

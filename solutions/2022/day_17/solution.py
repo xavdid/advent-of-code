@@ -121,7 +121,7 @@ class Solution(TextSolution):
             while True:
                 # L/R
                 wind_index, wind_direction = next(wind)
-                new_points = block.moved_points(cast(Direction, wind_direction))
+                new_points = block.moved_points(cast('Direction', wind_direction))
                 if new_points.isdisjoint(settled_points) and all_in_range(new_points):
                     block.points = new_points
 

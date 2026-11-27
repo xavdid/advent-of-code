@@ -30,7 +30,7 @@ class Hailstone:
     vz: int
 
     @staticmethod
-    def parse(line: str) -> "Hailstone":
+    def parse(line: str) -> Hailstone:
         position, velocity = line.split(" @ ")
         values = [*parse_3d_point(position), *parse_3d_point(velocity)]
         return Hailstone(*values)
@@ -62,7 +62,7 @@ class Hailstone:
     def position(self, dim: str) -> int:
         return getattr(self, f"p{dim}")
 
-    def slower_hailstone(self, rvx: int, rvy: int) -> "Hailstone":
+    def slower_hailstone(self, rvx: int, rvy: int) -> Hailstone:
         """
         given the 2D velocity of a rock, slow this hailstone down by that much
         """
@@ -70,7 +70,7 @@ class Hailstone:
             self.px, self.py, self.pz, self.vx - rvx, self.vy - rvy, self.vz
         )
 
-    def intersection_with(self, other: "Hailstone") -> tuple[float, float]:
+    def intersection_with(self, other: Hailstone) -> tuple[float, float]:
         x_intersection = (other.y_intercept - self.y_intercept) / (
             self.slope - other.slope
         )

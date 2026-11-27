@@ -1,7 +1,6 @@
 # prompt: https://adventofcode.com/2022/day/10
 
 
-from typing import Tuple
 
 from ...base import StrSplitSolution, answer
 
@@ -13,7 +12,7 @@ class Solution(StrSplitSolution):
     _day = 10
 
     @answer((14420, "RGLRBZAU"))
-    def solve(self) -> Tuple[int, str]:
+    def solve(self) -> tuple[int, str]:
         x = 1
         signal_strength = 0
         instruction_pointer = 0

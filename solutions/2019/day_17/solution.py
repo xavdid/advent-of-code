@@ -1,6 +1,7 @@
 # prompt: https://adventofcode.com/2019/day/17
 
-from typing import List
+
+from typing import ClassVar
 
 from ..intcode import IntcodeComputer, IntcodeSolution
 
@@ -8,7 +9,7 @@ SCAFFOLD_CHARS = {"#", "v", "^", "<", ">"}
 
 
 class Diagram:
-    diagram: List[List[str]] = [[]]
+    diagram: ClassVar[list[list[str]]] = [[]]
     # [ [ 0,0 | 0,1 | 0,2 ],
     #   [ 1,0 | 1,1 | 1,2 ]
     #   [ 2,0 | 2,1 | 2,2 ]]

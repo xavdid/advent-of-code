@@ -1,6 +1,5 @@
 # prompt: https://adventofcode.com/2019/day/23
 
-from typing import Optional, Tuple
 
 from ..intcode import STOP_REASON, IntcodeComputer, IntcodeSolution
 
@@ -18,7 +17,7 @@ class Solution(IntcodeSolution):
         while True:
             for vm in vms:
                 vm.run(num_outputs=3, num_inputs=1)
-                maybe_output: Optional[Tuple[int, int, int]] = vm.output[-3:]
+                maybe_output: tuple[int, int, int] | None = vm.output[-3:]
                 if not maybe_output:
                     continue
                 to, x, y = maybe_output
@@ -33,8 +32,8 @@ class Solution(IntcodeSolution):
             for address in range(50)
         ]
 
-        nat_mem: Optional[Tuple[int, int]] = None
-        last_sent: Optional[Tuple[int, int]] = None
+        nat_mem: tuple[int, int] | None = None
+        last_sent: tuple[int, int] | None = None
 
         while True:
             for vm in vms:

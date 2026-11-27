@@ -1,7 +1,6 @@
 # prompt: https://adventofcode.com/2020/day/9
 
 from itertools import combinations
-from typing import Tuple
 
 from ...base import BaseSolution, InputTypes
 
@@ -13,7 +12,7 @@ class Solution(BaseSolution):
     _day = 9
     input_type = InputTypes.INTSPLIT
 
-    def solve(self) -> Tuple[int, int]:
+    def solve(self) -> tuple[int, int]:
         bad_num: int = None
 
         for i in range(PREAMBLE_SIZE, len(self.input)):

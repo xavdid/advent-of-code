@@ -3,9 +3,12 @@
 
 import re
 from itertools import chain
-from typing import Callable
+from typing import TYPE_CHECKING
 
 from ...base import StrSplitSolution, answer
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
 
 
 def is_valid(i: int) -> bool:

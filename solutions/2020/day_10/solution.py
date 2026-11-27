@@ -1,7 +1,6 @@
 # prompt: https://adventofcode.com/2020/day/10
 
 from collections import defaultdict
-from typing import List
 
 from ...base import BaseSolution, InputTypes
 
@@ -14,7 +13,7 @@ class Solution(BaseSolution):
     input_type = InputTypes.INTSPLIT
 
     def part_1(self) -> int:
-        sorted_input: List[int] = sorted(self.input)
+        sorted_input: list[int] = sorted(self.input)
         adapters = [0, *sorted_input, sorted_input[-1] + 3]
 
         differences = defaultdict(int)
@@ -25,7 +24,7 @@ class Solution(BaseSolution):
         return differences[1] * differences[3]
 
     def part_2(self) -> int:
-        sorted_input: List[int] = sorted(self.input)
+        sorted_input: list[int] = sorted(self.input)
         max_value = sorted_input[-1] + 3
         adapters = [*sorted_input, max_value]
         num_paths = defaultdict(int, {0: 1})

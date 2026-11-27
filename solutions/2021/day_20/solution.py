@@ -1,13 +1,13 @@
 # prompt: https://adventofcode.com/2021/day/20
 
 
-from typing import Dict, Literal, Tuple, Union, cast
+from typing import Literal, cast
 
 from ...base import StrSplitSolution, answer, slow
 from ...utils.graphs import GridPoint, neighbors
 
-Marker = Union[Literal["#"], Literal["."]]
-Image = Dict[GridPoint, bool]
+Marker = Literal["#", "."]
+Image = dict[GridPoint, bool]
 
 
 class Solution(StrSplitSolution):
@@ -16,7 +16,7 @@ class Solution(StrSplitSolution):
 
     @slow
     @answer((5268, 16875))
-    def solve(self) -> Tuple[int, int]:
+    def solve(self) -> tuple[int, int]:
         enhancer = {x for x in range(len(self.input[0])) if self.input[0][x] == "#"}
         # the bounds are initialized as `.`, regardless of if we swap
         if_missing = False
@@ -52,4 +52,4 @@ class Solution(StrSplitSolution):
             if should_swap:
                 if_missing = not if_missing
 
-        return cast(Tuple[int, int], tuple(results))
+        return cast("tuple[int, int]", tuple(results))

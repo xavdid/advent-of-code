@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass, field
 from heapq import heappop, heappush
-from typing import Literal
+from typing import ClassVar, Literal
 
 from ...base import TextSolution, answer
 from ...utils.graphs import GridPoint, neighbors
@@ -35,8 +35,8 @@ class Blizzard:
 
 class Grid:
     # the occupied points at a moment in time
-    states: dict[int, set[GridPoint]] = {}
-    blizzards: list[Blizzard] = []
+    states: ClassVar[dict[int, set[GridPoint]]] = {}
+    blizzards: ClassVar[list[Blizzard]] = []
 
     top_left_point: GridPoint = 0, 0
     steps_taken = 0
@@ -116,7 +116,6 @@ class Grid:
             for potential_move in neighbors(
                 pos,
                 num_directions=4,
-                ignore_negatives=True,
                 max_x_size=self.max_rows - 1,
                 max_y_size=self.max_cols - 1,
             ):

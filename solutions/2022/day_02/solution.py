@@ -13,7 +13,7 @@ class Shape(Enum):
     SCISSORS = 3
 
     @classmethod
-    def from_letter(cls, letter: str) -> "Shape":
+    def from_letter(cls, letter: str) -> Shape:
         if letter in ["A", "X"]:
             return cls.ROCK
         if letter in ["B", "Y"]:
@@ -85,7 +85,7 @@ class Solution(StrSplitSolution):
 
     def parse_shapes(self) -> list[tuple[Shape, Shape]]:
         return [
-            cast(tuple[Shape, Shape], tuple(map(Shape.from_letter, game.split(" "))))
+            cast("tuple[Shape, Shape]", tuple(map(Shape.from_letter, game.split(" "))))
             for game in self.input
         ]
 

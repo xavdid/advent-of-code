@@ -1,9 +1,12 @@
 # prompt: https://adventofcode.com/2019/day/16
 
 from itertools import cycle
-from typing import Iterator
+from typing import TYPE_CHECKING
 
 from ...base import BaseSolution, slow
+
+if TYPE_CHECKING:
+    from collections.abc import Iterator
 
 BASE_PATTERN = [0, 1, 0, -1]
 

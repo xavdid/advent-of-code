@@ -15,14 +15,14 @@ class State(NamedTuple):
     def next_loc(self) -> GridPoint:
         return add_points(self.loc, Direction.offset(self.facing))
 
-    def step(self) -> "State":
+    def step(self) -> State:
         return State(self.next_loc, self.facing)
 
     def rotate_and_step(self, towards: Rotation):
         return State(self.loc, Direction.rotate(self.facing, towards)).step()
 
-    @cache
-    def next_states(self, char: str) -> list["State"]:
+    @cache  # noqa: B019
+    def next_states(self, char: str) -> list[State]:
         match char:
             case ".":
                 return [self.step()]

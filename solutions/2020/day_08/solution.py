@@ -2,7 +2,6 @@
 
 from dataclasses import dataclass
 from enum import Enum
-from typing import List, Set
 
 from ...base import BaseSolution, InputTypes
 
@@ -28,10 +27,10 @@ class VM:
     pointer: int = 0
     acc: int = 0
 
-    def __init__(self, instructions: List[str]) -> None:
+    def __init__(self, instructions: list[str]) -> None:
         # here so that it's not declared statically
-        self.visited: Set[int] = set()
-        self.instructions: List[Instruction] = []
+        self.visited: set[int] = set()
+        self.instructions: list[Instruction] = []
 
         for i in instructions:
             op, arg = i.split(" ")

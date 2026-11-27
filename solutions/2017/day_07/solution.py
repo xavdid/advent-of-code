@@ -73,7 +73,7 @@ class Solution(BaseSolution):
     def part_1(self):
         tree = self.build_tree(self.input)
         parents = self.invert_tree(tree)
-        k = list(parents.keys())[0]  # start anywhere, the root is there eventually
+        k = next(iter(parents.keys()))  # start anywhere, the root is there eventually
         while True:
             if k in parents:
                 k = parents[k]

@@ -15,7 +15,7 @@ class Brick:
     lowest_z: int
 
     @staticmethod
-    def parse(id_: int, s: str) -> "Brick":
+    def parse(id_: int, s: str) -> Brick:
         start, end = [ss.split(",") for ss in s.split("~")]
 
         dims = [
@@ -38,10 +38,10 @@ class Brick:
 
         return Brick(id_, cubes, lowest_z)
 
-    def intersects(self, other: "Brick") -> bool:
+    def intersects(self, other: Brick) -> bool:
         return bool(self.cubes & other.cubes)
 
-    def fall(self) -> "Brick":
+    def fall(self) -> Brick:
         # refuse to fall if on the ground
         if self.on_ground:
             return self
@@ -56,7 +56,7 @@ class Brick:
     def on_ground(self) -> bool:
         return self.lowest_z == 1
 
-    def __lt__(self, other: "Brick") -> bool:
+    def __lt__(self, other: Brick) -> bool:
         return self.lowest_z < other.lowest_z
 
 

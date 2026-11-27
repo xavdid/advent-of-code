@@ -1,7 +1,6 @@
 # prompt: https://adventofcode.com/2020/day/5
 
 from math import floor
-from typing import Tuple
 
 from ...base import BaseSolution, InputTypes
 
@@ -36,7 +35,7 @@ class Solution(BaseSolution):
     _day = 5
     input_type = InputTypes.STRSPLIT
 
-    def solve(self) -> Tuple[int, int]:
+    def solve(self) -> tuple[int, int]:
         seat_ids = {calulate_score(assignment) for assignment in self.input}
 
         lowest = min(seat_ids)

@@ -3,7 +3,7 @@
 from collections import defaultdict
 from dataclasses import dataclass
 from math import ceil
-from typing import Dict, List
+from typing import ClassVar
 
 from ...base import BaseSolution, InputTypes
 
@@ -14,7 +14,7 @@ class Reagent:
     amount: int
 
     @classmethod
-    def from_string(cls, reagent_input: str) -> "Reagent":
+    def from_string(cls, reagent_input: str) -> Reagent:
         amount, name = reagent_input.strip().split(" ")
 
         return Reagent(name, int(amount))
@@ -23,7 +23,7 @@ class Reagent:
 @dataclass
 class Reaction:
     out: Reagent
-    in_: List[Reagent]
+    in_: list[Reagent]
 
     def __init__(self, raw_reaction: str) -> None:
         # 3 A, 4 B => 1 AB
@@ -51,7 +51,7 @@ class Solution(BaseSolution):
     _year = 2019
     _day = 14
     input_type = InputTypes.STRSPLIT
-    reactions: Dict[str, Reaction] = {}
+    reactions: ClassVar[dict[str, Reaction]] = {}
 
     def ore_cost_for_n_fuel(self, num_fuel):
         self.reactions = {
@@ -70,9 +70,7 @@ class Solution(BaseSolution):
 
             self.debug("need", unresolved_resources, "have", stockpile)
 
-            _resource_name, num_resources_unresolved = list(
-                unresolved_resources.items()
-            )[0]
+            _resource_name, num_resources_unresolved = next(iter(unresolved_resources.items()))
             reaction = self.reactions[_resource_name]
 
             self.debug(

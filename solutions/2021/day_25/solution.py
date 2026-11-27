@@ -1,11 +1,14 @@
 # prompt: https://adventofcode.com/2021/day/25
 
-from typing import Callable, Dict, Tuple
+from typing import TYPE_CHECKING
 
 from ...base import StrSplitSolution, answer
 from ...utils.graphs import GridPoint
 
-Grid = Dict[GridPoint, str]
+if TYPE_CHECKING:
+    from collections.abc import Callable
+
+Grid = dict[GridPoint, str]
 
 
 class Solution(StrSplitSolution):
@@ -33,7 +36,7 @@ class Solution(StrSplitSolution):
         self.max_col = col + 1
         return grid
 
-    def new_point(self, row: int, col: int, c: str) -> Tuple[int, int]:
+    def new_point(self, row: int, col: int, c: str) -> tuple[int, int]:
         if c == ">":
             col = (col + 1) % self.max_col
         if c == "v":
@@ -48,6 +51,7 @@ class Solution(StrSplitSolution):
         for i in range(999):
             next_grid: Grid = {}
 
+            # ruff: noqa: B023
             def step(mode: str, can_move: Callable[[GridPoint], bool]):
                 for (row, col), c in grid.items():
                     if c != mode:
@@ -62,8 +66,9 @@ class Solution(StrSplitSolution):
             step(">", lambda new_point: new_point not in grid)
             step(
                 "v",
-                lambda new_point: new_point not in next_grid
-                and grid.get(new_point) != "v",
+                lambda new_point: (
+                    new_point not in next_grid and grid.get(new_point) != "v"
+                ),
             )
 
             if grid == next_grid:

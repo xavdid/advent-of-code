@@ -2,7 +2,6 @@
 
 from dataclasses import dataclass
 from enum import IntEnum
-from typing import Dict, List
 
 from ..intcode import IntcodeComputer, IntcodeSolution
 
@@ -19,7 +18,7 @@ class Point:
     x: int
     y: int
 
-    def point_in_direction(self, direction: Direction) -> "Point":
+    def point_in_direction(self, direction: Direction) -> Point:
         if direction == Direction.NORTH:
             return Point(self.x, self.y + 1)
         if direction == Direction.SOUTH:
@@ -31,7 +30,7 @@ class Point:
 
         raise ValueError("not a direction")
 
-    def adjacent_points(self) -> List["Point"]:
+    def adjacent_points(self) -> list[Point]:
         return [self.point_in_direction(d) for d in Direction]
 
 
@@ -47,9 +46,9 @@ class Exa:
 
     def __init__(
         self,
-        program: List[int],
+        program: list[int],
         direction: Direction,
-        trail: List[Point],
+        trail: list[Point],
         computer: IntcodeComputer = None,
     ) -> None:
         self.id = Exa.next_id
@@ -82,13 +81,13 @@ class Exa:
     def last_position(self):
         return self.trail[-1]
 
-    def fork(self, direction: Direction) -> "Exa":
+    def fork(self, direction: Direction) -> Exa:
         return Exa([], direction, self.trail, computer=self.computer)
 
 
 class Maze:
     def __init__(self) -> None:
-        self.maze: Dict[Point, int] = {HOME: 3}
+        self.maze: dict[Point, int] = {HOME: 3}
 
     def add_point(self, point: Point, value: int):
         if point in self.maze:
@@ -127,7 +126,7 @@ class Solution(IntcodeSolution):
 
     def solve(self):
         # 4 initial directions
-        to_check: List[Exa] = [
+        to_check: list[Exa] = [
             Exa(self.input, Direction.NORTH, [HOME]),
             Exa(self.input, Direction.EAST, [HOME]),
             Exa(self.input, Direction.SOUTH, [HOME]),

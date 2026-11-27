@@ -108,3 +108,4 @@ venv.bak/
 # don't include actual puzzle inputs or misc output files
 input.txt
 output.txt
+solution.md

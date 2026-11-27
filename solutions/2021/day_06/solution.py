@@ -1,7 +1,6 @@
 # prompt: https://adventofcode.com/2021/day/6
 
 from collections import defaultdict
-from typing import Tuple
 
 from ...base import IntSplitSolution, answer
 
@@ -12,7 +11,7 @@ class Solution(IntSplitSolution):
     separator = ","
 
     @answer((350605, 1592778185024))
-    def solve(self) -> Tuple[int, int]:
+    def solve(self) -> tuple[int, int]:
         part_1 = 0
 
         result = defaultdict(int)

@@ -3,9 +3,12 @@
 from collections import defaultdict
 from enum import Enum, auto
 from itertools import product
-from typing import Iterable, cast
+from typing import TYPE_CHECKING, cast
 
 from ...base import StrSplitSolution, answer
+
+if TYPE_CHECKING:
+    from collections.abc import Iterable
 
 GridPoint3D = tuple[int, int, int]
 
@@ -15,7 +18,7 @@ def neighbors_3d(p: GridPoint3D) -> Iterable[GridPoint3D]:
         copied = list(p)
         copied[idx] += offset
 
-        yield cast(GridPoint3D, tuple(copied))
+        yield cast("GridPoint3D", tuple(copied))
 
 
 class PointState(Enum):
@@ -30,7 +33,7 @@ class Solution(StrSplitSolution):
 
     def parse_points(self) -> set[GridPoint3D]:
         return {
-            cast(GridPoint3D, (tuple(map(int, line.split(","))) for line in self.input))
+            cast("GridPoint3D", (tuple(map(int, line.split(","))) for line in self.input))
         }
 
     @answer(3466)

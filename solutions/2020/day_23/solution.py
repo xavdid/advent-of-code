@@ -2,7 +2,6 @@
 
 from collections import deque
 from dataclasses import dataclass
-from typing import Deque, Dict, List
 
 from ...base import BaseSolution, slow
 
@@ -12,7 +11,7 @@ class Solution(BaseSolution):
     _day = 23
 
     def part_1(self) -> int:
-        cups: Deque[int] = deque(map(int, self.input))
+        cups: deque[int] = deque(map(int, self.input))
         current_cup_value = cups[0]
 
         for _ in range(100):
@@ -49,14 +48,14 @@ class Solution(BaseSolution):
         class Node:
             val: int
             # always defined, but not when the node is created
-            next: "Node" = None
+            next: Node = None
 
         list_size = 1_000_000
         num_loops = 10_000_000
 
         # https://gist.github.com/bluepichu/b42adaed79beba60ccdd53249a815d7e
-        sequence: List[int] = [*map(int, self.input), *range(10, list_size + 1)]
-        cups: Dict[int, Node] = {}
+        sequence: list[int] = [*map(int, self.input), *range(10, list_size + 1)]
+        cups: dict[int, Node] = {}
         assert list_size == len(sequence)
 
         for i in sequence:

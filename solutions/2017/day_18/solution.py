@@ -1,16 +1,17 @@
 # prompt: https://adventofcode.com/2017/day/18
 
 from string import ascii_lowercase
+from typing import ClassVar
 
 from ...base import BaseSolution, InputTypes
 
 
 class TIS100:
     # this is shared across instances
-    queues = {}
+    queues: ClassVar = {}
 
     def __init__(self, program, execution_mode, id_=None):
-        self.registers = {l: 0 for l in ascii_lowercase}
+        self.registers = dict.fromkeys(ascii_lowercase, 0)
         self.id = id_
         self.pos = 0
         self.last_sound = 0

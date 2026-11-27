@@ -3,7 +3,6 @@
 from dataclasses import dataclass
 from itertools import permutations
 from math import ceil, floor
-from typing import List
 
 from ...base import StrSplitSolution, answer
 
@@ -14,7 +13,7 @@ class Item:
     depth: int
 
 
-Pairs = List[Item]
+Pairs = list[Item]
 
 
 def num_to_pairs(n: str) -> Pairs:

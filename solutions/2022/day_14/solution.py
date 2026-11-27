@@ -2,9 +2,12 @@
 
 from dataclasses import dataclass
 from itertools import count, pairwise
+from typing import TYPE_CHECKING
 
 from ...base import StrSplitSolution, answer
-from ...utils.graphs import GridPoint
+
+if TYPE_CHECKING:
+    from ...utils.graphs import GridPoint
 
 SOURCE: GridPoint = (500, 0)
 

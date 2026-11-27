@@ -1,7 +1,6 @@
 # prompt: https://adventofcode.com/2019/day/3
 
 from dataclasses import dataclass
-from typing import Set, Union
 
 from ...base import BaseSolution, InputTypes
 
@@ -15,7 +14,7 @@ class Point:
         return abs(self.x) + abs(self.y)
 
 
-def points_between(x: Union[int, range], y: Union[int, range]):
+def points_between(x: int | range, y: int | range):
     if isinstance(x, range):
         return [Point(i, y) for i in x]
 
@@ -59,7 +58,7 @@ class Solution(BaseSolution):
         wire_a = get_points_for_wire(self.input[0])
         wire_b = get_points_for_wire(self.input[1])
 
-        intersections: Set[Point] = set(wire_a) & set(wire_b)
+        intersections: set[Point] = set(wire_a) & set(wire_b)
         intersections.discard(Point(0, 0))
 
         distances_to_origin = []

@@ -1,7 +1,10 @@
 [project]
 name = "advent-of-code"
 version = "0"
+requires-python = ">= 3.14"
 
+[dependency-groups]
+dev = ["pyright>=1.1.414", "ruff>=0.17.6"]
 
 [tool.pyright]
 # everything pre-2023 wasn't written with a typechecker, so I'm not going back to look now
@@ -14,7 +17,7 @@ ignore = [
 ]
 
 [tool.ruff.lint]
-select = [
+extend-select = [
   "E",    # PEP8 recommendations
   "F",    # bugs
   "I001", # import sorting
@@ -33,20 +36,23 @@ select = [
   "FLY",  # short "".join calls
   "PERF", # performance hints
   "PL",   # pylint, general recommendations
-  # "RUF", # these are a little picky for me
 ]
 
-ignore = [
+extend-ignore = [
   "E501",    # skip enforcing line length
   "E741",    # ignore short variable names
   "PLR2004", # magic values
   "PLR0911", # too many returns
   "PLR0912", # too many branches
   "PLR0913", # too many arguments
-  'Q000',    # single quotes; handled by formatter
+  "Q000",    # single quotes; handled by formatter
+  "PLR0915", # too many statements
+  "RET503",  # requiring an explicit `return None` if that value is otherwise allowed
+  "N999",    # invalid module names - my years folders aren't directly importable
 ]
 
 unfixable = [
-  "F401", # don't remove unused imports
+  "F401", # don't remove unused imports; annoying while editing
+  # run `just lint --fix --fixable F401` to fix these manually
   "F841", # don't remove unused variables
 ]

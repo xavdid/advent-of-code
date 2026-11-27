@@ -1,7 +1,6 @@
 # prompt: https://adventofcode.com/2022/day/8
 
 # from typing import Tuple
-from typing import List, Tuple
 
 from ...base import StrSplitSolution, answer
 
@@ -10,42 +9,42 @@ class Solution(StrSplitSolution):
     _year = 2022
     _day = 8
 
-    grid: List[List[int]] = []
+    grid: list[list[int]]
 
     def parse_grid(self) -> int:
         self.grid = [[int(i) for i in row] for row in self.input]
         assert len(self.grid) == len(self.grid[0]), "not a square grid"
         return len(self.grid)
 
-    def is_visible_from_above(self, row: int, col: int) -> Tuple[bool, int]:
+    def is_visible_from_above(self, row: int, col: int) -> tuple[bool, int]:
         i = -100
         for i, look_row in enumerate(range(row - 1, -1, -1)):
             if self.grid[look_row][col] >= self.grid[row][col]:
                 return False, i
         return True, i
 
-    def is_visible_from_below(self, row: int, col: int) -> Tuple[bool, int]:
+    def is_visible_from_below(self, row: int, col: int) -> tuple[bool, int]:
         i = -100
         for i, look_row in enumerate(range(row + 1, len(self.grid))):
             if self.grid[look_row][col] >= self.grid[row][col]:
                 return False, i
         return True, i
 
-    def is_visible_from_left(self, row: int, col: int) -> Tuple[bool, int]:
+    def is_visible_from_left(self, row: int, col: int) -> tuple[bool, int]:
         i = -100
         for i, other_tree in enumerate(reversed(self.grid[row][:col])):
             if other_tree >= self.grid[row][col]:
                 return False, i
         return True, i
 
-    def is_visible_from_right(self, row: int, col: int) -> Tuple[bool, int]:
+    def is_visible_from_right(self, row: int, col: int) -> tuple[bool, int]:
         i = -100
         for i, other_tree in enumerate(self.grid[row][col + 1 :]):
             if other_tree >= self.grid[row][col]:
                 return False, i
         return True, i
 
-    def is_visible(self, row: int, col: int) -> Tuple[bool, int]:
+    def is_visible(self, row: int, col: int) -> tuple[bool, int]:
         is_visible = False
         result = 1
         for func in (
@@ -61,7 +60,7 @@ class Solution(StrSplitSolution):
         return is_visible, result
 
     @answer((1820, 385112))
-    def solve(self) -> Tuple[int, int]:
+    def solve(self) -> tuple[int, int]:
         grid_size = self.parse_grid()
 
         # the size of the border

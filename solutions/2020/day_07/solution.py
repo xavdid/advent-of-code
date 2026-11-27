@@ -2,7 +2,7 @@
 
 
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional, Tuple
+from typing import ClassVar
 
 from ...base import BaseSolution, InputTypes
 
@@ -17,17 +17,17 @@ class HoldInfo:
 class BagInfo:
     color: str
     # shortcuts
-    can_hold_gold: Optional[bool] = None
-    num_bags_held: Optional[int] = None
+    can_hold_gold: bool | None = None
+    num_bags_held: int | None = None
     # which bags this holds. made obsolete by num_bags_held, once calculated
-    held_bags: List[HoldInfo] = field(default_factory=list)
+    held_bags: list[HoldInfo] = field(default_factory=list)
 
 
 class Solution(BaseSolution):
     _year = 2020
     _day = 7
     input_type = InputTypes.STRSPLIT
-    mapping: Dict[str, BagInfo] = {}
+    mapping: ClassVar[dict[str, BagInfo]] = {}
 
     def can_hold_gold(self, bag) -> bool:
         bag_info = self.mapping[bag]
@@ -82,7 +82,7 @@ class Solution(BaseSolution):
 
             self.mapping[this_bag] = bag_info
 
-    def solve(self) -> Tuple[int, int]:
+    def solve(self) -> tuple[int, int]:
         self.create_mapping()
 
         num_can_hold_gold = [self.can_hold_gold(bag) for bag in self.mapping].count(

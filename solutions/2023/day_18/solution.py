@@ -1,11 +1,14 @@
 # prompt: https://adventofcode.com/2023/day/18
 
 from itertools import pairwise
-from typing import Callable
+from typing import TYPE_CHECKING
 
 from solutions.utils.graphs import GridPoint, add_points
 
 from ...base import StrSplitSolution, answer
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
 
 OFFSETS: dict[str, GridPoint] = {
     "R": (0, 1),

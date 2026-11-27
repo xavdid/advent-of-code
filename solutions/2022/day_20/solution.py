@@ -1,7 +1,7 @@
 # prompt: https://adventofcode.com/2022/day/20
 
 from collections import deque
-from typing import NamedTuple, Optional
+from typing import NamedTuple
 
 from ...base import IntSplitSolution, answer
 
@@ -20,7 +20,7 @@ class Solution(IntSplitSolution):
         num_items = len(items)
 
         d = deque(items)
-        zero: Optional[Item] = None
+        zero: Item | None = None
 
         for _ in range(num_mixes):
             for item in items:

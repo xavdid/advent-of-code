@@ -1,8 +1,11 @@
 # prompt: https://adventofcode.com/2021/day/10
 
-from typing import Iterable, List, Tuple
+from typing import TYPE_CHECKING
 
 from ...base import StrSplitSolution, answer
+
+if TYPE_CHECKING:
+    from collections.abc import Iterable
 
 OPENERS = {
     "(": ")",
@@ -37,12 +40,12 @@ class Solution(StrSplitSolution):
     _day = 10
 
     @answer((464991, 3662008566))
-    def solve(self) -> Tuple[int, int]:
+    def solve(self) -> tuple[int, int]:
         invalid_score = 0
-        valid_line_scores: List[int] = []
+        valid_line_scores: list[int] = []
         for line in self.input:
             was_valid_line = True
-            incomplete_pairs: List[str] = []
+            incomplete_pairs: list[str] = []
             for c in line:
                 if c in OPENERS:
                     incomplete_pairs.append(c)

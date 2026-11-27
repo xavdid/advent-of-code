@@ -1,15 +1,18 @@
 # prompt: https://adventofcode.com/2020/day/16
 
 from math import prod
-from typing import List, Sequence, Set, Tuple
+from typing import TYPE_CHECKING, ClassVar
 
 from ...base import BaseSolution
+
+if TYPE_CHECKING:
+    from collections.abc import Sequence
 
 
 class Solution(BaseSolution):
     _year = 2020
     _day = 16
-    validators = {}
+    validators: ClassVar = {}
 
     def parse_requirements(self) -> None:
         requirements_block = self.input.split("\n\n")[0]
@@ -34,7 +37,7 @@ class Solution(BaseSolution):
                     return True
         return False
 
-    def possible_columns_for_values(self, value_set) -> List[str]:
+    def possible_columns_for_values(self, value_set) -> list[str]:
         return [
             field_name
             for field_name, validators in self.validators.items()
@@ -42,16 +45,16 @@ class Solution(BaseSolution):
         ]
 
     def all_values_pass_validators(
-        self, value_set, validators: List[Sequence[int]]
+        self, value_set, validators: list[Sequence[int]]
     ) -> bool:
         return all(any(v in validator for validator in validators) for v in value_set)
 
-    def solve(self) -> Tuple[int, int]:
+    def solve(self) -> tuple[int, int]:
         self.parse_requirements()
 
         nearby_tickets_block = self.input.split("\n\n")[2]
         total_invalid_value = 0
-        valid_tickets: List[List[int]] = []
+        valid_tickets: list[list[int]] = []
         for line in nearby_tickets_block.split("\n")[1:]:
             ticket = list(map(int, line.split(",")))
             valid = True
@@ -65,7 +68,7 @@ class Solution(BaseSolution):
 
         # --- part 2
 
-        value_sets: List[Set[int]] = [
+        value_sets: list[set[int]] = [
             {ticket[column] for ticket in valid_tickets}
             for column in range(len(self.validators))
         ]

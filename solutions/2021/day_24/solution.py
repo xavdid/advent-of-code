@@ -2,20 +2,23 @@
 
 
 from dataclasses import dataclass
-from typing import Iterable, List
+from typing import TYPE_CHECKING
 
 from ...base import StrSplitSolution, answer
 
+if TYPE_CHECKING:
+    from collections.abc import Iterable
+
 
 # https://stackoverflow.com/a/312464/1825390
-def blocks(l: List[str]) -> Iterable[List[str]]:
+def blocks(l: list[str]) -> Iterable[list[str]]:
     n = 18
     for i in range(0, len(l), n):
         yield l[i : i + n]
 
 
 def get_int_from_line(line: str) -> int:
-    return int(line.split(" ")[-1])
+    return int(line.rsplit(" ", maxsplit=1)[-1])
 
 
 @dataclass
@@ -36,8 +39,8 @@ class Solution(StrSplitSolution):
     _day = 24
 
     def _solve(self, find_high: bool) -> int:
-        stack: List[Frame] = []
-        result: List[str] = [""] * 14
+        stack: list[Frame] = []
+        result: list[str] = [""] * 14
 
         for idx, block in enumerate(blocks(self.input)):
             op = get_int_from_line(block[4])

@@ -1,7 +1,10 @@
 from enum import IntEnum
 from itertools import product
 from operator import itemgetter
-from typing import Iterator, Literal, NamedTuple, Optional, overload
+from typing import TYPE_CHECKING, Literal, NamedTuple, overload
+
+if TYPE_CHECKING:
+    from collections.abc import Iterator
 
 type GridPoint = tuple[int, int]
 type Grid = dict[GridPoint, str]
@@ -14,18 +17,16 @@ def neighbors(
     center: GridPoint,
     num_directions=8,
     *,
-    max_size: Optional[int] = None,
-    max_x_size: Optional[int] = None,
-    max_y_size: Optional[int] = None,
+    max_size: int | None = None,
+    max_x_size: int | None = None,
+    max_y_size: int | None = None,
     diagonals=False,
-    ignore_negatives=False,  # ignored, will remove
 ) -> Iterator[tuple[int, int]]:
     """
     given a point (2-tuple) it yields each neighboring point.
     Iterates from top left to bottom right, skipping any points as described below:
 
     * `num_directions`: Can get cardinal directions (4), include diagonals (8), or include self (9)
-    * `ignore_negatives`: skips points where either value is less than 0
     * `diagonals`: only returns corners; only valid if supplied with `num_directions == 4`
     * `max_DIM_size`: if specified, skips points where the dimension value is greater than the max grid size in that dimension. If doing a 2D-List based (aka `(row,col)` grid) rather than a pure `(x,y)` grid, the max values should be `len(DIM) - 1`. Is mutually exclusive with `max_size`. Upper bounds imply a lower bound of 0.
 
@@ -161,13 +162,13 @@ class Direction(IntEnum):
     LEFT = 3
 
     @staticmethod
-    def rotate(facing: "Direction", towards: Rotation) -> "Direction":
+    def rotate(facing: Direction, towards: Rotation) -> Direction:
         offset = 1 if towards == "CW" else -1
         # cheaper to use singletons than recalculate dynamically every time
         return _DIRECTIONS[(facing.value + offset) % 4]
 
     @staticmethod
-    def offset(facing: "Direction") -> GridPoint:
+    def offset(facing: Direction) -> GridPoint:
         return _ROW_COLL_OFFSETS[facing]
 
 
@@ -209,11 +210,11 @@ class Position(NamedTuple):
         """
         return add_points(self.loc, Direction.offset(self.facing))
 
-    def step(self) -> "Position":
+    def step(self) -> Position:
         """
         Return a new Position based on stepping once in a direction.
         """
         return Position(self.next_loc, self.facing)
 
-    def rotate(self, towards: Rotation) -> "Position":
+    def rotate(self, towards: Rotation) -> Position:
         return Position(self.loc, Direction.rotate(self.facing, towards))

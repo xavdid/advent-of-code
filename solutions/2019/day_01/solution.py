@@ -1,6 +1,5 @@
 # prompt: https://adventofcode.com/2019/day/1
 
-from typing import List
 
 from ...base import BaseSolution, InputTypes
 
@@ -23,7 +22,7 @@ class Solution(BaseSolution):
     def part_2(self):
         res = []
         for mass in self.input:
-            chain: List[int] = [calc_mass(mass)]
+            chain: list[int] = [calc_mass(mass)]
             while True:
                 next_fuel = calc_mass(chain[-1])
                 if next_fuel > 0:

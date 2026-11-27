@@ -47,6 +47,6 @@ class Solution(BaseSolution):
                 data[metas:],
             )
 
-        total, value, remaining = parse(self.input)
+        total, value, _remaining = parse(self.input)
 
         return (total, value)

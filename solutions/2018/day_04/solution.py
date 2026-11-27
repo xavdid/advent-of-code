@@ -72,7 +72,7 @@ class Solution(BaseSolution):
         )
 
         # part 2
-        reliable_guard_report = sorted(most_reliable_minutes, key=itemgetter(2))[-1]
+        reliable_guard_report = max(most_reliable_minutes, key=itemgetter(2))
 
         return (
             self.guard_score(sleepiest_guard_report),

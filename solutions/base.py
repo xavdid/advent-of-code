@@ -13,16 +13,16 @@ from functools import wraps
 from pathlib import Path
 from pprint import pprint
 from typing import (
-    Callable,
-    Generic,
+    TYPE_CHECKING,
     TypeVar,
     TypeVarTuple,
-    Union,
-    Unpack,
     cast,
     final,
     overload,
 )
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
 
 
 class AoCException(Exception):
@@ -43,7 +43,7 @@ class InputTypes(Enum):
 
 
 # almost always int, but occasionally str; None is fine to disable a part
-ResultType = Union[int, str, None]
+ResultType = int| str| None
 
 
 def print_answer(i: int, ans: ResultType):
@@ -52,11 +52,11 @@ def print_answer(i: int, ans: ResultType):
         print(f"=== {ans}")
 
 
-InputType = Union[str, int, list[int], list[str], list[list[int]]]
+InputType = str| int| list[int]| list[str]| list[list[int]]
 I = TypeVar("I", bound=InputType)
 
 
-class BaseSolution(Generic[I]):
+class BaseSolution[I: InputType]:
     separator = "\n"
 
     # Solution Subclasses define these
@@ -69,7 +69,7 @@ class BaseSolution(Generic[I]):
         self.is_debugging = is_debugging
         self.use_test_data = use_test_data
 
-        self.input = cast(I, self.read_input())
+        self.input = cast("I", self.read_input())
 
     @property
     def year(self):
@@ -225,13 +225,13 @@ SolutionClassType = TypeVar("SolutionClassType", bound=BaseSolution)
 
 
 @overload
-def slow(
+def slow[SolutionClassType: BaseSolution](
     func: Callable[[SolutionClassType], tuple[ResultType, ResultType]],
 ) -> Callable[[SolutionClassType], tuple[ResultType, ResultType]]: ...
 
 
 @overload
-def slow(
+def slow[SolutionClassType: BaseSolution](
     func: Callable[[SolutionClassType], ResultType],
 ) -> Callable[[SolutionClassType], ResultType]: ...
 
@@ -263,21 +263,21 @@ Ts = TypeVarTuple("Ts")  # tuple items generic
 
 
 @overload
-def answer(  # type: ignore
-    expected: tuple[Unpack[Ts]],
+def answer[*Ts](  # type: ignore
+    expected: tuple[*Ts],
 ) -> Callable[
-    [Callable[[SolutionClassType], tuple[Unpack[Ts]]]],
-    Callable[[SolutionClassType], tuple[Unpack[Ts]]],
+    [Callable[[SolutionClassType], tuple[*Ts]]],
+    Callable[[SolutionClassType], tuple[*Ts]],
 ]: ...
 
 
 @overload
-def answer(
+def answer[R](
     expected: R,
 ) -> Callable[[Callable[[SolutionClassType], R]], Callable[[SolutionClassType], R]]: ...
 
 
-def answer(
+def answer[R](
     expected: R,
 ) -> Callable[[Callable[[SolutionClassType], R]], Callable[[SolutionClassType], R]]:
     """

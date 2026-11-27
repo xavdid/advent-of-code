@@ -32,7 +32,7 @@ class Solution(BaseSolution, Hahser):
         while len(used):
             queue = [used[0]]
 
-            while len(queue):
+            while queue:
                 point = queue.pop()
                 if point in used:
                     used.remove(point)

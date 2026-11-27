@@ -60,6 +60,6 @@ class Solution(BaseSolution):
                         programs, programs.index(prog_1), programs.index(prog_2)
                     )
                 else:
-                    raise BaseException("who knows")
+                    raise RuntimeError("who knows")
 
         return "".join(programs)

@@ -2,17 +2,16 @@
 
 from collections import defaultdict
 from dataclasses import dataclass
-from typing import Dict, List, Tuple
 
 from ...base import StrSplitSolution, answer
 
 
 @dataclass
 class Path:
-    steps: Tuple[str, ...]
+    steps: tuple[str, ...]
     has_repeated_little: bool = False
 
-    def extend_path(self, step: str) -> "Path":
+    def extend_path(self, step: str) -> Path:
         new_steps = self.steps + (step,)
         return Path(
             new_steps,
@@ -34,7 +33,7 @@ class Solution(StrSplitSolution):
     _day = 12
 
     def _solve(self, can_repeat_little_cave: bool) -> int:
-        connections: Dict[str, List[str]] = defaultdict(list)
+        connections: dict[str, list[str]] = defaultdict(list)
         for line in self.input:
             l, r = line.split("-")
             if l != "end" and r != "start":
@@ -42,9 +41,9 @@ class Solution(StrSplitSolution):
             if l != "start" and r != "end":
                 connections[r].append(l)
 
-        in_progress_paths: List[Path] = [Path(("start",))]
-        finished_paths: List[Path] = []
-        next_steps: List[Path] = []
+        in_progress_paths: list[Path] = [Path(("start",))]
+        finished_paths: list[Path] = []
+        next_steps: list[Path] = []
 
         while in_progress_paths:
             for path in in_progress_paths:

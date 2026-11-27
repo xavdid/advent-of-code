@@ -2,9 +2,12 @@
 
 
 from itertools import zip_longest
-from typing import Callable, Generator, Tuple
+from typing import TYPE_CHECKING
 
 from ...base import StrSplitSolution, answer
+
+if TYPE_CHECKING:
+    from collections.abc import Callable, Generator
 
 
 class Solution(StrSplitSolution):
@@ -26,7 +29,7 @@ class Solution(StrSplitSolution):
 
         return result
 
-    def parse_instructions(self) -> Generator[Tuple[int, int, int], None, None]:
+    def parse_instructions(self) -> Generator[tuple[int, int, int]]:
         for l in self.input[1].split("\n"):
             _, num, _, src, _, dst = l.split(" ")
             yield int(num), int(src), int(dst)

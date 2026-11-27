@@ -1,11 +1,10 @@
 # prompt: https://adventofcode.com/2021/day/1
 
-from typing import List
 
 from ...base import IntSplitSolution, answer
 
 
-def num_increases(nums: List[int]) -> int:
+def num_increases(nums: list[int]) -> int:
     total = 0
 
     for index, i in enumerate(nums):

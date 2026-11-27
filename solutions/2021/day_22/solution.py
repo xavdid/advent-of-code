@@ -4,14 +4,14 @@ import re
 from dataclasses import dataclass
 from functools import reduce
 from operator import mul
-from typing import List, Literal, Optional, Union, cast
+from typing import Literal, cast
 
 from ...base import StrSplitSolution, answer
 
 signed_int = r"(-?\d+)"
 
 
-def product(values: List[int]) -> int:
+def product(values: list[int]) -> int:
     return reduce(mul, values, 1)
 
 
@@ -32,23 +32,23 @@ class Box:
         yield self.y
         yield self.z
 
-    def start(self, direction: Union[Literal["x"], Literal["y"], Literal["z"]]) -> int:
+    def start(self, direction: Literal["x", "y", "z"]) -> int:
         """
         little helper to do the start-of-range that matches `.end`
         """
-        return cast(range, getattr(self, direction)).start
+        return cast("range", getattr(self, direction)).start
 
-    def end(self, direction: Union[Literal["x"], Literal["y"], Literal["z"]]) -> int:
+    def end(self, direction: Literal["x", "y", "z"]) -> int:
         """
         little helper to do the end-of-range math right
         """
-        return cast(range, getattr(self, direction)).stop - 1
+        return cast("range", getattr(self, direction)).stop - 1
 
     @property
     def volume(self) -> int:
         return product([len(r) for r in self.ranges])
 
-    def overlap(self, other: "Box") -> Optional["Box"]:
+    def overlap(self, other: Box) -> Box | None:
         """
         Returns a box describing the overlap between two other boxes
         (or `None` if the boxes don't intersect)
@@ -74,7 +74,7 @@ class Box:
         )
 
 
-def all_overlaps(root: Box, rest: List[Box]) -> List[Box]:
+def all_overlaps(root: Box, rest: list[Box]) -> list[Box]:
     """
     given a box, return a set of all of the overlaps that box has with the rest of the provided ones
     """
@@ -90,7 +90,7 @@ def all_overlaps(root: Box, rest: List[Box]) -> List[Box]:
     return list(result)
 
 
-def total_volume(boxes: List[Box]) -> int:
+def total_volume(boxes: list[Box]) -> int:
     if not boxes:
         return 0
 
@@ -107,7 +107,7 @@ class Solution(StrSplitSolution):
     _year = 2021
     _day = 22
 
-    def parse_input(self) -> List[Box]:
+    def parse_input(self) -> list[Box]:
         results = []
         for line in self.input:
             action, raw_bounds = line.split(" ")

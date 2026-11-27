@@ -3,7 +3,7 @@
 import re
 from collections import Counter
 from math import sqrt
-from typing import List, Set, Tuple
+from typing import ClassVar
 
 from ...base import BaseSolution
 
@@ -67,7 +67,7 @@ class Tile:
     def get_side(self, side) -> str:
         return getattr(self, f"{side}_side")
 
-    def all_tops(self, skip_flip=False) -> Set[str]:
+    def all_tops(self, skip_flip=False) -> set[str]:
         """
         Rotates and flips the tile to return each of the 8 versions of the top row.
         Modifies the tile when it runs, but has a net-zero effect on position.
@@ -106,7 +106,7 @@ class Tile:
 
         raise ValueError("Non-matching tile")
 
-    def drop_border(self) -> List[str]:
+    def drop_border(self) -> list[str]:
         return ["".join(row[1:-1]) for row in self.points[1:-1]]
 
     def print_tile(self):
@@ -121,7 +121,7 @@ class Image(Tile):
     Tools for finding monsters
     """
 
-    def __init__(self, data: List[str]) -> None:
+    def __init__(self, data: list[str]) -> None:
         super().__init__("\n".join(["tile 0000:", *data]))
         self.stringify_points()
 
@@ -191,8 +191,8 @@ class Image(Tile):
 class Solution(BaseSolution):
     _year = 2020
     _day = 20
-    edge_counts = Counter()
-    tiles: Set[Tile] = set()
+    edge_counts: ClassVar = Counter()
+    tiles: ClassVar[set[Tile]] = set()
 
     def find_and_rotate_tile(self, side: str, target: str) -> Tile:
         for tile in self.tiles:
@@ -212,7 +212,7 @@ class Solution(BaseSolution):
         ):
             tile.rotate()
 
-    def solve(self) -> Tuple[int, int]:
+    def solve(self) -> tuple[int, int]:
         # parse input
         self.tiles = {Tile(x) for x in self.input.split("\n\n")}
         grid_size = int(sqrt(len(self.tiles)))  # grid is always square
@@ -234,9 +234,9 @@ class Solution(BaseSolution):
                     corner_num = tile.num
 
         # part 2
-        solved: List[List[Tile]] = []
+        solved: list[list[Tile]] = []
         for row in range(grid_size):
-            next_row: List[Tile] = []
+            next_row: list[Tile] = []
             for column in range(grid_size):
                 if column == 0 and row == 0:
                     # start with any corner
@@ -261,7 +261,7 @@ class Solution(BaseSolution):
         # Need to make one big tile we can rotate and flip until we
         # find a serpent and know that is the correct orientation
 
-        actual_image_strs: List[str] = []
+        actual_image_strs: list[str] = []
         for row in solved:
             for subrow in zip(*[t.drop_border() for t in row]):
                 actual_image_strs.append("".join(subrow))  # noqa: PERF401

@@ -1,12 +1,11 @@
 # prompt: https://adventofcode.com/2020/day/4
 
 import re
-from typing import Dict, Tuple
 
 from ...base import BaseSolution
 
 
-def flatten_passport(passport: str) -> Dict[str, str]:
+def flatten_passport(passport: str) -> dict[str, str]:
     return dict([s.split(":") for s in re.split(r" |\n", passport)])
 
 
@@ -35,13 +34,13 @@ VALIDATORS = {
 }
 
 
-def passport_has_valid_keys(passport: Dict[str, str]) -> bool:
+def passport_has_valid_keys(passport: dict[str, str]) -> bool:
     if len(passport) == 8:
         return True
     return bool(len(passport) == 7 and "cid" not in passport)
 
 
-def passport_has_valid_values(passport: Dict[str, str]) -> bool:
+def passport_has_valid_values(passport: dict[str, str]) -> bool:
     return all(VALIDATORS[k](v) for k, v in passport.items())
 
 
@@ -49,7 +48,7 @@ class Solution(BaseSolution):
     _year = 2020
     _day = 4
 
-    def solve(self) -> Tuple[int, int]:
+    def solve(self) -> tuple[int, int]:
         num_with_correct_key_count = 0  # part 1
         num_valid_values = 0  # part 2
 

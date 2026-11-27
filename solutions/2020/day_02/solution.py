@@ -1,11 +1,10 @@
 # prompt: https://adventofcode.com/2020/day/2
 
-from typing import Tuple
 
 from ...base import BaseSolution, InputTypes
 
 
-def parse_policy(line: str) -> Tuple[int, int, str, str]:
+def parse_policy(line: str) -> tuple[int, int, str, str]:
     policy, password = line.split(": ")
 
     counts, char = policy.split(" ")

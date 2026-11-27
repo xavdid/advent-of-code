@@ -2,7 +2,6 @@
 
 from collections import Counter
 from enum import Enum
-from typing import List, Tuple
 
 from ...base import BaseSolution, InputTypes
 
@@ -20,7 +19,7 @@ def index_from_grid(y, x):
     return x + y * 5
 
 
-def flatten(l: List[List[any]]):
+def flatten(l: list[list[any]]):
     return [item for sublist in l for item in sublist]
 
 
@@ -42,7 +41,7 @@ def biodiversity(map_str: str) -> int:
 
 
 class Planet:
-    def __init__(self, lines: List[List[str]]) -> None:
+    def __init__(self, lines: list[list[str]]) -> None:
         self.map = [list(map(TILES, line)) for line in lines]
         self.configurations = {map_to_str(self.map)}
 
@@ -87,7 +86,7 @@ class Planet:
             map(self.char_at, [(y, x + 1), (y, x - 1), (y + 1, x), (y - 1, x)])
         )
 
-    def char_at(self, point: Tuple[int, int]):
+    def char_at(self, point: tuple[int, int]):
         y, x = point
         try:
             if not ((0 <= y <= 5) and (0 <= x <= 5)):

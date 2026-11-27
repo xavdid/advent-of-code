@@ -1,10 +1,13 @@
 # prompt: https://adventofcode.com/2023/day/21
 
 from collections import deque
-from typing import Callable
+from typing import TYPE_CHECKING
 
 from ...base import StrSplitSolution, answer
 from ...utils.graphs import GridPoint, neighbors, parse_grid
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
 
 
 class Solution(StrSplitSolution):

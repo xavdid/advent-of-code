@@ -1,7 +1,6 @@
 # prompt: https://adventofcode.com/2020/day/3
 
 from math import prod
-from typing import Tuple
 
 from ...base import BaseSolution, InputTypes
 
@@ -24,7 +23,7 @@ class Solution(BaseSolution):
 
         return trees
 
-    def solve(self) -> Tuple[int, int]:
+    def solve(self) -> tuple[int, int]:
         slopes = [(1, 1), (3, 1), (5, 1), (7, 1), (1, 2)]
 
         collisions = [self.count_trees(*slope) for slope in slopes]

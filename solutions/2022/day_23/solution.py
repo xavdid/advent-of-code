@@ -2,14 +2,14 @@
 
 from collections import defaultdict
 from operator import itemgetter
-from typing import Optional, cast
+from typing import cast
 
 from ...base import TextSolution, answer, slow
 from ...utils.graphs import GridPoint, neighbors
 
 
 def calculate_offset(tile: GridPoint, offset: GridPoint) -> GridPoint:
-    return cast(GridPoint, tuple(map(sum, zip(tile, offset))))
+    return cast("GridPoint", tuple(map(sum, zip(tile, offset))))
 
 
 OFFSETS: dict[str, list[tuple[int, int]]] = {
@@ -21,9 +21,9 @@ OFFSETS: dict[str, list[tuple[int, int]]] = {
 
 
 class Grid:
-    directions = ["N", "S", "W", "E"]
-
     def __init__(self, raw_grid: str) -> None:
+        self.directions = ["N", "S", "W", "E"]
+
         self.grid: set[GridPoint] = set()
 
         for row, line in enumerate(raw_grid.split("\n")):
@@ -31,7 +31,7 @@ class Grid:
                 if c == "#":
                     self.grid.add((row, col))
 
-    def check_direction(self, elf: GridPoint, d: str) -> Optional[GridPoint]:
+    def check_direction(self, elf: GridPoint, d: str) -> GridPoint | None:
         """
         returns the move destination if there are no elves in the 3 points in `direction` from `elf`
         """

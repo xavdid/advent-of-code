@@ -2,11 +2,11 @@
 
 from dataclasses import dataclass
 from re import findall
-from typing import Tuple, cast
+from typing import cast
 
 from ...base import TextSolution, answer
 
-Range = Tuple[int, int]
+Range = tuple[int, int]
 
 
 @dataclass
@@ -53,9 +53,9 @@ class Solution(TextSolution):
     _day = 17
 
     @answer((7381, 3019))
-    def solve(self) -> Tuple[int, int]:
+    def solve(self) -> tuple[int, int]:
         ranges = [
-            cast(Range, tuple(map(int, x)))
+            cast("Range", tuple(map(int, x)))
             for x in findall(r"(-?\d+)\.\.(-?\d+)", self.input)
         ]
         assert len(ranges) == 2, "Found too many ranges from input"

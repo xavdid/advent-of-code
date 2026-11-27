@@ -1,10 +1,10 @@
 # prompt: https://adventofcode.com/2024/day/7
 
+from collections.abc import Callable, Sequence
 from functools import partial
 from itertools import product
 from multiprocessing import Pool
 from operator import add, mul
-from typing import Callable, Sequence
 
 from ...base import StrSplitSolution, answer
 from ...utils.transformations import parse_ints

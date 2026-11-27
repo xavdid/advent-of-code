@@ -8,7 +8,7 @@ from ...utils.transformations import parse_ints
 PART_2_INCREASE = 10_000_000_000_000
 
 
-def find_intersection(
+def find_intersection(  # noqa: PLR0917
     a_x: int, a_y: int, b_x: int, b_y: int, x_prize: int, y_prize: int
 ) -> tuple[float, float]:
     """

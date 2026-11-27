@@ -2,7 +2,6 @@
 
 from collections import Counter
 from functools import cache
-from typing import List, Tuple
 
 from ...base import BaseSolution, InputTypes
 
@@ -11,7 +10,7 @@ SEATS = {"L", "#"}
 ADJACENT_POINTS = ("N", "NE", "E", "SE", "S", "SW", "W", "NW")
 
 
-def point_from_heading(heading: str, y: int, x: int) -> Tuple[int, int]:
+def point_from_heading(heading: str, y: int, x: int) -> tuple[int, int]:
     if "N" in heading:
         y -= 1
     if "S" in heading:
@@ -26,7 +25,7 @@ def point_from_heading(heading: str, y: int, x: int) -> Tuple[int, int]:
 
 class Grid:
     def __init__(
-        self, grid: List[str], change_threshold: int, ranged_adjacency=False
+        self, grid: list[str], change_threshold: int, ranged_adjacency=False
     ) -> None:
         self.grid = grid
         self.next_grid = []
@@ -37,7 +36,7 @@ class Grid:
         self.change_threshold = change_threshold
         self.ranged_adjacency = ranged_adjacency
 
-    @cache
+    @cache  # noqa: B019
     def tile_at(self, y, x, heading=None) -> str:
         if y < 0 or x < 0 or x == self.max_x or y == self.max_y:
             return "."

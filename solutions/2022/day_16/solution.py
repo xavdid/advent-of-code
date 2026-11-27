@@ -4,9 +4,12 @@
 
 import heapq
 from dataclasses import dataclass
-from typing import Iterable
+from typing import TYPE_CHECKING
 
 from ...base import StrSplitSolution, answer
+
+if TYPE_CHECKING:
+    from collections.abc import Iterable
 
 
 @dataclass(frozen=True)
@@ -15,7 +18,7 @@ class Valve:
     rate: int
 
     @classmethod
-    def from_str(cls, raw_valve: str) -> tuple["Valve", list[str]]:
+    def from_str(cls, raw_valve: str) -> tuple[Valve, list[str]]:
         parts = raw_valve.split(" ", maxsplit=9)
         return Valve(parts[1], int(parts[4][:-1].split("=")[-1])), parts[-1].split(", ")
 
@@ -32,7 +35,7 @@ class Solution(StrSplitSolution):
     _year = 2022
     _day = 16
     # Valve object to a map of other Valves and their distances
-    graph: dict[Valve, dict[Valve, int]] = {}
+    graph: dict[Valve, dict[Valve, int]]
 
     def calculate_distances(
         self, neighbors: NeighborMap, start: Valve

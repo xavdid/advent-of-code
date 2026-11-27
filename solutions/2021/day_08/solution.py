@@ -1,11 +1,10 @@
 # prompt: https://adventofcode.com/2021/day/8
 
-from typing import Dict, List
 
 from ...base import StrSplitSolution, answer
 
 
-def validate(i: List[str]):
+def validate(i: list[str]):
     assert len(i) == 1
     return i[0]
 
@@ -29,7 +28,7 @@ class Solution(StrSplitSolution):
         total = 0
         for line in self.input:
             digits, number = line.split(" | ")
-            result: Dict[int, str] = {}
+            result: dict[int, str] = {}
 
             digits = digits.split()
 

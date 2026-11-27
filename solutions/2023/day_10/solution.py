@@ -1,5 +1,6 @@
 # prompt: https://adventofcode.com/2023/day/10
 
+import itertools
 from math import ceil
 
 from ...base import StrSplitSolution, answer
@@ -23,7 +24,7 @@ def possible_moves(current: GridPoint, c: str) -> tuple[GridPoint, GridPoint]:
 
 def find_start_adjacent(grid: Grid, grid_size: int, start: GridPoint) -> GridPoint:
     result = []
-    for neighbor in neighbors(start, 4, max_size=grid_size - 1, ignore_negatives=True):
+    for neighbor in neighbors(start, 4, max_size=grid_size - 1):
         if grid[neighbor] == ".":
             continue
 
@@ -41,7 +42,7 @@ def interior_area(points: list[GridPoint]) -> float:
     return (
         sum(
             row1 * col2 - row2 * col1
-            for (row1, col1), (row2, col2) in zip(padded_points, padded_points[1:])
+            for (row1, col1), (row2, col2) in itertools.pairwise(padded_points)
         )
         / 2
     )

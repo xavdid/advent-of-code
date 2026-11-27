@@ -1,18 +1,17 @@
 # prompt: https://adventofcode.com/2021/day/9
 
-from typing import List, Set, Tuple
 
 from ...base import StrSplitSolution, answer
 
-Point = Tuple[int, int]
+Point = tuple[int, int]
 
 
 class Solution(StrSplitSolution):
     _year = 2021
     _day = 9
 
-    def neighbors(self, row: int, col: int) -> List[Point]:
-        neighbors: List[Point] = []
+    def neighbors(self, row: int, col: int) -> list[Point]:
+        neighbors: list[Point] = []
         if col > 0:
             neighbors.append((row, col - 1))
         if col < len(self.input[row]) - 1:
@@ -29,10 +28,10 @@ class Solution(StrSplitSolution):
         return int(self.input[row][col])
 
     @answer((548, 786048))
-    def solve(self) -> Tuple[int, int]:
+    def solve(self) -> tuple[int, int]:
         total = 0
-        basins: List[Set[Point]] = []
-        all_points: Set[Point] = set()
+        basins: list[set[Point]] = []
+        all_points: set[Point] = set()
 
         for row in range(len(self.input)):
             for col in range(len(self.input[0])):
@@ -42,7 +41,7 @@ class Solution(StrSplitSolution):
 
                 # explore this basin
                 to_explore = [loc]
-                basin: Set[Point] = set()
+                basin: set[Point] = set()
                 while to_explore:
                     p = to_explore.pop()
                     if p not in basin:

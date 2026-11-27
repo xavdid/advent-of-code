@@ -1,11 +1,14 @@
 # prompt: https://adventofcode.com/2021/day/11
 
 from dataclasses import dataclass
-from typing import Dict, Iterable, List, Tuple
+from typing import TYPE_CHECKING
 
 from ...base import StrSplitSolution, answer
 
-Location = Tuple[int, int]
+if TYPE_CHECKING:
+    from collections.abc import Iterable
+
+Location = tuple[int, int]
 
 
 @dataclass
@@ -19,7 +22,7 @@ class Point:
             self.flashed = False
 
 
-def neighbors(loc: Location) -> List[Location]:
+def neighbors(loc: Location) -> list[Location]:
     res = []
     row, col = loc
     for i in (-1, 0, 1):
@@ -37,7 +40,7 @@ def neighbors(loc: Location) -> List[Location]:
     return res
 
 
-def print_grid(grid: Dict[Location, Point]):
+def print_grid(grid: dict[Location, Point]):
     for row in range(10):
         for col in range(10):
             print(grid[(row, col)].val, end="")
@@ -49,9 +52,9 @@ class Solution(StrSplitSolution):
     _day = 11
 
     @answer((1599, 418))
-    def solve(self) -> Tuple[int, int]:
+    def solve(self) -> tuple[int, int]:
         # ingest grid
-        grid: Dict[Location, Point] = {}
+        grid: dict[Location, Point] = {}
         for row in range(10):
             for col in range(10):
                 grid[(row, col)] = Point(int(self.input[row][col]))
@@ -61,7 +64,7 @@ class Solution(StrSplitSolution):
             to_power: Iterable[Location] = grid.keys()
 
             while to_power:
-                triggered: List[Location] = []
+                triggered: list[Location] = []
                 for loc in to_power:
                     p = grid[loc]
 

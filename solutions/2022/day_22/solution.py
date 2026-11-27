@@ -3,10 +3,12 @@
 import re
 from dataclasses import dataclass, field
 from math import sqrt
-from typing import Literal
+from typing import TYPE_CHECKING, Literal
 
 from ...base import TextSolution, answer
-from ...utils.graphs import GridPoint
+
+if TYPE_CHECKING:
+    from ...utils.graphs import GridPoint
 
 OFFSETS = [(0, 1), (1, 0), (0, -1), (-1, 0)]
 
@@ -182,7 +184,7 @@ class CubeGrid(BaseGrid):
             for col in range(longest_line_length):
                 try:
                     c = grid[row * self.cube_face_size][col * self.cube_face_size]
-                except IndexError:  # noqa: PERF203
+                except IndexError:
                     flat_cube[row][col] = None
                 else:
                     if c == " ":

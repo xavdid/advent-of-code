@@ -2,18 +2,21 @@
 
 from collections import Counter, defaultdict
 from itertools import product
-from typing import Callable, DefaultDict, List, Tuple
+from typing import TYPE_CHECKING
 
 # from functools import cache
 from ...base import BaseSolution, InputTypes
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
 
 COORD_OFFSETS = (-1, 0, 1)
 
 
 class ConwayCube:
-    cubes: DefaultDict[Tuple[int, int, int], bool]
+    cubes: defaultdict[tuple[int, int, int], bool]
 
-    def __init__(self, initial_state: List[str]) -> None:
+    def __init__(self, initial_state: list[str]) -> None:
         self.cubes = defaultdict(bool)
         # read input, which is 2D
         for neg_y, line in enumerate(initial_state):
@@ -117,7 +120,7 @@ class Solution(BaseSolution):
         # adapted from
         # https://github.com/snoyes/AoC/blob/b688ec4d015a3a1a571ac7052d535adc4fef20ab/2020/day17.py
 
-        def get_neighbors(cell: Tuple[int, ...]):
+        def get_neighbors(cell: tuple[int, ...]):
             neighbors = [
                 tuple(cell[i] + v[i] for i in range(len(cell)))
                 for v in product([-1, 0, 1], repeat=len(cell))

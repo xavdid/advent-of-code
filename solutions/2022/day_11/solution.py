@@ -2,9 +2,12 @@
 
 from math import lcm
 from operator import add, mul
-from typing import Callable, Dict
+from typing import TYPE_CHECKING
 
 from ...base import StrSplitSolution, answer
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
 
 OPS = {"+": add, "*": mul}
 
@@ -33,7 +36,7 @@ class Monkey:
         # if false
         self.if_false = lines[5].split()[-1]
 
-    def __lt__(self, other: "Monkey") -> bool:
+    def __lt__(self, other: Monkey) -> bool:
         return self.num_inspections < other.num_inspections
 
     def __repr__(self) -> str:
@@ -46,7 +49,7 @@ class Solution(StrSplitSolution):
 
     separator = "\n\n"
 
-    def parse_monkeys(self) -> Dict[str, Monkey]:
+    def parse_monkeys(self) -> dict[str, Monkey]:
         result = {}
         for monkey in self.input:
             m = Monkey(monkey)

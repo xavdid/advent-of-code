@@ -5,7 +5,7 @@ import re
 from dataclasses import dataclass
 from functools import cache
 from itertools import cycle, product
-from typing import Tuple, cast
+from typing import cast
 
 from ...base import TextSolution, answer
 
@@ -24,12 +24,12 @@ class Solution(TextSolution):
     _year = 2021
     _day = 21
 
-    def parse_input(self) -> Tuple[Player, Player]:
+    def parse_input(self) -> tuple[Player, Player]:
         players = re.findall(r": (\d+)", self.input)
         assert len(players) == 2
         return cast(
-            Tuple[Player, Player],
-            tuple((Player(int(pos) - 1) for pos in players)),
+            "tuple[Player, Player]",
+            tuple(Player(int(pos) - 1) for pos in players),
         )
 
     @answer(897798)
@@ -60,7 +60,7 @@ class Solution(TextSolution):
 
 
 @cache
-def play(ap_pos: int, ap_score: int, ip_pos: int, ip_score: int) -> Tuple[int, int]:
+def play(ap_pos: int, ap_score: int, ip_pos: int, ip_score: int) -> tuple[int, int]:
     """
     describes a turn between the Active Player (`ap`) and the Inactive Player (`ip`).
     """

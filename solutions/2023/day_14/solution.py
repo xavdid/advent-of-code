@@ -1,6 +1,7 @@
 # prompt: https://adventofcode.com/2023/day/14
 
-from typing import Callable, cast
+from collections.abc import Callable
+from typing import cast
 
 from solutions.utils.graphs import GridPoint, parse_grid
 
@@ -31,7 +32,7 @@ def _roll(
 
         if new_rock is not None:
             rocks.remove(rock)
-            rocks.add(cast(GridPoint, new_rock))
+            rocks.add(cast("GridPoint", new_rock))
 
 
 def roll_up(rocks: Points, walls: Points) -> None:

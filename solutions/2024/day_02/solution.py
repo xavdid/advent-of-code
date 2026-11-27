@@ -1,10 +1,13 @@
 # prompt: https://adventofcode.com/2024/day/2
 
 from itertools import pairwise
-from typing import Iterable
+from typing import TYPE_CHECKING
 
 from ...base import StrSplitSolution, answer
 from ...utils.transformations import parse_ints
+
+if TYPE_CHECKING:
+    from collections.abc import Iterable
 
 
 def is_strictly_increasing(vals: list[int]) -> bool:

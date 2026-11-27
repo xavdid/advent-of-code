@@ -21,11 +21,11 @@ class Robot:
     v_row: int
 
     @staticmethod
-    def from_line(line: str, num_cols: int, num_rows: int) -> "Robot":
+    def from_line(line: str, num_cols: int, num_rows: int) -> Robot:
         # unknown-length items go last to type checker doesn't complain
         return Robot(num_cols, num_rows, *parse_ints(findall(r"-?\d+", line)))
 
-    def step(self, distance=1) -> "Robot":
+    def step(self, distance=1) -> Robot:
         self.row = (self.row + self.v_row * distance) % self.num_rows
         self.col = (self.col + self.v_col * distance) % self.num_cols
         return self
@@ -88,7 +88,7 @@ class Solution(StrSplitSolution):
             score = prod(quadrants[q] for q in range(4))
             pages.append((score, page_num))
 
-        _, START = sorted(pages)[0]
+        _, START = min(pages)
 
         # re-parse our robots to start fresh
         robots = [

@@ -1,7 +1,7 @@
 # prompt: https://adventofcode.com/2020/day/19
 
 import re
-from typing import Tuple
+from typing import ClassVar
 
 from ...base import BaseSolution
 
@@ -9,8 +9,8 @@ from ...base import BaseSolution
 class Solution(BaseSolution):
     _year = 2020
     _day = 19
-    rules = {}
-    num_loops = {"8": 0, "11": 0}  # detects loops
+    rules: ClassVar = {}
+    num_loops: ClassVar = {"8": 0, "11": 0}  # detects loops
 
     def resolve_rules(self, key):
         if key in self.num_loops:
@@ -32,7 +32,7 @@ class Solution(BaseSolution):
 
         return result
 
-    def solve(self) -> Tuple[int, int]:
+    def solve(self) -> tuple[int, int]:
         for line in self.input.split("\n\n")[0].split("\n"):
             key, rule = line.split(": ")
             if '"' in rule:

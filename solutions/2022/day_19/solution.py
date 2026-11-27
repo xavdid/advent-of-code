@@ -3,9 +3,12 @@
 import re
 from functools import reduce
 from operator import add, ge, gt, le, lt, sub
-from typing import Callable, Iterable, NamedTuple
+from typing import TYPE_CHECKING, NamedTuple
 
 from ...base import StrSplitSolution, answer
+
+if TYPE_CHECKING:
+    from collections.abc import Callable, Iterable
 
 
 class MathTuple(NamedTuple):
@@ -14,31 +17,31 @@ class MathTuple(NamedTuple):
     obsidian: int = 0
     geode: int = 0
 
-    def increment(self, material: str) -> "MathTuple":
+    def increment(self, material: str) -> MathTuple:
         return self._replace(**{material: getattr(self, material) + 1})
 
-    def _combine(self, f: Callable[[int, int], int], other: "MathTuple"):
+    def _combine(self, f: Callable[[int, int], int], other: MathTuple):
         return MathTuple(*(f(a, b) for a, b in zip(self, other)))
 
-    def __add__(self, other: "MathTuple") -> "MathTuple":  # type: ignore
+    def __add__(self, other: MathTuple) -> MathTuple:  # type: ignore
         return self._combine(add, other)
 
-    def __sub__(self, other: "MathTuple") -> "MathTuple":
+    def __sub__(self, other: MathTuple) -> MathTuple:
         return self._combine(sub, other)
 
-    def _comparator(self, f: Callable[[int, int], int], other: "MathTuple") -> bool:
+    def _comparator(self, f: Callable[[int, int], int], other: MathTuple) -> bool:
         return all(f(a, b) for a, b in zip(self, other))
 
-    def __lt__(self, other: "MathTuple") -> bool:  # type: ignore
+    def __lt__(self, other: MathTuple) -> bool:  # type: ignore
         return self._comparator(lt, other)
 
-    def __le__(self, other: "MathTuple") -> bool:  # type: ignore
+    def __le__(self, other: MathTuple) -> bool:  # type: ignore
         return self._comparator(le, other)
 
-    def __gt__(self, other: "MathTuple") -> bool:  # type: ignore
+    def __gt__(self, other: MathTuple) -> bool:  # type: ignore
         return self._comparator(gt, other)
 
-    def __ge__(self, other: "MathTuple") -> bool:  # type: ignore
+    def __ge__(self, other: MathTuple) -> bool:  # type: ignore
         return self._comparator(ge, other)
 
 
@@ -46,10 +49,10 @@ class Inventory(NamedTuple):
     current: MathTuple = MathTuple()
     total: MathTuple = MathTuple()
 
-    def mine(self, robots: MathTuple) -> "Inventory":
+    def mine(self, robots: MathTuple) -> Inventory:
         return Inventory(self.current + robots, self.total + robots)
 
-    def buy(self, price: MathTuple) -> "Inventory":
+    def buy(self, price: MathTuple) -> Inventory:
         return Inventory(self.current - price, self.total)
 
     @property

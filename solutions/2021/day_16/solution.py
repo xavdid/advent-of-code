@@ -2,9 +2,12 @@
 
 from functools import reduce
 from operator import eq, gt, lt, mul
-from typing import Callable, Dict, Iterable, List, Tuple
+from typing import TYPE_CHECKING
 
 from ...base import TextSolution, answer
+
+if TYPE_CHECKING:
+    from collections.abc import Callable, Iterable
 
 
 def bin_to_int(b: str) -> int:
@@ -27,14 +30,14 @@ def product(seq: Iterable[int]) -> int:
     return reduce(mul, seq, 1)
 
 
-OPERATOR_FUNCS: Dict[int, Callable[[Iterable[int]], int]] = {
+OPERATOR_FUNCS: dict[int, Callable[[Iterable[int]], int]] = {
     0: sum,
     1: product,
     2: min,
     3: max,
 }
 
-OPERATOR_COMPARISONS: Dict[int, Callable[[int, int], bool]] = {
+OPERATOR_COMPARISONS: dict[int, Callable[[int, int], bool]] = {
     5: gt,
     6: lt,
     7: eq,
@@ -45,7 +48,7 @@ class Packet:
     def __init__(self, raw_packet: str) -> None:
         self.length = 0  # the number of bits in this packet
         self.value = 0
-        self.sub_packets: List["Packet"] = []
+        self.sub_packets: list[Packet] = []
         self.raw_packet = raw_packet
 
         self.version = bin_to_int(self.pop_bits(3))
@@ -115,6 +118,6 @@ class Solution(TextSolution):
     _day = 16
 
     @answer((913, 1510977819698))
-    def solve(self) -> Tuple[int, int]:
+    def solve(self) -> tuple[int, int]:
         p = Packet(hex_to_bits(self.input))
         return p.summed_versions(), p.value

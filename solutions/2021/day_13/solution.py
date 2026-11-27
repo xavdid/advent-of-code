@@ -1,12 +1,12 @@
 # prompt: https://adventofcode.com/2021/day/13
 
 import re
-from typing import List, Set, Tuple, cast
+from typing import cast
 
 from ...base import StrSplitSolution, answer
 
-Point = Tuple[int, int]
-Grid = Set[Point]
+Point = tuple[int, int]
+Grid = set[Point]
 
 # x ->
 # y
@@ -43,13 +43,13 @@ def fold_grid(dots: Grid, horiz: bool, val: int) -> Grid:
         # the other half changes based on its distance to the line
         updated_point[modified_index] = 2 * val - p[modified_index]
 
-        result.add(cast(Point, tuple(updated_point)))
+        result.add(cast("Point", tuple(updated_point)))
 
     return result
 
 
-def parse_folds(folds: List[str]) -> List[Tuple[bool, int]]:
-    result: List[Tuple[bool, int]] = []
+def parse_folds(folds: list[str]) -> list[tuple[bool, int]]:
+    result: list[tuple[bool, int]] = []
     for fold in folds:
         fold_desc = re.search(r"(x|y)=(\d+)", fold)
         assert fold_desc
@@ -66,10 +66,10 @@ class Solution(StrSplitSolution):
     _day = 13
 
     @answer((610, message))
-    def solve(self) -> Tuple[int, str]:
+    def solve(self) -> tuple[int, str]:
         break_index = self.input.index("")
         dots: Grid = {
-            cast(Point, tuple(map(int, s.split(",")))) for s in self.input[:break_index]
+            cast("Point", tuple(map(int, s.split(",")))) for s in self.input[:break_index]
         }
         folds = parse_folds(self.input[break_index + 1 :])
 

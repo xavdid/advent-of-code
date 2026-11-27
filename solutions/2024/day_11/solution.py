@@ -33,7 +33,7 @@ class Solution(StrSplitSolution):
 
     @answer(284973560658514)
     def part_2(self) -> int:
-        stones: dict[str, int] = {k: 1 for k in self.input}
+        stones: dict[str, int] = dict.fromkeys(self.input, 1)
         assert len(stones) == len(self.input)
 
         for _ in range(75):

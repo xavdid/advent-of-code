@@ -19,7 +19,7 @@ def lcm(a, b, c):
 
 
 # @dataclass
-class Moon:
+class Moon:  # noqa: PLW1641
     # pos_x: int
     def __init__(self, coordinates):
         self.poisitions = {}

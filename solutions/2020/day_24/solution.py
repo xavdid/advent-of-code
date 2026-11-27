@@ -1,11 +1,10 @@
 # prompt: https://adventofcode.com/2020/day/24
 
 from collections import Counter
-from typing import List, Set, Tuple
 
 from ...base import BaseSolution, InputTypes
 
-Point = Tuple[int, int, int]
+Point = tuple[int, int, int]
 
 
 class Solution(BaseSolution):
@@ -13,8 +12,8 @@ class Solution(BaseSolution):
     _day = 24
     input_type = InputTypes.STRSPLIT
 
-    def solve(self) -> Tuple[int, int]:
-        black_tiles: Set[Tuple[int, int, int]] = set()
+    def solve(self) -> tuple[int, int]:
+        black_tiles: set[tuple[int, int, int]] = set()
         offsets = {
             "e": (1, -1, 0),
             "w": (-1, 1, 0),
@@ -27,7 +26,7 @@ class Solution(BaseSolution):
         def calculate_offset(tile: Point, offset: Point) -> Point:
             return tuple(map(sum, zip(tile, offset)))
 
-        def neighbors(tile: Point) -> List[Point]:
+        def neighbors(tile: Point) -> list[Point]:
             return [calculate_offset(tile, o) for o in offsets.values()]
 
         for line in self.input:

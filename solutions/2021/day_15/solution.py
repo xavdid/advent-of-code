@@ -4,21 +4,20 @@ from collections import defaultdict
 from heapq import heappop, heappush
 from itertools import product
 from math import inf
-from typing import DefaultDict, Dict, List, Set, Tuple
 
 from ...base import StrSplitSolution, answer
 
-Point = Tuple[int, int]
+Point = tuple[int, int]
 
 
 class Solution(StrSplitSolution):
     _year = 2021
     _day = 15
 
-    def parse_grid(self, grid_mult: int) -> Tuple[Dict[Point, int], int, int]:
+    def parse_grid(self, grid_mult: int) -> tuple[dict[Point, int], int, int]:
         max_x = len(self.input[0])
         max_y = len(self.input)
-        grid: Dict[Point, int] = {}
+        grid: dict[Point, int] = {}
         for y, line in enumerate(self.input):
             for x, val in enumerate(line):
                 val = int(val)  # noqa: PLW2901
@@ -34,7 +33,7 @@ class Solution(StrSplitSolution):
     def _solve(self, grid_mult: int) -> int:
         grid, max_x, max_y = self.parse_grid(grid_mult)
 
-        def neighbors(loc: Point) -> List[Point]:
+        def neighbors(loc: Point) -> list[Point]:
             res = []
             x, y = loc
             for i, j in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
@@ -53,10 +52,10 @@ class Solution(StrSplitSolution):
 
         target = (max_x, max_y)
 
-        visited: Set[Point] = set()
+        visited: set[Point] = set()
         start: Point = (0, 0)
-        distances: DefaultDict[Point, float] = defaultdict(lambda: inf, {start: 0})
-        queue: List[Tuple[int, Tuple[int, int]]] = [(0, start)]
+        distances: defaultdict[Point, float] = defaultdict(lambda: inf, {start: 0})
+        queue: list[tuple[int, tuple[int, int]]] = [(0, start)]
 
         while queue:
             distance, current = heappop(queue)
@@ -82,5 +81,5 @@ class Solution(StrSplitSolution):
         return -1  # no path from start to target
 
     @answer((581, 2916))
-    def solve(self) -> Tuple[int, int]:
+    def solve(self) -> tuple[int, int]:
         return self._solve(1), self._solve(5)

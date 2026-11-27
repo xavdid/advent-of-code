@@ -15,7 +15,7 @@ class Position(NamedTuple):
     def next_loc(self) -> GridPoint:
         return add_points(self.loc, Direction.offset(self.facing))
 
-    def step(self) -> "Position":
+    def step(self) -> Position:
         return Position(self.next_loc, self.facing)
 
     def rotate_and_step(self, towards: Rotation):

@@ -112,6 +112,6 @@ class Solution(TextSolution):
                     chain.from_iterable(apply_transformations(r, block) for r in ranges)
                 )
 
-            result.append(sorted(ranges, key=lambda r: r.start)[0].start)
+            result.append(min(ranges, key=lambda r: r.start).start)
 
         return min(result)

@@ -1,6 +1,5 @@
 # prompt: https://adventofcode.com/2020/day/21
 
-from typing import Dict, List, Set, Tuple
 
 from ...base import BaseSolution, InputTypes
 
@@ -10,10 +9,10 @@ class Solution(BaseSolution):
     _day = 21
     input_type = InputTypes.STRSPLIT
 
-    def solve(self) -> Tuple[int, str]:
-        possible_translations: Dict[str, Set[str]] = {}
+    def solve(self) -> tuple[int, str]:
+        possible_translations: dict[str, set[str]] = {}
         safe_ingredients = set()
-        ingredients_lists: List[Set[str]] = []
+        ingredients_lists: list[set[str]] = []
 
         for line in self.input:
             raw_ingredients, raw_allergens = line.rstrip(")").split(" (contains ")
@@ -47,8 +46,8 @@ class Solution(BaseSolution):
                 found_ingredient = ingredients.pop()
                 found_allergens[allergen] = found_ingredient
                 del possible_translations[allergen]
-                for a in possible_translations:
-                    possible_translations[a].discard(found_ingredient)
+                for val in possible_translations.values():
+                    val.discard(found_ingredient)
 
         bad_ingredients = ",".join(v for _, v in sorted(found_allergens.items()))
 

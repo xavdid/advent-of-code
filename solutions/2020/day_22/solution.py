@@ -1,13 +1,12 @@
 # prompt: https://adventofcode.com/2020/day/22
 
 from collections import deque
-from typing import List, Optional, Tuple, Union
 
 from ...base import BaseSolution
 
 # from typing import Tuple
 
-MaybeDeck = Union[List[int], str]
+MaybeDeck = list[int] | str
 
 
 class Deck:
@@ -39,11 +38,11 @@ class Deck:
         return len(self.cards) >= self.top + 1
 
     @property
-    def subgame_deck(self) -> List[int]:
+    def subgame_deck(self) -> list[int]:
         return list(self.cards)[1 : self.top + 1]
 
     @property
-    def frozen_deck(self) -> Tuple[int, ...]:
+    def frozen_deck(self) -> tuple[int, ...]:
         return tuple(self.cards)
 
 
@@ -52,9 +51,7 @@ class Solution(BaseSolution):
     _day = 22
     next_game_num = 1
 
-    def play_game(
-        self, a: MaybeDeck, b: MaybeDeck, is_root_game=False
-    ) -> Union[int, bool]:
+    def play_game(self, a: MaybeDeck, b: MaybeDeck, is_root_game=False) -> int | bool:
         """
         this is a bad return type, but it's fine
 
@@ -63,7 +60,7 @@ class Solution(BaseSolution):
         player_1 = Deck(a)
         player_2 = Deck(b)
 
-        winner: Optional[Deck] = None
+        winner: Deck | None = None
         player_1_decks = set()
         player_2_decks = set()
 
@@ -113,7 +110,7 @@ class Solution(BaseSolution):
 
         player_1 = Deck(blocks[0])
         player_2 = Deck(blocks[1])
-        winner: Optional[Deck] = None
+        winner: Deck | None = None
 
         while winner is None:
             if player_1.top > player_2.top:

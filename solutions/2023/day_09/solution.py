@@ -1,6 +1,8 @@
 # prompt: https://adventofcode.com/2023/day/9
 
 
+import itertools
+
 from ...base import StrSplitSolution, answer
 
 NestedList = list[list[int]]
@@ -14,7 +16,7 @@ def simplify(nums: list[int]) -> NestedList:
         if all(e == 0 for e in last):
             return result
 
-        result.append([r - l for l, r in zip(last, last[1:])])
+        result.append([r - l for l, r in itertools.pairwise(last)])
         last = result[-1]
 
 
