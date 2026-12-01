@@ -25,7 +25,7 @@ export const GET: APIRoute = async (context) => {
           title: `David's AoC ${year} Day ${day} Solution`,
           link: `/writeups/${id}`,
           description: `David solves: ${title}`,
-          pubDate: new Date(pub_date!),
+          pubDate: new Date(`${pub_date!}T22:00:00-08:00`),
         };
       }),
   });

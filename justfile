@@ -24,4 +24,4 @@ _default:
 
 # open all the relevant files for a given day. Hardcodes the current year.
 @open day:
-  code -r solutions/{{YEAR}}/day_$(printf %02d {{day}})/solution.py solutions/{{YEAR}}/day_$(printf %02d {{day}})/input.t* blog/src/content/writeups/{{YEAR}}/{{day}}/index.md
+  code -r solutions/{{YEAR}}/day_$(printf %02d {{day}})/solution.py solutions/{{YEAR}}/day_$(printf %02d {{day}})/input.t* solutions/{{YEAR}}/day_$(printf %02d {{day}})/solution.md
