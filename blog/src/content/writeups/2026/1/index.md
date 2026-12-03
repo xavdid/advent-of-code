@@ -24,7 +24,7 @@ Our first day asks us to count the ocurrances of each number in a list. It would
 ```py
 from collections import Counter
 
-Counter([57, 57, 55, ..., 43, 43, 76])
+c = Counter([57, 57, 55, ..., 43, 43, 76])
 # => Counter({57: 6, 43: 5, 76: 4, 78: 3, 45: 2, 55: 1})
 ```
 
