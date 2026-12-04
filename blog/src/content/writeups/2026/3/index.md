@@ -23,24 +23,25 @@ class Solution(StrSplitSolution):
         forest = parse_forest(self.input, ignore_chars=".") # custom helper, see above
         # => { (0, 0): '#', (0, 4): '#', (2, 2): '#', ... }
 
-        assert len(self.input) == len(self.input[0]), "not a square forest"
-        size = len(self.input) # how far we need to check
         total = 0
+        assert len(self.input) == len(self.input[0]), "not a square forest"
+        forest_size = len(self.input)
 
-        # check every possible square size that fits in the forest
-        for d in range(1, size):
-            if (
-                # bottom left
-                (row + d, col) not in forest
-                # top right
-                or (row, col + d) not in forest
-                # bottom right
-                or (row + d, col + d) not in forest
-            ):
-                continue
+        for row, col in forest:
+            # check every possible square size that fits in the forest
+            for size in range(1, forest_size):
+                if (
+                    # bottom left
+                    (row + size, col) not in forest
+                    # top right
+                    or (row, col + size) not in forest
+                    # bottom right
+                    or (row + size, col + size) not in forest
+                ):
+                    continue
 
-            # if we didn't bail, it's a square!
-            total += 1
+                # if we didn't bail, it's a square!
+                total += 1
 
         return total
 ```
