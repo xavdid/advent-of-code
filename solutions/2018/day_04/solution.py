@@ -4,7 +4,7 @@ from collections import defaultdict
 from itertools import chain
 from operator import itemgetter
 
-from ...base import BaseSolution, InputTypes
+from solutions.base import BaseSolution, InputTypes
 
 
 class Solution(BaseSolution):

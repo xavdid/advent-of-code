@@ -1,7 +1,7 @@
 # prompt: https://adventofcode.com/2025/day/3
 # explanation: https://advent-of-code.xavd.id/writeups/2025/day/3/
 
-from ...base import StrSplitSolution, answer
+from solutions.base import StrSplitSolution, answer
 
 
 def _recursive_joltage(digits: list[int], length: int) -> list[int]:

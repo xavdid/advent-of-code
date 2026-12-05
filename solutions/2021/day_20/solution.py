@@ -3,8 +3,9 @@
 
 from typing import Literal, cast
 
-from ...base import StrSplitSolution, answer, slow
-from ...utils.graphs import GridPoint, neighbors
+from utils.graphs import GridPoint, neighbors
+
+from solutions.base import StrSplitSolution, answer, slow
 
 Marker = Literal["#", "."]
 Image = dict[GridPoint, bool]

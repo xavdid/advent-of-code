@@ -5,7 +5,7 @@ from functools import reduce
 from operator import add, ge, gt, le, lt, sub
 from typing import TYPE_CHECKING, NamedTuple
 
-from ...base import StrSplitSolution, answer
+from solutions.base import StrSplitSolution, answer
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable

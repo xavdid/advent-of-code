@@ -1,8 +1,9 @@
 # prompt: https://adventofcode.com/2024/day/10
 
 
-from ...base import StrSplitSolution, answer
-from ...utils.graphs import GridPoint, IntGrid, neighbors, parse_grid
+from utils.graphs import GridPoint, IntGrid, neighbors, parse_grid
+
+from solutions.base import StrSplitSolution, answer
 
 
 def score_trailhead(grid: IntGrid, trailhead: GridPoint, *, skip_visited: bool) -> int:

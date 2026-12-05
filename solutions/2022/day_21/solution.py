@@ -2,7 +2,7 @@
 
 from operator import add, mul, sub, truediv
 
-from ...base import StrSplitSolution, answer
+from solutions.base import StrSplitSolution, answer
 
 OPERATIONS = {"+": add, "-": sub, "*": mul, "/": truediv}
 

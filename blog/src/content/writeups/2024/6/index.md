@@ -14,7 +14,7 @@ Another grid! We'll parse it with the grid parser I mentioned [on day 4](/writeu
 ```py
 from itertools import cycle
 
-from ...utils.graphs import parse_grid
+from utils.graphs import parse_grid
 
 
 class Solution(StrSplitSolution):

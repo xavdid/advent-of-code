@@ -2,7 +2,7 @@
 
 from collections import defaultdict
 
-from ...base import StrSplitSolution, answer
+from solutions.base import StrSplitSolution, answer
 
 
 def make_hash(ins: str) -> int:

@@ -2,7 +2,7 @@
 
 from collections import Counter
 
-from ...base import BaseSolution, InputTypes
+from solutions.base import BaseSolution, InputTypes
 
 Point = tuple[int, int, int]
 

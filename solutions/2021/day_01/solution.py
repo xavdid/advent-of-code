@@ -1,7 +1,7 @@
 # prompt: https://adventofcode.com/2021/day/1
 
 
-from ...base import IntSplitSolution, answer
+from solutions.base import IntSplitSolution, answer
 
 
 def num_increases(nums: list[int]) -> int:

@@ -2,7 +2,7 @@
 
 import itertools
 
-from ...base import BaseSolution, InputTypes, slow
+from solutions.base import BaseSolution, InputTypes, slow
 
 
 class Solution(BaseSolution):

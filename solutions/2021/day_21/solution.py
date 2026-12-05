@@ -7,7 +7,7 @@ from functools import cache
 from itertools import cycle, product
 from typing import cast
 
-from ...base import TextSolution, answer
+from solutions.base import TextSolution, answer
 
 
 @dataclass

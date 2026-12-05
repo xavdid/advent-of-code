@@ -3,8 +3,9 @@
 from functools import cache
 from typing import NamedTuple
 
-from ...base import StrSplitSolution, answer
-from ...utils.graphs import Direction, Grid, GridPoint, Rotation, add_points, parse_grid
+from utils.graphs import Direction, Grid, GridPoint, Rotation, add_points, parse_grid
+
+from solutions.base import StrSplitSolution, answer
 
 
 class State(NamedTuple):

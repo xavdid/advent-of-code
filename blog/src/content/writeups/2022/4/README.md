@@ -148,7 +148,7 @@ These in hand. our final code becomes:
 ```py
 from typing import Callable, Set
 
-from ...base import StrSplitSolution
+from solutions.base import StrSplitSolution
 
 
 def pair_to_range(pair: str) -> Set[int]:

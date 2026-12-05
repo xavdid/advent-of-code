@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from re import findall
 from typing import cast
 
-from ...base import TextSolution, answer
+from solutions.base import TextSolution, answer
 
 Range = tuple[int, int]
 

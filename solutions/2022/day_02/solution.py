@@ -4,7 +4,7 @@
 from enum import Enum
 from typing import cast
 
-from ...base import StrSplitSolution, answer
+from solutions.base import StrSplitSolution, answer
 
 
 class Shape(Enum):

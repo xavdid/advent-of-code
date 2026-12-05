@@ -2,7 +2,7 @@
 
 from functools import cache
 
-from ...base import IntSplitSolution, answer
+from solutions.base import IntSplitSolution, answer
 
 
 @cache

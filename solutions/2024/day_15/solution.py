@@ -1,8 +1,9 @@
 # prompt: https://adventofcode.com/2024/day/15
 
 
-from ...base import StrSplitSolution, answer
-from ...utils.graphs import GridPoint, add_points, parse_grid
+from utils.graphs import GridPoint, add_points, parse_grid
+
+from solutions.base import StrSplitSolution, answer
 
 OFFSETS = {
     "<": (0, -1),

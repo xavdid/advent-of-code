@@ -2,7 +2,7 @@
 
 from collections import Counter
 
-from ...base import StrSplitSolution, answer
+from solutions.base import StrSplitSolution, answer
 
 
 def tiebreaker(hand: str, card_values: str) -> tuple[int, ...]:

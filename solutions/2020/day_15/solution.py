@@ -1,6 +1,6 @@
 # prompt: https://adventofcode.com/2020/day/15
 
-from ...base import BaseSolution, InputTypes, slow
+from solutions.base import BaseSolution, InputTypes, slow
 
 
 class Solution(BaseSolution):

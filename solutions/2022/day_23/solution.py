@@ -4,8 +4,9 @@ from collections import defaultdict
 from operator import itemgetter
 from typing import cast
 
-from ...base import TextSolution, answer, slow
-from ...utils.graphs import GridPoint, neighbors
+from utils.graphs import GridPoint, neighbors
+
+from solutions.base import TextSolution, answer, slow
 
 
 def calculate_offset(tile: GridPoint, offset: GridPoint) -> GridPoint:

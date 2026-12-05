@@ -39,7 +39,7 @@ But we don't want to write that by hand! So we'll build it dynamically. For each
 distances = {}
 
 steps = enumerate("roygbv")
-_, start = next(steps) # (0, 'r')
+_, start = next(steps)  # (0, 'r')
 distances[start] = {letter: distance for distance, letter in steps}
 distances[start][start] = len(instructions)
 # => {'r': {'o': 1, 'y': 2, 'g': 3, 'b': 4, 'v': 5, 'r': 6}}
@@ -52,7 +52,7 @@ And this would work if we never move! But we do. So we need a way to "rotate" th
 ```py
 from collections import deque
 
-d = deque('roygbv')
+d = deque("roygbv")
 # => deque(['r', 'o', 'y', 'g', 'b', 'v'])
 
 d.rotate(-1)
@@ -85,10 +85,10 @@ From there, our actual answer is simple:
 class Solution(TextSolution):
     def part_1(self) -> int:
         distances = {}
-        ... # build map
+        ...  # build map
 
         total = 0
-        current = "r" # starting position
+        current = "r"  # starting position
 
         for target in self.input:
             total += distances[current][target]
@@ -113,11 +113,12 @@ from collections import Counter, deque
 
 available_steps = Counter(self.input)
 
+
 class Solution(TextSolution):
     ...
 
     def part_2(self) -> int:
-        distances = { ... } # see above
+        distances = {...}  # see above
         available_steps = Counter(self.input)
 
         total = 0
@@ -163,7 +164,7 @@ def build_distance_map():
 
     distances = {}
     for _ in range(num_instructions):
-        start, *rest = instructions # 'r', ['o', 'y', ...]
+        start, *rest = instructions  # 'r', ['o', 'y', ...]
         res = {start: num_instructions}
         for idx, c in enumerate(reversed(rest)):
             res[c] = num_instructions - 1 - idx

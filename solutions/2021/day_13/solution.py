@@ -3,7 +3,7 @@
 import re
 from typing import cast
 
-from ...base import StrSplitSolution, answer
+from solutions.base import StrSplitSolution, answer
 
 Point = tuple[int, int]
 Grid = set[Point]

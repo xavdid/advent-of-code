@@ -2,8 +2,9 @@
 
 from graphlib import TopologicalSorter
 
-from ...base import TextSolution, answer
-from ...utils.transformations import parse_ints
+from utils.transformations import parse_ints
+
+from solutions.base import TextSolution, answer
 
 
 def adheres_to_rule(rule: list[int], update: list[int]) -> bool:

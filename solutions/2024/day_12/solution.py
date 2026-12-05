@@ -3,8 +3,9 @@
 
 from itertools import product
 
-from ...base import StrSplitSolution, answer
-from ...utils.graphs import GridPoint, neighbors, parse_grid
+from utils.graphs import GridPoint, neighbors, parse_grid
+
+from solutions.base import StrSplitSolution, answer
 
 
 class Solution(StrSplitSolution):

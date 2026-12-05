@@ -1,7 +1,7 @@
 # prompt: https://adventofcode.com/2022/day/1
 
 
-from ...base import StrSplitSolution, answer
+from solutions.base import StrSplitSolution, answer
 
 
 class Solution(StrSplitSolution):

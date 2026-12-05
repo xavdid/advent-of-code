@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from math import ceil
 from typing import ClassVar
 
-from ...base import BaseSolution, InputTypes
+from solutions.base import BaseSolution, InputTypes
 
 
 @dataclass(eq=True, frozen=True)

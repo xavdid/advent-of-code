@@ -2,7 +2,7 @@
 
 from itertools import batched, chain
 
-from ...base import TextSolution, answer
+from solutions.base import TextSolution, answer
 
 Transformation = tuple[range, int]
 

@@ -1,6 +1,6 @@
 # prompt: https://adventofcode.com/2020/day/6
 
-from ...base import BaseSolution
+from solutions.base import BaseSolution
 
 
 class Solution(BaseSolution):

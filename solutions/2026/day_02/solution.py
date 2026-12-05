@@ -3,7 +3,7 @@
 
 from collections import Counter, deque
 
-from ...base import TextSolution, answer
+from solutions.base import TextSolution, answer
 
 
 def build_distance_map():

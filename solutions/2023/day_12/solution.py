@@ -3,7 +3,7 @@
 
 from functools import cache
 
-from ...base import StrSplitSolution, answer
+from solutions.base import StrSplitSolution, answer
 
 
 @cache

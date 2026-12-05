@@ -5,7 +5,7 @@ from collections import Counter
 from math import sqrt
 from typing import ClassVar
 
-from ...base import BaseSolution
+from solutions.base import BaseSolution
 
 MONSTER_MIDDLE = r"#....##....##....###"
 MONSTER_BOTTOM = r"#..#..#..#..#..#"

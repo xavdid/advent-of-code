@@ -3,7 +3,7 @@
 from collections import deque
 from dataclasses import dataclass
 
-from ...base import BaseSolution, slow
+from solutions.base import BaseSolution, slow
 
 
 class Solution(BaseSolution):

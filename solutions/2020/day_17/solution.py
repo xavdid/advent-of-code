@@ -5,7 +5,7 @@ from itertools import product
 from typing import TYPE_CHECKING
 
 # from functools import cache
-from ...base import BaseSolution, InputTypes
+from solutions.base import BaseSolution, InputTypes
 
 if TYPE_CHECKING:
     from collections.abc import Callable

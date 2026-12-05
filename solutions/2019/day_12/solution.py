@@ -5,7 +5,7 @@ import re
 from itertools import combinations
 from math import gcd
 
-from ...base import BaseSolution, InputTypes, slow
+from solutions.base import BaseSolution, InputTypes, slow
 
 # from pprint import pprint
 

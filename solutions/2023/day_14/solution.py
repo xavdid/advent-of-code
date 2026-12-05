@@ -3,9 +3,8 @@
 from collections.abc import Callable
 from typing import cast
 
+from solutions.base import StrSplitSolution, answer
 from solutions.utils.graphs import GridPoint, parse_grid
-
-from ...base import StrSplitSolution, answer
 
 Points = set[GridPoint]
 RangeGen = Callable[[int], range]

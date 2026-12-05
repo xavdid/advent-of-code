@@ -2,8 +2,9 @@
 
 from itertools import combinations
 
-from ...base import StrSplitSolution, answer
-from ...utils.graphs import add_points, parse_grid, subtract_points
+from utils.graphs import add_points, parse_grid, subtract_points
+
+from solutions.base import StrSplitSolution, answer
 
 
 class Solution(StrSplitSolution):

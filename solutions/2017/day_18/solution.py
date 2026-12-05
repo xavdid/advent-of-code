@@ -3,7 +3,7 @@
 from string import ascii_lowercase
 from typing import ClassVar
 
-from ...base import BaseSolution, InputTypes
+from solutions.base import BaseSolution, InputTypes
 
 
 class TIS100:

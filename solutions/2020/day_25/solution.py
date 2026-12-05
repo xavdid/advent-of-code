@@ -2,7 +2,7 @@
 
 from itertools import count
 
-from ...base import BaseSolution, InputTypes
+from solutions.base import BaseSolution, InputTypes
 
 DIVISOR = 20201227
 

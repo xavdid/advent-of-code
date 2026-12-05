@@ -2,7 +2,7 @@
 
 import csv
 
-from ...base import StrSplitSolution
+from solutions.base import StrSplitSolution
 
 
 class Solution(StrSplitSolution):

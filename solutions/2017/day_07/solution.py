@@ -1,6 +1,6 @@
 # prompt: https://adventofcode.com/2017/day/7
 
-from ...base import BaseSolution, InputTypes
+from solutions.base import BaseSolution, InputTypes
 
 
 class Answer(BaseException):

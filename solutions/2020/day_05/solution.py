@@ -2,7 +2,7 @@
 
 from math import floor
 
-from ...base import BaseSolution, InputTypes
+from solutions.base import BaseSolution, InputTypes
 
 
 def get_midpoint(low: int, high: int) -> int:

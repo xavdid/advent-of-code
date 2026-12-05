@@ -2,7 +2,7 @@
 
 from string import ascii_lowercase
 
-from ...base import BaseSolution, slow
+from solutions.base import BaseSolution, slow
 
 
 class Solution(BaseSolution):

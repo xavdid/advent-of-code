@@ -1,6 +1,6 @@
 # prompt: https://adventofcode.com/2019/day/8
 
-from ...base import BaseSolution
+from solutions.base import BaseSolution
 
 
 def chunked_list(list_, num_chunks, chunk_size):

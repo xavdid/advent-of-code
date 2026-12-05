@@ -3,7 +3,8 @@
 
 from dataclasses import dataclass
 
-from ...base import slow
+from solutions.base import slow
+
 from ..intcode import STOP_REASON, IntcodeComputer, IntcodeSolution
 
 CHARS = [" ", "X", "B", "_", "o"]

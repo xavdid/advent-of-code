@@ -41,7 +41,8 @@ By extracting those numbers (we don't care about the counts), we have our answer
 from collections import Counter
 from math import prod
 
-from ...base import IntSplitSolution # my custom class
+from solutions.base import IntSplitSolution  # my custom class
+
 
 class Solution(IntSplitSolution):
     def part_1(self):
@@ -68,6 +69,7 @@ If we wanted to DRY this up a little bit, we could solve both parts in a single 
 ```py
 def multiply_counts(l: list[tuple[int, int]]) -> int:
     return prod(num for num, _ in l)
+
 
 class Solution(IntSplitSolution):
     def solve(self) -> tuple[int, int]:

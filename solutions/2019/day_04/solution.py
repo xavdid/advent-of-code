@@ -1,6 +1,6 @@
 # prompt: https://adventofcode.com/2019/day/4
 
-from ...base import BaseSolution
+from solutions.base import BaseSolution
 
 
 def is_valid_password(num: int):

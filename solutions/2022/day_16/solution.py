@@ -6,7 +6,7 @@ import heapq
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from ...base import StrSplitSolution, answer
+from solutions.base import StrSplitSolution, answer
 
 if TYPE_CHECKING:
     from collections.abc import Iterable

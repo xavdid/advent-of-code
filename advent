@@ -6,7 +6,7 @@ import sys
 from importlib import import_module
 from pathlib import Path
 from time import perf_counter_ns
-from typing import Type, cast
+from typing import cast
 
 from misc.date_utils import current_puzzle_year, last_completed_day
 from solutions.base import AoCException, BaseSolution
@@ -52,7 +52,7 @@ PARSER.add_argument(
 )
 
 
-def main(
+def main(  # noqa: PLR0917
     day: int | None, year: str, slow: bool, debug: bool, test_data: bool, time_it: bool
 ):
     try:
@@ -64,7 +64,7 @@ def main(
             PARSER.error(f"day {day} is not in range [1,25]")
 
         solution_class = cast(
-            Type[BaseSolution],
+            "type[BaseSolution]",
             import_module(f"solutions.{year}.day_{day:02}.solution").Solution,
         )
     except ModuleNotFoundError:

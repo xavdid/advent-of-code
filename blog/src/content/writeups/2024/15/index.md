@@ -12,7 +12,7 @@ pub_date: "2025-02-15"
 Another day, another grid. I'm still using my grid parsing helper (discussed most recently on [day 12](/writeups/2024/day/12/)). It lets us ignore specific characters, so we can skip parsing our walls. We also parse out our `moves`, taking care to treat that second block as one long line instead of a series of lines:
 
 ```py
-from ...utils.graphs import parse_grid
+from utils.graphs import parse_grid
 
 
 class Solution(StrSplitSolution):
@@ -28,7 +28,7 @@ class Solution(StrSplitSolution):
 I knew the tricky part today would be dealing with the boxes, so I opted to start in the simple case: moving through empty space and not walking into walls. We move 4 directions, so there are 4 offsets. Each time we move, the place we're going becomes a `@` and the spot we're leaving becomes a `.`. That code is straightforward:
 
 ```py
-from ...utils.graphs import add_points, parse_grid
+from utils.graphs import add_points, parse_grid
 
 OFFSETS = {
     "<": (0, -1),

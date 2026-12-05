@@ -1,7 +1,7 @@
 # prompt: https://adventofcode.com/2019/day/1
 
 
-from ...base import BaseSolution, InputTypes
+from solutions.base import BaseSolution, InputTypes
 
 
 def calc_mass(mass: int):

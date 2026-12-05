@@ -3,8 +3,9 @@
 
 from itertools import cycle
 
-from ...base import StrSplitSolution, answer
-from ...utils.graphs import Grid, GridPoint, add_points, parse_grid
+from utils.graphs import Grid, GridPoint, add_points, parse_grid
+
+from solutions.base import StrSplitSolution, answer
 
 
 def track_guard(grid: Grid) -> tuple[bool, set[GridPoint]]:

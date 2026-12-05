@@ -105,19 +105,17 @@ def parse_grid(
     (9, 0) ------> (9, 9)
     ```
     """
-    result = {}
     ignore = set(ignore_chars)
+    points = [
+        ((row, col), c)
+        for row, line in enumerate(raw_grid)
+        for col, c in enumerate(line)
+        if c not in ignore
+    ]
 
-    for row, line in enumerate(raw_grid):
-        for col, c in enumerate(line):
-            if c in ignore:
-                continue
-
-            val = int(c) if int_vals else c
-
-            result[row, col] = val
-
-    return result
+    if int_vals:
+        return {p: int(c) for p, c in points}
+    return dict(points)
 
 
 def add_points(a: GridPoint, b: GridPoint) -> GridPoint:

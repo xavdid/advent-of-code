@@ -5,7 +5,7 @@ from collections import defaultdict
 from functools import reduce
 from operator import mul
 
-from ...base import StrSplitSolution, answer
+from solutions.base import StrSplitSolution, answer
 
 
 class Solution(StrSplitSolution):

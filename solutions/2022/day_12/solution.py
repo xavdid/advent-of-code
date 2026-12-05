@@ -3,8 +3,9 @@
 from collections import defaultdict
 from heapq import heappop, heappush
 
-from ...base import StrSplitSolution, answer
-from ...utils.graphs import GridPoint, neighbors
+from utils.graphs import GridPoint, neighbors
+
+from solutions.base import StrSplitSolution, answer
 
 
 def can_step(src: str, dst: str) -> bool:

@@ -2,8 +2,9 @@
 
 from itertools import combinations
 
-from ...base import StrSplitSolution, answer
-from ...utils.graphs import GridPoint, parse_grid, taxicab_distance
+from utils.graphs import GridPoint, parse_grid, taxicab_distance
+
+from solutions.base import StrSplitSolution, answer
 
 
 def empty_lines(grid: list[GridPoint], grid_size: int, dim: int) -> set[int]:

@@ -4,7 +4,8 @@ import re
 from collections import defaultdict
 from itertools import combinations
 
-from ...base import slow
+from solutions.base import slow
+
 from ..intcode import IntcodeComputer, IntcodeSolution
 from .mem_dump import STATE
 

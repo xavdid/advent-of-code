@@ -2,8 +2,9 @@
 
 from collections import defaultdict
 
-from ...base import StrSplitSolution, answer, slow
-from ...utils.graphs import GridPoint, add_points, neighbors, parse_grid
+from utils.graphs import GridPoint, add_points, neighbors, parse_grid
+
+from solutions.base import StrSplitSolution, answer, slow
 
 OFFSETS = {
     ">": (0, 1),

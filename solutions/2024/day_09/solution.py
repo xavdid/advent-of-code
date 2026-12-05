@@ -4,8 +4,9 @@ from dataclasses import dataclass
 from itertools import batched, chain
 from typing import Literal
 
-from ...base import TextSolution, answer
-from ...utils.transformations import parse_ints
+from utils.transformations import parse_ints
+
+from solutions.base import TextSolution, answer
 
 
 @dataclass

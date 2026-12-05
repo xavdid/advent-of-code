@@ -3,8 +3,9 @@
 import itertools
 from math import ceil
 
-from ...base import StrSplitSolution, answer
-from ...utils.graphs import Grid, GridPoint, add_points, neighbors, parse_grid
+from utils.graphs import Grid, GridPoint, add_points, neighbors, parse_grid
+
+from solutions.base import StrSplitSolution, answer
 
 OFFSETS = {
     "|": ((1, 0), (-1, 0)),

@@ -1,6 +1,6 @@
 # prompt: https://adventofcode.com/2019/day/22
 
-from ...base import BaseSolution, InputTypes
+from solutions.base import BaseSolution, InputTypes
 
 
 class Deck:

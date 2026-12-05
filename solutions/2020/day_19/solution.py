@@ -3,7 +3,7 @@
 import re
 from typing import ClassVar
 
-from ...base import BaseSolution
+from solutions.base import BaseSolution
 
 
 class Solution(BaseSolution):

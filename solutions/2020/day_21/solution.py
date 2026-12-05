@@ -1,7 +1,7 @@
 # prompt: https://adventofcode.com/2020/day/21
 
 
-from ...base import BaseSolution, InputTypes
+from solutions.base import BaseSolution, InputTypes
 
 
 class Solution(BaseSolution):

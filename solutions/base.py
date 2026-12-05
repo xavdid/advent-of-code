@@ -15,9 +15,7 @@ from pathlib import Path
 from pprint import pprint
 from typing import (
     TYPE_CHECKING,
-    Protocol,
     TypeVar,
-    TypeVarTuple,
     cast,
     final,
     overload,
@@ -160,7 +158,7 @@ class BaseSolution[I: InputType]:
         result = self.solve()
         print(f"= Solutions for {self.year} Day {self.day}")
         try:
-            if result:
+            if result:  # ty: ignore[redundant-condition]
                 p1, p2 = result
                 print_answer(1, p1)
                 print_answer(2, p2)
@@ -238,7 +236,7 @@ def slow[SolutionClassType: BaseSolution](
 ) -> Callable[[SolutionClassType], ResultType]: ...
 
 
-def slow(func):  # type: ignore
+def slow(func):
     """
     A decorator for solution methods that blocks their execution (and returns without error)
     if the the function is manually marked as "slow". Helpful if running many solutions at once,
@@ -261,48 +259,23 @@ def slow(func):  # type: ignore
 # these types ensure the return type of the function matches `@answer`
 # see: https://github.com/microsoft/pyright/discussions/4317#discussioncomment-4386187
 R = TypeVar("R")  # return type generic
-Ts = TypeVarTuple("Ts")  # tuple items generic
+# Ts = TypeVarTuple("Ts")  # tuple items generic
 
 
-class AnswerDecorator[R](Protocol):
-    def __call__[S: BaseSolution](
-        self, func: Callable[[S], R], /
-    ) -> Callable[[S], R]: ...
+# S = TypeVar("S", bound=BaseSolution)
 
 
-@overload
-def answer[*Ts](expected: tuple[*Ts]) -> AnswerDecorator[tuple[*Ts]]: ...
-@overload
-def answer[R](expected: R) -> AnswerDecorator[R]: ...
-
-
-def answer[R](expected: R) -> AnswerDecorator[R]:
-    """
-    Decorator to assert the result of the function is a certain thing.
-    This is specifically designed to be used on instance methods of BaseSolution.
-    It only throws errors when _not_ using test data.
-
-    Usage:
-    ```py
-    @answer(3)
-    def f(i):
-        return i
-
-    f(1) # throws
-    f(3) # returns 3 like normal
-    ```
-    """
-
-    def deco[S: BaseSolution](func: Callable[[S], R]) -> Callable[[S], R]:
+def answer[S: BaseSolution, R](
+    expected: R,
+) -> Callable[[Callable[[S], R]], Callable[[S], R]]:
+    def deco(func: Callable[[S], R]) -> Callable[[S], R]:
         @wraps(func)
-        # uses `self` because that's what's passed to the original solution function
         def wrapper(self: S) -> R:
             result = func(self)
-            # only assert the answer for non-test data
             if not self.use_test_data and result is not None and result != expected:
                 _, year, day, _ = self.__module__.split(".")
                 raise AoCException(
-                    f"Failed @answer assertion for {year} / {day} / {func.__name__}:\n  returned: {result}\n  expected: {expected}"
+                    f"Failed @answer assertion for {year} / {day} / {func.__name__}:\n  returned: {result}\n  expected: {expected}"  # ty: ignore[missing-attribute]
                 )
             return result
 

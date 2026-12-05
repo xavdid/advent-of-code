@@ -3,8 +3,9 @@
 from heapq import heappop, heappush
 from typing import NamedTuple
 
-from ...base import StrSplitSolution, answer, slow
-from ...utils.graphs import Direction, GridPoint, Rotation, add_points, parse_grid
+from utils.graphs import Direction, GridPoint, Rotation, add_points, parse_grid
+
+from solutions.base import StrSplitSolution, answer, slow
 
 
 class Position(NamedTuple):

@@ -3,8 +3,9 @@
 from itertools import pairwise
 from typing import TYPE_CHECKING
 
-from ...base import StrSplitSolution, answer
-from ...utils.transformations import parse_ints
+from utils.transformations import parse_ints
+
+from solutions.base import StrSplitSolution, answer
 
 if TYPE_CHECKING:
     from collections.abc import Iterable

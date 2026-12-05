@@ -5,7 +5,7 @@ from heapq import heappop, heappush
 from itertools import product
 from math import inf
 
-from ...base import StrSplitSolution, answer
+from solutions.base import StrSplitSolution, answer
 
 Point = tuple[int, int]
 

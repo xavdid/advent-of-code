@@ -2,7 +2,7 @@
 
 from collections import defaultdict
 
-from ...base import BaseSolution, InputTypes
+from solutions.base import BaseSolution, InputTypes
 
 # these totally cancel each other out
 OPPOSITES = [

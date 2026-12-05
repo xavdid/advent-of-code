@@ -12,7 +12,7 @@ pub_date: "2024-04-17"
 We start in the land of the familiar- parse a grid and generate new states based on old ones. Existing graph utility functions make short work of this (so [check](https://github.com/xavdid/advent-of-code/blob/2ff229ff157289dd92fa4dd161b07a41cb1f0a77/solutions/utils/graphs.py#L65) those [out](https://github.com/xavdid/advent-of-code/blob/2ff229ff157289dd92fa4dd161b07a41cb1f0a77/solutions/utils/graphs.py#L12) if you haven't). We'll be doing a sparse grid which only tracks the points we can step to:
 
 ```py
-from ...utils.graphs import parse_grid
+from utils.graphs import parse_grid
 
 
 class Solution(StrSplitSolution):
@@ -178,7 +178,7 @@ With that, I think we're finally ready for some code! After all that figuring, t
 ```py
 from collections import deque
 
-from ...utils.graphs import GridPoint, neighbors, parse_grid
+from utils.graphs import GridPoint, neighbors, parse_grid
 
 
 class Solution(StrSplitSolution):

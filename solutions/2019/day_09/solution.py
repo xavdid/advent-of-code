@@ -1,6 +1,7 @@
 # prompt: https://adventofcode.com/2019/day/9
 
-from ...base import slow
+from solutions.base import slow
+
 from ..intcode import IntcodeComputer, IntcodeSolution
 
 

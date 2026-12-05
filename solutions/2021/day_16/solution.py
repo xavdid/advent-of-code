@@ -4,7 +4,7 @@ from functools import reduce
 from operator import eq, gt, lt, mul
 from typing import TYPE_CHECKING
 
-from ...base import TextSolution, answer
+from solutions.base import TextSolution, answer
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable

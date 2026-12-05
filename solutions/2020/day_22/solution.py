@@ -2,7 +2,7 @@
 
 from collections import deque
 
-from ...base import BaseSolution
+from solutions.base import BaseSolution
 
 # from typing import Tuple
 

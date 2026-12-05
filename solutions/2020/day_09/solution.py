@@ -2,7 +2,7 @@
 
 from itertools import combinations
 
-from ...base import BaseSolution, InputTypes
+from solutions.base import BaseSolution, InputTypes
 
 PREAMBLE_SIZE = 25
 

@@ -3,7 +3,7 @@
 from itertools import count
 from math import ceil
 
-from ...base import BaseSolution, InputTypes
+from solutions.base import BaseSolution, InputTypes
 
 # from typing import Tuple
 

@@ -3,7 +3,7 @@
 
 from typing import ClassVar
 
-from ...base import StrSplitSolution, answer
+from solutions.base import StrSplitSolution, answer
 
 
 class Solution(StrSplitSolution):

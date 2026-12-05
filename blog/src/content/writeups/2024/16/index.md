@@ -21,7 +21,7 @@ First, the utils. We need a way to track the direction we're facing and where we
 from enum import IntEnum
 from typing import Literal, NamedTuple
 
-from ...utils.graphs import GridPoint  # tuple[int, int]
+from utils.graphs import GridPoint  # tuple[int, int]
 
 Rotation = Literal["CCW", "CW"]
 
@@ -68,7 +68,7 @@ class Position(NamedTuple):
 These play nicely with my `(row, col)`-based [graph utils](/writeups/2024/day/4/). Plus they're children of `tuple` so they're immutable and can be used as `dict` keys, which is about to be very convenient. Let's initialize some data!
 
 ```py
-from ...utils.graphs import parse_grid
+from utils.graphs import parse_grid
 
 type State = tuple[int, Position]
 

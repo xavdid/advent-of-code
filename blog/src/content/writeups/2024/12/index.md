@@ -14,7 +14,7 @@ I split my solution today into two separate phases: parsing out the regions and 
 Parsing is pretty straightforward. We can use my grid parser (see days: [4](/writeups/2024/day/4), [6](/writeups/2024/day/6), [8](/writeups/2024/day/8), or [10](/writeups/2024/day/10); I'm sensing a pattern...) and a simple DFS (see [day 10](/writeups/2024/day/10)). We run the DFS for each point in the grid, skipping any that have already been seen in a region. Here's what that looks like:
 
 ```py
-from ...utils.graphs import parse_grid, neighbors
+from utils.graphs import parse_grid, neighbors
 
 type GridPoint = tuple[int, int]
 

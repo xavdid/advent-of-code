@@ -4,8 +4,9 @@ from dataclasses import dataclass
 from itertools import cycle
 from typing import Literal, cast
 
-from ...base import TextSolution, answer
-from ...utils.graphs import GridPoint
+from utils.graphs import GridPoint
+
+from solutions.base import TextSolution, answer
 
 Points = set[GridPoint]
 

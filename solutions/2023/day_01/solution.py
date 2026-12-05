@@ -1,7 +1,7 @@
 # prompt: https://adventofcode.com/2023/day/1
 
 
-from ...base import StrSplitSolution, answer
+from solutions.base import StrSplitSolution, answer
 
 NUMBERS = {
     "one": "1",

@@ -5,7 +5,7 @@ from enum import Enum, auto
 from itertools import product
 from typing import TYPE_CHECKING, cast
 
-from ...base import StrSplitSolution, answer
+from solutions.base import StrSplitSolution, answer
 
 if TYPE_CHECKING:
     from collections.abc import Iterable

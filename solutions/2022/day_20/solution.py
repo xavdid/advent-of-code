@@ -3,7 +3,7 @@
 from collections import deque
 from typing import NamedTuple
 
-from ...base import IntSplitSolution, answer
+from solutions.base import IntSplitSolution, answer
 
 
 class Item(NamedTuple):

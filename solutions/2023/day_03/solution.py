@@ -5,7 +5,7 @@ from collections import defaultdict
 from operator import mul
 from typing import TYPE_CHECKING
 
-from ...base import StrSplitSolution, answer
+from solutions.base import StrSplitSolution, answer
 
 if TYPE_CHECKING:
     from solutions.utils.graphs import GridPoint

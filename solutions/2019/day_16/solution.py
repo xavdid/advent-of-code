@@ -3,7 +3,7 @@
 from itertools import cycle
 from typing import TYPE_CHECKING
 
-from ...base import BaseSolution, slow
+from solutions.base import BaseSolution, slow
 
 if TYPE_CHECKING:
     from collections.abc import Iterator

@@ -3,7 +3,7 @@
 from collections import Counter
 from functools import cache
 
-from ...base import BaseSolution, InputTypes
+from solutions.base import BaseSolution, InputTypes
 
 SEATS = {"L", "#"}
 # clockwise from 12

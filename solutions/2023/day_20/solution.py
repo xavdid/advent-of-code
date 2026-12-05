@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from math import lcm
 from typing import ClassVar
 
-from ...base import StrSplitSolution, answer
+from solutions.base import StrSplitSolution, answer
 
 # from, high pulse?, to
 Pulse = tuple[str, bool, str]

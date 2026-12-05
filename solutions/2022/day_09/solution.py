@@ -4,10 +4,10 @@ import itertools
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, cast
 
-from ...base import StrSplitSolution, answer
+from solutions.base import StrSplitSolution, answer
 
 if TYPE_CHECKING:
-    from ...utils.graphs import GridPoint
+    from utils.graphs import GridPoint
 
 
 def get_offset(direction: str) -> GridPoint:

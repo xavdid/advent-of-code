@@ -3,7 +3,7 @@
 from collections import Counter
 from enum import Enum
 
-from ...base import BaseSolution, InputTypes
+from solutions.base import BaseSolution, InputTypes
 
 #    y, x
 #

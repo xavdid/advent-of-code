@@ -1,7 +1,7 @@
 # prompt: https://adventofcode.com/2022/day/6
 
 
-from ...base import TextSolution, answer
+from solutions.base import TextSolution, answer
 
 
 def find_packet_start(s: str, packet_size: int) -> int:

@@ -3,7 +3,7 @@
 
 import itertools
 
-from ...base import StrSplitSolution, answer
+from solutions.base import StrSplitSolution, answer
 
 NestedList = list[list[int]]
 

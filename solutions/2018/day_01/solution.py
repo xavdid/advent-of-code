@@ -2,7 +2,7 @@
 
 from itertools import cycle
 
-from ...base import BaseSolution, InputTypes
+from solutions.base import BaseSolution, InputTypes
 
 
 class Solution(BaseSolution):

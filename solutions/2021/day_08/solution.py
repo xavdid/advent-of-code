@@ -1,7 +1,7 @@
 # prompt: https://adventofcode.com/2021/day/8
 
 
-from ...base import StrSplitSolution, answer
+from solutions.base import StrSplitSolution, answer
 
 
 def validate(i: list[str]):

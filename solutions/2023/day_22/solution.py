@@ -3,7 +3,7 @@
 
 from dataclasses import dataclass
 
-from ...base import StrSplitSolution, answer
+from solutions.base import StrSplitSolution, answer
 
 type Cube = tuple[int, int, int]
 

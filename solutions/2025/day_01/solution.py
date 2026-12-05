@@ -2,9 +2,8 @@
 # explanation: https://advent-of-code.xavd.id/writeups/2025/day/1/
 
 
+from solutions.base import StrSplitSolution, answer
 from solutions.utils.transformations import ilen
-
-from ...base import StrSplitSolution, answer
 
 
 class Solution(StrSplitSolution):

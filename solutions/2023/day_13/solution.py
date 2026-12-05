@@ -1,6 +1,6 @@
 # prompt: https://adventofcode.com/2023/day/13
 
-from ...base import TextSolution, answer
+from solutions.base import TextSolution, answer
 
 
 def distance(l: str, r: str) -> int:

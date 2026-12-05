@@ -3,7 +3,7 @@
 import csv
 from itertools import permutations
 
-from ...base import StrSplitSolution
+from solutions.base import StrSplitSolution
 
 
 class Solution(StrSplitSolution):

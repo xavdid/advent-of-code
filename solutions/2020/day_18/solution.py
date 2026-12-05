@@ -3,7 +3,7 @@
 import ast
 from operator import __add__, __mul__
 
-from ...base import BaseSolution, InputTypes, answer
+from solutions.base import BaseSolution, InputTypes, answer
 
 # part 1
 

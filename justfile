@@ -10,7 +10,7 @@ _default:
 lint:
   uv run -- ruff check --quiet
   uv run -- ruff format --check --quiet
-  uv run -- pyright
+  uv run -- ty check --quiet
 
 # run every solution for a given year
 validate year:
@@ -21,7 +21,7 @@ dev:
   just --justfile blog/justfile dev
 
 # add all and commit with message "{{year}} day {{day}}"
-commit day year=YEAR:
+commit day year=YEAR: lint
   gg "{{year}} day {{day}}"
 
 # open all the relevant files for a given day. Hardcodes the current year.
@@ -30,3 +30,9 @@ open day:
 
 start *args:
   ./start {{ args }}
+
+format *args:
+  uv run -- ruff format {{ args }}
+
+lint-fix *args:
+  uv run -- ruff check --fix {{ args }}

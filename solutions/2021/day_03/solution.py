@@ -3,7 +3,7 @@
 from collections import Counter
 from typing import Literal
 
-from ...base import StrSplitSolution, answer
+from solutions.base import StrSplitSolution, answer
 
 one_or_zero = Literal["0", "1"]
 

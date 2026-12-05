@@ -3,7 +3,7 @@
 from math import prod
 from typing import TYPE_CHECKING, ClassVar
 
-from ...base import BaseSolution
+from solutions.base import BaseSolution
 
 if TYPE_CHECKING:
     from collections.abc import Sequence

@@ -4,7 +4,7 @@ from functools import reduce
 from itertools import islice
 from operator import xor
 
-from ...base import BaseSolution
+from solutions.base import BaseSolution
 
 
 class Hahser:

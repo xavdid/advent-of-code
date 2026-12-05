@@ -1,7 +1,7 @@
 # prompt: https://adventofcode.com/2020/day/12
 
 
-from ...base import BaseSolution, InputTypes
+from solutions.base import BaseSolution, InputTypes
 
 # from typing import Tuple
 

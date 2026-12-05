@@ -1,8 +1,9 @@
 # prompt: https://adventofcode.com/2024/day/4
 
 
-from ...base import StrSplitSolution, answer
-from ...utils.graphs import add_points, neighbors, parse_grid, subtract_points
+from utils.graphs import add_points, neighbors, parse_grid, subtract_points
+
+from solutions.base import StrSplitSolution, answer
 
 
 class Solution(StrSplitSolution):

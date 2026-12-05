@@ -2,7 +2,7 @@
 
 from collections import defaultdict
 
-from ...base import IntSplitSolution, answer
+from solutions.base import IntSplitSolution, answer
 
 
 class Solution(IntSplitSolution):

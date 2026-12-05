@@ -3,7 +3,7 @@
 from collections import defaultdict
 from itertools import chain
 
-from ...base import StrSplitSolution, answer
+from solutions.base import StrSplitSolution, answer
 
 
 def step_stone(s: str) -> list[str]:

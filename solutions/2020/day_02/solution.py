@@ -1,7 +1,7 @@
 # prompt: https://adventofcode.com/2020/day/2
 
 
-from ...base import BaseSolution, InputTypes
+from solutions.base import BaseSolution, InputTypes
 
 
 def parse_policy(line: str) -> tuple[int, int, str, str]:

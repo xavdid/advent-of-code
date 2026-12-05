@@ -3,8 +3,9 @@
 from heapq import heappop, heappush
 from math import inf
 
-from ...base import StrSplitSolution, answer
-from ...utils.graphs import Direction, GridPoint, Position, parse_grid
+from utils.graphs import Direction, GridPoint, Position, parse_grid
+
+from solutions.base import StrSplitSolution, answer
 
 type State = tuple[int, Position, tuple[GridPoint, ...]]
 

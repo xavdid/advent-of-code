@@ -5,7 +5,7 @@ from collections import Counter
 from itertools import product
 from typing import cast
 
-from ...base import TextSolution, answer
+from solutions.base import TextSolution, answer
 
 Point3D = tuple[int, int, int]
 

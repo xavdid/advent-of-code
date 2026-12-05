@@ -2,7 +2,7 @@
 
 from functools import reduce
 
-from ...base import StrSplitSolution, answer
+from solutions.base import StrSplitSolution, answer
 
 
 def num_race_wins(time: int, distance: int) -> int:

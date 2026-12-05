@@ -16,7 +16,7 @@ To do this, we'll walk the maze, keeping track of where we step. Any time we rea
 Code wise, we'll start by parsing our grid. We reach once again for my `parse_grid` [utility function](https://github.com/xavdid/advent-of-code/blob/d01344a90578d5168a3e511e6c9c247c3eccd7fe/solutions/utils/graphs.py#L65) (set to ignore `#` characters), which gives us a sparse grid in a `dict`. We'll also look for the start and target points as the only points in the first and last rows:
 
 ```py
-from ...utils.graphs import parse_grid
+from utils.graphs import parse_grid
 
 
 class Solution(StrSplitSolution):
@@ -30,7 +30,7 @@ class Solution(StrSplitSolution):
 Next, we'll do our actual walking. We'll start simple, by tracking our steps in a `set` and using my [`neighbors` util](https://github.com/xavdid/advent-of-code/blob/d01344a90578d5168a3e511e6c9c247c3eccd7fe/solutions/utils/graphs.py#L12) to find our next moves:
 
 ```py
-from ...utils.graphs import GridPoint, neighbors, parse_grid
+from utils.graphs import GridPoint, neighbors, parse_grid
 
 
 class Solution(StrSplitSolution):

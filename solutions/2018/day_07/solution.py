@@ -2,7 +2,7 @@
 
 from collections import defaultdict
 
-from ...base import BaseSolution, InputTypes
+from solutions.base import BaseSolution, InputTypes
 
 # changes from example to actual puzzle
 NUM_WORKERS = 5

@@ -1,6 +1,6 @@
 # prompt: https://adventofcode.com/2018/day/8
 
-from ...base import BaseSolution, InputTypes
+from solutions.base import BaseSolution, InputTypes
 
 """
 NOTE! I DID NOT WRITE THE BELOW. Credit goes to /u/sciyoshi on reddit (source: https://www.reddit.com/r/adventofcode/comments/a47ubw/2018_day_8_solutions/ebc7ol0/)

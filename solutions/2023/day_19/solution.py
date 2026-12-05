@@ -5,7 +5,7 @@ from math import prod
 from operator import gt, lt
 from typing import TYPE_CHECKING
 
-from ...base import StrSplitSolution, answer
+from solutions.base import StrSplitSolution, answer
 
 if TYPE_CHECKING:
     from collections.abc import Callable

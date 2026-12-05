@@ -2,7 +2,7 @@
 
 from string import ascii_letters
 
-from ...base import StrSplitSolution, answer
+from solutions.base import StrSplitSolution, answer
 
 
 def priority(letter: str) -> int:

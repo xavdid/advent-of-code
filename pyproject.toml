@@ -4,17 +4,21 @@ version = "0"
 requires-python = ">= 3.14"
 
 [dependency-groups]
-dev = ["pyright>=1.1.414", "ruff>=0.17.6"]
+dev = ["ty ~= 1.0", "ruff>=0.17.6"]
 
-[tool.pyright]
+
+[tool.ty.src]
 # everything pre-2023 wasn't written with a typechecker, so I'm not going back to look now
-ignore = [
+exclude = [
   "solutions/2017",
   "solutions/2018",
   "solutions/2019",
   "solutions/2020",
   "solutions/2021",
 ]
+
+[tool.ruff]
+extend-include = ["advent", "start"]
 
 [tool.ruff.lint]
 extend-select = [

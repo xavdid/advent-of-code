@@ -4,7 +4,7 @@ from ast import literal_eval
 from functools import cmp_to_key
 from itertools import zip_longest
 
-from ...base import StrSplitSolution, answer
+from solutions.base import StrSplitSolution, answer
 
 Packet = int | list["Packet"]
 

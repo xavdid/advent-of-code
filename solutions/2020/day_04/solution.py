@@ -2,7 +2,7 @@
 
 import re
 
-from ...base import BaseSolution
+from solutions.base import BaseSolution
 
 
 def flatten_passport(passport: str) -> dict[str, str]:

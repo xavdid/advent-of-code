@@ -2,7 +2,7 @@
 
 import re
 
-from ...base import TextSolution, answer
+from solutions.base import TextSolution, answer
 
 
 class Solution(TextSolution):

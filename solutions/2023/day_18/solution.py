@@ -3,9 +3,8 @@
 from itertools import pairwise
 from typing import TYPE_CHECKING
 
+from solutions.base import StrSplitSolution, answer
 from solutions.utils.graphs import GridPoint, add_points
-
-from ...base import StrSplitSolution, answer
 
 if TYPE_CHECKING:
     from collections.abc import Callable

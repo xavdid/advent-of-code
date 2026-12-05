@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from itertools import permutations
 from math import ceil, floor
 
-from ...base import StrSplitSolution, answer
+from solutions.base import StrSplitSolution, answer
 
 
 @dataclass

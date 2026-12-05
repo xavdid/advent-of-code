@@ -13,12 +13,12 @@ from typing import (
     cast,
 )
 
-from ...base import TextSolution, answer
+from solutions.base import TextSolution, answer
 
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from ...utils.graphs import GridPoint
+    from utils.graphs import GridPoint
 
 Amphipod = Literal["A", "B", "C", "D"]
 

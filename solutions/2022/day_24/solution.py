@@ -4,8 +4,9 @@ from dataclasses import dataclass, field
 from heapq import heappop, heappush
 from typing import ClassVar, Literal
 
-from ...base import TextSolution, answer
-from ...utils.graphs import GridPoint, neighbors
+from utils.graphs import GridPoint, neighbors
+
+from solutions.base import TextSolution, answer
 
 DIRECTIONS = Literal["<", ">", "v", "^"]
 OFFSETS: dict[DIRECTIONS, GridPoint] = {

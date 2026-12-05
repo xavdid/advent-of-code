@@ -3,7 +3,7 @@
 
 import re
 
-from ...base import BaseSolution, InputTypes
+from solutions.base import BaseSolution, InputTypes
 
 
 def int_to_padded_binary(i, l=36):

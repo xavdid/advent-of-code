@@ -3,7 +3,7 @@
 from collections import defaultdict
 from operator import add, eq, ge, gt, le, lt, ne, sub
 
-from ...base import BaseSolution, InputTypes
+from solutions.base import BaseSolution, InputTypes
 
 
 class Solution(BaseSolution):

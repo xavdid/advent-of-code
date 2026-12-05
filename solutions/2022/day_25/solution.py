@@ -1,6 +1,6 @@
 # prompt: https://adventofcode.com/2022/day/25
 
-from ...base import StrSplitSolution, answer
+from solutions.base import StrSplitSolution, answer
 
 MULTIPLIERS = {"2": 2, "1": 1, "0": 0, "-": -1, "=": -2}
 

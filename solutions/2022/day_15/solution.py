@@ -5,12 +5,12 @@ from operator import itemgetter
 from re import findall
 from typing import TYPE_CHECKING, cast
 
-from ...base import StrSplitSolution, answer, slow
+from solutions.base import StrSplitSolution, answer, slow
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
-    from ...utils.graphs import GridPoint
+    from utils.graphs import GridPoint
 
 TUNING_MULTIPLIER = 4_000_000
 

@@ -6,7 +6,7 @@ from functools import reduce
 from operator import mul
 from typing import Literal, cast
 
-from ...base import StrSplitSolution, answer
+from solutions.base import StrSplitSolution, answer
 
 signed_int = r"(-?\d+)"
 

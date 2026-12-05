@@ -3,7 +3,7 @@
 from collections import defaultdict
 from random import choice as random_choice
 
-from ...base import StrSplitSolution, answer
+from solutions.base import StrSplitSolution, answer
 
 
 class Solution(StrSplitSolution):

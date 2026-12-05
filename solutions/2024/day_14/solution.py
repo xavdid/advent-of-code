@@ -7,8 +7,9 @@ from math import prod
 from operator import gt, lt
 from re import findall
 
-from ...base import StrSplitSolution, answer
-from ...utils.transformations import parse_ints
+from utils.transformations import parse_ints
+
+from solutions.base import StrSplitSolution, answer
 
 
 @dataclass

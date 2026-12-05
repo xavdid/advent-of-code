@@ -6,8 +6,9 @@ from itertools import product
 from multiprocessing import Pool
 from operator import add, mul
 
-from ...base import StrSplitSolution, answer
-from ...utils.transformations import parse_ints
+from utils.transformations import parse_ints
+
+from solutions.base import StrSplitSolution, answer
 
 type Operation = Callable[[int, int], int]
 

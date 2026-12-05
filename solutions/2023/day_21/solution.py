@@ -3,8 +3,9 @@
 from collections import deque
 from typing import TYPE_CHECKING
 
-from ...base import StrSplitSolution, answer
-from ...utils.graphs import GridPoint, neighbors, parse_grid
+from utils.graphs import GridPoint, neighbors, parse_grid
+
+from solutions.base import StrSplitSolution, answer
 
 if TYPE_CHECKING:
     from collections.abc import Callable

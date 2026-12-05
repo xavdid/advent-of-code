@@ -3,17 +3,17 @@
 import re
 from dataclasses import dataclass, field
 from math import sqrt
-from typing import TYPE_CHECKING, Literal
+from typing import TYPE_CHECKING, Literal, get_args
 
-from ...base import TextSolution, answer
+from solutions.base import TextSolution, answer
 
 if TYPE_CHECKING:
-    from ...utils.graphs import GridPoint
+    from utils.graphs import GridPoint
 
 OFFSETS = [(0, 1), (1, 0), (0, -1), (-1, 0)]
 
 MAP_DIRECTIONS = Literal["east", "south", "west", "north"]
-MAP_DIRECTIONS_CLOCKWISE = ("east", "south", "west", "north")
+MAP_DIRECTIONS_CLOCKWISE: tuple[MAP_DIRECTIONS, ...] = get_args(MAP_DIRECTIONS)
 
 CUBE_FACES = Literal["top", "bottom", "left", "right", "front", "back"]
 CUBE_FACES_CLOCKWISE: dict[CUBE_FACES, list[CUBE_FACES]] = {

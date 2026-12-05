@@ -4,7 +4,7 @@
 from collections import Counter
 from math import prod
 
-from ...base import IntSplitSolution, answer
+from solutions.base import IntSplitSolution, answer
 
 
 def multiply_counts(l: list[tuple[int, int]]) -> int:

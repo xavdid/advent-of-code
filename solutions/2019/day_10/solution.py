@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from math import gcd
 
-from ...base import BaseSolution, InputTypes
+from solutions.base import BaseSolution, InputTypes
 
 
 @dataclass(frozen=True)
