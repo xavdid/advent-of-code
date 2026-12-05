@@ -19,7 +19,9 @@ class Solution(StrSplitSolution):
 
         for row, col in forest:
             # check every possible square size that fits in the forest
-            for size in range(1, forest_size):
+            # we only have to check up to the size a square could fit
+            # part 2 uses row + size, so a size bigger than `forest_size - row` won't find a square for either part
+            for size in range(1, forest_size - row):
                 if (
                     # bottom left
                     (row + size, col) in forest
@@ -33,11 +35,11 @@ class Solution(StrSplitSolution):
                 if include_diagonals:
                     for offset in range(1, size):
                         if (
-                            # bottom left
+                            # left
                             (row + size - offset, col - offset) in forest
-                            # top right
+                            # right
                             and (row + offset, col + size - offset) in forest
-                            # bottom right
+                            # bottom
                             and (row + size, col + (size - offset * 2)) in forest
                         ):
                             total += 1
