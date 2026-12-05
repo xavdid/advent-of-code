@@ -15,7 +15,6 @@ from pathlib import Path
 from pprint import pprint
 from typing import (
     TYPE_CHECKING,
-    TypeVar,
     cast,
     final,
     overload,
@@ -53,7 +52,6 @@ def print_answer(i: int, ans: ResultType):
 
 
 InputType = str | int | list[int] | list[str] | list[list[int]]
-I = TypeVar("I", bound=InputType)
 
 
 class BaseSolution[I: InputType]:
@@ -220,11 +218,8 @@ class IntSplitSolution(BaseSolution[list[int]]):
     input_type = InputTypes.INTSPLIT
 
 
-# https://stackoverflow.com/a/65681955/1825390
-SolutionClassType = TypeVar("SolutionClassType", bound=BaseSolution)
-
-
 @overload
+# https://stackoverflow.com/a/65681955/1825390
 def slow[SolutionClassType: BaseSolution](
     func: Callable[[SolutionClassType], tuple[ResultType, ResultType]],
 ) -> Callable[[SolutionClassType], tuple[ResultType, ResultType]]: ...
@@ -258,13 +253,6 @@ def slow(func):
 
 # these types ensure the return type of the function matches `@answer`
 # see: https://github.com/microsoft/pyright/discussions/4317#discussioncomment-4386187
-R = TypeVar("R")  # return type generic
-# Ts = TypeVarTuple("Ts")  # tuple items generic
-
-
-# S = TypeVar("S", bound=BaseSolution)
-
-
 def answer[S: BaseSolution, R](
     expected: R,
 ) -> Callable[[Callable[[S], R]], Callable[[S], R]]:
