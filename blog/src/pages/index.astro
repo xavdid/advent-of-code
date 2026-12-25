@@ -27,13 +27,14 @@ const newestPosts = thisYearsPosts
 
 <Layout>
   <WelcomeContent />
-  <!-- the formatting in here is really specific -->
+  <!-- the formatting in here is really specific; the spacing around the fragments makes the newlines -->
   <pre>
 ~
 └── <a href="/writeups">writeups</a>
     ├── ...{recentYears.map((year, index) => (<>
     {`${index === (NUM_RECENT_POSTS - 1) ? '└' : '├'}── `}<a href={`/writeups/${year}`}>{year}</a>{
-      index === (NUM_RECENT_POSTS - 1) && (<>{showEllipse && <div>{"├── ..."}</div> }{
+      index === (NUM_RECENT_POSTS - 1) && (<>
+      {showEllipse && <>{"  ├── ..."}</>}{
       newestPosts?.map((post, postIndex) => (<>
         {postIndex === newestPosts.length-1 ? "└── " : "├── "}<a href={`/writeups/${post.id}`}>Day {post.data.day}</a></>
     ))}</>)}</>))}</pre>
