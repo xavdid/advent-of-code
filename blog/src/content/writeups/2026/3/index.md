@@ -98,7 +98,7 @@ Each rotation, the anchor gets one column closer to the rightmost tree as it mov
 
 Before we write anything new, let's restructure our code a bit. We'll move the logic into a function so both parts of the solution can use it:
 
-```py del={2, 15,18,21, 24} ins={3, 16,19,22, 25}
+```python del={2, 15,18,21, 24} ins={3, 16,19,22, 25}
 class Solution(StrSplitSolution):
     def part_1(self) -> int:
     def _solve(self, /, include_diagonals=False) -> int:
@@ -128,7 +128,7 @@ class Solution(StrSplitSolution):
         return total
 ```
 
-> The `/` argument means that subsequent arguments must be passed by name. This means callers need to use `self._solve(include_diagnoals=True)` instead of `self._solve(True)`, which is dramatically more readable. Unnamed bool arguments is sort of an antipattern because of how indecipherable there are at callsites.
+> The `/` argument means that subsequent arguments must be passed by name. This means callers need to use `self._solve(include_diagnoals=True)` instead of `self._solve(True)`, which is dramatically more readable. Unnamed bool arguments is sort of an anti pattern because of how indecipherable there are at call sites.
 
 We've inverted our conditionals since we don't want to bail early just because we didn't find a flag square.
 
@@ -156,7 +156,7 @@ class Solution(StrSplitSolution):
                             total += 1
 ```
 
-The math for each tree corresopnds to the flat version above, but with the inclusion of the `offset`. I got these by literally counting points in those examples above and seeing how an increasing rotational offset affected the `row` and `col` of the other trees.
+The math for each tree corresponds to the flat version above, but with the inclusion of the `offset`. I got these by literally counting points in those examples above and seeing how an increasing rotational offset affected the `row` and `col` of the other trees.
 
 The bottom tree is the bugbear. Its `row` value is easy: it's just `row + size`. Just like our anchor tree, the tree formally known as bottom-right never leaves its original row bottom row and the size of the square hasn't changed, so neither does the bottom tree's row.
 
@@ -196,9 +196,9 @@ class Solution(StrSplitSolution):
 
 ## A final optimization
 
-This is the first puzzle part so far that runs in perceptable time (around .7 seconds, e.g. feels longer than ~instant on my machine). I had a feeling we were checking a larger range than we needed to (which is extra costlyin a nested loop). Put another way: is there any point in either of those loops where we know we can't find a valid square?
+This is the first puzzle part so far that runs in perceptible time (around .7 seconds, e.g. feels longer than ~instant on my machine). I had a feeling we were checking a larger range than we needed to (which is extra costly in a nested loop). Put another way: is there any point in either of those loops where we know we can't find a valid square?
 
-Yes! Our very top loop checks every size from 1 to the whole width/height of the forest. But if we find a tree halflway through the forest, we only need to check `range(1, size // 2)`, which will save us a lot of loops. Now the question becomes "how early can we bail?".
+Yes! Our very top loop checks every size from 1 to the whole width/height of the forest. But if we find a tree halfway through the forest, we only need to check `range(1, size // 2)`, which will save us a lot of loops. Now the question becomes "how early can we bail?".
 
 If we only had to worry about part 1, then we could stop as soon as either `row + size` or `col + size` was greater than `forest_size`. But part 2 subtracts from `size` a lot, so a size that exceeds the bounds in part 1 could still find something in part 2. Except! Finding the bottom tree in part 2 has us do a `row + size`. As a result, no `size` that's bigger than `forest_size - row` could find a tree in either part:
 

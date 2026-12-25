@@ -140,7 +140,7 @@ But now we get to our performance problem. This solution takes more than 20 seco
 
 At the beginning, I mentioned how each line is totally independent and can be handled individually. Problems like that are a great candidates for parallel computation, where the CPU puts work onto each of its cores. By default, Python only uses a single core, which means every line is waiting on the one before it. If we could work on multiple lines at once, we'd finish in a fraction of the time.
 
-Luckily, Python ships with the `multiprocessing` module, which is meant to solve exact.ly this problem. It abstracts the work of creating and managing a thread pool. It gives `pool.map` and all it asks for in return is a function to call on every item of an iterable.
+Luckily, Python ships with the `multiprocessing` module, which is meant to solve exactly this problem. It abstracts the work of creating and managing a thread pool. It gives `pool.map` and all it asks for in return is a function to call on every item of an iterable.
 
 One problem though- the `map` function expects a callable and we need to pass it a function with some arguments pre-applied. What's a programmer to do!
 
